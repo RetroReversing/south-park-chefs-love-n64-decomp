@@ -3566,15 +3566,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ef41fb7358d191c304aab12cab180af2cdc31d1dc43a769fdaf64959bb11962f"
  },
  {
-  "function": "func_80115BA8",
-  "text": "Profile probe: this saved C scores 4812 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (140 functions of this project were built with it), 5922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725157.787905,
-  "score_before": 5922,
-  "score_after": 4812,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
- },
- {
   "function": "func_8011D4BC",
   "text": "Profile probe: this saved C scores 3588 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 15915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -3771,15 +3762,6 @@
   "score_before": 3385,
   "score_after": 145,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ef41fb7358d191c304aab12cab180af2cdc31d1dc43a769fdaf64959bb11962f"
- },
- {
-  "function": "func_80115BA8",
-  "text": "Profile probe: this saved C scores 4812 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (142 functions of this project were built with it), 5922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797783020.02735,
-  "score_before": 5922,
-  "score_after": 4812,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
  },
  {
   "function": "loadPairedDescriptors",
@@ -5126,15 +5108,6 @@
   "score_before": 13010,
   "score_after": 12870,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4d3321667035528fd6b8ca54442f3b6a9dee0ec19ec160c3c4d9bffc4dbd9d1e"
- },
- {
-  "function": "func_80115BA8",
-  "text": "Best is revision d7cdb63533a4cd2dbb90 at score 4700 (from 5857 at start). Frame size now matches (0xa8) by adding `s32 pad48[6];` as an unused local, which GCC does allocate. Splitting the pad into [4]+[2] had no effect. Remaining differences: (1) the saved-register block starts at 0x78 instead of 0x80, so the locals need 8 more bytes below the saves; (2) the candidate saves $s0-$s5 plus $f20/$f22, while the target saves only $s0-$s3, $ra and $f20/$f22. The target keeps arg1 in $s3 (`addu $s3,$a1,$zero` at entry); the candidate puts it in $s5 and also uses $s4. Reordering declarations made things worse (5318). try_local_repairs found no applicable families.\nunused pad local sized to hit the frame size (9 words gave 0xb8, 6 words gives 0xa8); splitting the pad into two arrays\nscore 5151 -> 4700 with the 6-word pad; split pad unchanged at 4700",
-  "by": "claude-haiku-115",
-  "created_at": 1797814974.083703,
-  "score_before": 5922,
-  "score_after": 4700,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
  },
  {
   "function": "updatePendingSounds",
@@ -6642,15 +6615,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ef41fb7358d191c304aab12cab180af2cdc31d1dc43a769fdaf64959bb11962f"
  },
  {
-  "function": "func_80115BA8",
-  "text": "Profile probe: this saved C scores 4111 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (148 functions of this project were built with it), 4700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797864728.444055,
-  "score_before": 4700,
-  "score_after": 4111,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
- },
- {
   "function": "acquireOverlayEntry",
   "text": "Profile probe: this saved C scores 2883 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7390,15 +7354,6 @@
   "score_before": 4955,
   "score_after": 2384,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8dcd7e4bdb70e585e8ff874596e9c6dc577b19c31b9f390b9ffcd3e669838261"
- },
- {
-  "function": "func_80115BA8",
-  "text": "Profile probe: the attempt kept under another profile scores 3149 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (149 functions of this project were built with it), the saved C scores 4700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112171.804072,
-  "score_before": 4700,
-  "score_after": 3149,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
  },
  {
   "function": "bitReversePermute",
@@ -9592,5 +9547,68 @@
   "score_before": 1422,
   "score_after": 1422,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "Profile probe: this saved C scores 4812 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (140 functions of this project were built with it), 5922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725157.787905,
+  "score_before": 5922,
+  "score_after": 4812,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "Profile probe: this saved C scores 4812 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (142 functions of this project were built with it), 5922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797783020.02735,
+  "score_before": 5922,
+  "score_after": 4812,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "Best is revision d7cdb63533a4cd2dbb90 at score 4700 (from 5857 at start). Frame size now matches (0xa8) by adding `s32 pad48[6];` as an unused local, which GCC does allocate. Splitting the pad into [4]+[2] had no effect. Remaining differences: (1) the saved-register block starts at 0x78 instead of 0x80, so the locals need 8 more bytes below the saves; (2) the candidate saves $s0-$s5 plus $f20/$f22, while the target saves only $s0-$s3, $ra and $f20/$f22. The target keeps arg1 in $s3 (`addu $s3,$a1,$zero` at entry); the candidate puts it in $s5 and also uses $s4. Reordering declarations made things worse (5318). try_local_repairs found no applicable families.\nunused pad local sized to hit the frame size (9 words gave 0xb8, 6 words gives 0xa8); splitting the pad into two arrays\nscore 5151 -> 4700 with the 6-word pad; split pad unchanged at 4700",
+  "by": "claude-haiku-115",
+  "created_at": 1797814974.083703,
+  "score_before": 5922,
+  "score_after": 4700,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "Profile probe: this saved C scores 4111 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (148 functions of this project were built with it), 4700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797864728.444055,
+  "score_before": 4700,
+  "score_after": 4111,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "Profile probe: the attempt kept under another profile scores 3149 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (149 functions of this project were built with it), the saved C scores 4700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112171.804072,
+  "score_before": 4700,
+  "score_after": 3149,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "sn-n64-281 -G0 -mips3 -O2 ... -mfp32 score 410 (compiler_experiments trial 6c4190110372f0c782a5), only prologue order differs. Shape that works: static inline helpers rotateX/rotateY (each with its own f32 mtx[16] + Vec3 tmp), move(obj,delta) copying Vec3 by struct, aim(obj,point) with diff/point[4]/pitch/yaw, markDirty flags|=0x7C; caller keeps f32 offset[4]={0,0,arg2} (stores z via setz(offset,arg2) helper = 410; direct stores = 510). Residue: lwc1 of arg4 (0xB8) and ra/s2 save order in sched1; with direct stores lwc1 is one slot early (load-before-a2-store hazard). Signature (Obj*, Vec3 *target, f32 dist, f32 rx, f32 ry).",
+  "by": "manual-55054bcb3f25447e",
+  "created_at": 1798570043.885709,
+  "score_before": 2165,
+  "score_after": 2165,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80115BA8",
+  "text": "sn-n64-281 fp32 410: only prologue scheduling left; see note",
+  "by": "manual-55054bcb3f25447e",
+  "created_at": 1798570048.350656,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
  }
 ]
