@@ -7238,15 +7238,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3061c95a81aeebc160abb2f5e51db245c5b2541a512319ddba3f7ddd17be7b7a"
  },
  {
-  "function": "resourceDispatch",
-  "text": "Target saves and clears flag before checking obj; corrected in saved candidate. Volatile arg2/arg3 and a single shared-return goto worsened score. Jump table data differs in high address bit.",
-  "by": "codex-gpt-6.1-terra-14",
-  "created_at": 1797891239.7355258,
-  "score_before": 5370,
-  "score_after": 5135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a019ab47a9d73b7343cbd150130ed6363ab625c03d8ebbe189e7a8c3a0ca6de7"
- },
- {
   "function": "clearVec3",
   "text": "Rechecked simple three float stores score 100: only an inserted nop after mtc1 differs. Prior local store variants did not remove it. Alternate gcc-2.7.2-kmc and sn-n64-281 profiles both scored 700. Next step: investigate assembler scheduling or hazard settings for the current profile.",
   "by": "codex-gpt-6.1-terra-13",
@@ -9592,5 +9583,14 @@
   "score_before": 4662,
   "score_after": 4662,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:cdd3743e26e29b6d9bc61215a72466a5a2b15f4342b92f07a28e010cf38c69a9"
+ },
+ {
+  "function": "resourceDispatch",
+  "text": "Target saves and clears flag before checking obj; corrected in saved candidate. Volatile arg2/arg3 and a single shared-return goto worsened score. Jump table data differs in high address bit.",
+  "by": "codex-gpt-6.1-terra-14",
+  "created_at": 1797891239.7355258,
+  "score_before": 5370,
+  "score_after": 5135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a019ab47a9d73b7343cbd150130ed6363ab625c03d8ebbe189e7a8c3a0ca6de7"
  }
 ]
