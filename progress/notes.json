@@ -5426,15 +5426,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:15a5248690bd5a93f4f307d87d0babda31afc7d1935dc5a534043b5165730b17"
  },
  {
-  "function": "func_80103604",
-  "text": "Logic is understood: clip a polygon against plane (arg4..arg7), writes output verts to arg0, count to *arg1, returns crossed flag. Target keeps 3 FP saves (frame 0x28) and loads the stack float args at entry. Rewrites score worse than the autopilot draft (5947). Stuck on FP register allocation.\nClean rewrite: loop over vertices with inside/outside flags, cur/prev pointers, struct copy as s32, crossing point with double bounds check.\nScore 6693, worse than saved draft 5947. Frame 0x18 vs target 0x28: target keeps fs0-fs2 live across loop; C version does not.",
-  "by": "claude-haiku-115",
-  "created_at": 1797815436.170849,
-  "score_before": 5947,
-  "score_after": 5947,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bb37ae4f8ee81bba8169f83c6b7e413676bc80df95261dbf9c19527a16403622"
- },
- {
   "function": "projectWorldSize",
   "text": "func_80115D9C: flags 0x1C6 bits 1 and 2 gate the top block. Same prologue shape as func_80115314 (func_801148F0 call, 0x118..0x14C fields). Target constants: 0x13AE64, 0x13AE68, 0x13AE6C, 0x13AE70 (clamp), 0x13AE74 (final scale). Current best is the 2285 candidate.",
   "by": "claude-haiku-115",
@@ -9592,5 +9583,14 @@
   "score_before": 5127,
   "score_after": 4537,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:495f511d86c969f57ec572513b8a52b27d30c09dcea41f4e3b1c048527ced843"
+ },
+ {
+  "function": "func_80103604",
+  "text": "Logic is understood: clip a polygon against plane (arg4..arg7), writes output verts to arg0, count to *arg1, returns crossed flag. Target keeps 3 FP saves (frame 0x28) and loads the stack float args at entry. Rewrites score worse than the autopilot draft (5947). Stuck on FP register allocation.\nClean rewrite: loop over vertices with inside/outside flags, cur/prev pointers, struct copy as s32, crossing point with double bounds check.\nScore 6693, worse than saved draft 5947. Frame 0x18 vs target 0x28: target keeps fs0-fs2 live across loop; C version does not.",
+  "by": "claude-haiku-115",
+  "created_at": 1797815436.170849,
+  "score_before": 5947,
+  "score_after": 5947,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bb37ae4f8ee81bba8169f83c6b7e413676bc80df95261dbf9c19527a16403622"
  }
 ]

@@ -5317,8 +5317,10 @@
     "-meb",
     "-mcpu=VR4300",
     "-mhard-float",
-    "-mfp32"
-   ]
+    "-mfp32",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20
   },
   "16908064:2148655904": {
    "vram": 2148655904,
@@ -7125,7 +7127,8 @@
   "local_source_1073741825175": "common_local_source_1073741825175.h",
   "local_source_1073741824771": "common_local_source_1073741824771.h",
   "code_80100400_1015760": "common_code_80100400_1015760.h",
-  "code_801311CC": "common_code_801311CC.h"
+  "code_801311CC": "common_code_801311CC.h",
+  "local_source_1073741824292": "common_local_source_1073741824292.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -7445,8 +7448,8 @@
   },
   "func_80103604": {
    "vram": 2148546052,
-   "best_score": 5007,
-   "best_by": "permuter"
+   "matched_by": "manual-8f8d8b207ddf4a0e",
+   "readable": false
   },
   "buildRotationMatrix": {
    "vram": 2148546600,
