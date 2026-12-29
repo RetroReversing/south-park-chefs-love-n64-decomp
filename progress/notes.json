@@ -3566,15 +3566,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:545b64e28e9f0b36162e7b2ebb2aa0c34fcb61a2ee77167eab60eaa719440d2f"
  },
  {
-  "function": "func_8011CFC4",
-  "text": "Profile probe: this saved C scores 4919 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 8996 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725153.146376,
-  "score_before": 8996,
-  "score_after": 4919,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
- },
- {
   "function": "validateSaveSlot",
   "text": "Profile probe: this saved C scores 145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5042,29 +5033,12 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:64c7b6c41780d85c541ad0d6ef9c60a72cce7fa6c7e7907e266ccef2a4dd25d5"
  },
  {
-  "function": "func_8011CFC4",
-  "text": "Candidate (saved 8996) does not match. Target uses a frame pointer (move $fp,$sp, sw $fp 0x20), keeps the s16 loop counter in memory (lh 0x10($fp) each iteration), and has 111 insns. search_flags on the KMC GCC 2.7.2 profile: best 8464 (-O2 -fno-schedule-insns), project flags 8996. Rewrite with for-loops and an s32 index scored 12638, worse. Not tried: sn-n64-281 at -O0 (the frame pointer and memory-resident counter look unoptimised), and a volatile counter. Next step: compile the existing C with compiler_experiments on sn-n64-281 at -O0 or -O1 to see if the frame layout matches.\nsearch_flags KMC GCC 2.7.2 variants (best 8464); for-loop/s32 index rewrite (12638)\nno closer match; frame pointer and in-memory counter still missing",
-  "by": "claude-haiku-115",
-  "created_at": 1797814652.387533,
-  "score_before": 8996,
-  "score_after": 8996,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
- },
- {
   "function": "initScreenGrid",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet worked, no compile attempted. The machine draft contains an invalid label (__repair_rows) and a broken loop around the var_v1 clear, so do not start from it. Clear the 8 slots at D_800C0574+0x24 (loop var_a0 from 3 to 7, 0xC stride) and rebuild from the assembly.",
   "by": "claude-haiku-114",
   "created_at": 1797814653.928973,
   "score_before": 1225,
   "score_after": 1225
- },
- {
-  "function": "func_8011CFC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile attempted by me. Context: it builds two 128-entry tables by calling func_80117500 and func_80117650 (the latter is the sinf-like function from this session, best 1155 at revision 678733a5fc1f33b3f146; treat its C as approximate until it matches). Next step: compile the handoff's saved C under gcc-2.7.2-kmc -O0 via try_compiler, then fix the loop structure (the draft uses goto loops; the target likely uses for loops) and the f32 constant pool at 0x13B130..0x13B144.",
-  "by": "claude-haiku-114",
-  "created_at": 1797814657.622916,
-  "score_before": 8996,
-  "score_after": 8996
  },
  {
   "function": "computeRatioStep",
@@ -5117,15 +5091,6 @@
   "score_before": 3404,
   "score_after": 2964,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:52e017c04689be1d4301c5aa1d1503f7765662805d696b45d22ae47288467183"
- },
- {
-  "function": "func_8011CFC4",
-  "text": "Not matched under its own profile (sn-n64-281 -O2 -mfp64). Best saved stays 8996 (m2c draft). Compiling the -O0 C under that profile gives 13161, since the target is -O0-shaped. Under sn-n64-281 -O0 -mgp32 -mfp32 (via try_compiler) the same C scores 100: only one missing nop after `move $fp,$sp` before `sh $zero,0x10($fp)`. -O0 -mfp64 scores 180. For-loop form adds an extra nop; `s16 i = 0` makes no difference. Best -O0 source: f32 func_80117500(f32); f32 func_80117650(f32); extern f32 D_800CCEE8[128], D_800CD0E8[128], D_800CD2E8[128], D_800CD4E8[128]; extern s32 D_800CD6E8[128]; void func_8011CFC4(void){ s16 i = 0; f32 t, a, b; while (i < 0x80) { t = ((((f32)i * *(f32*)0x13B130) + *(f32*)0x13B134) * *(f32*)0x13B138) / *(f32*)0x13B13C; D_800CCEE8[i] = func_80117500(t); D_800CD0E8[i] = func_80117650(t); D_800CD6E8[i] = 0; i++; } i = 0; while (i < 0x80) { t = ((f32)i * *(f32*)0x13B140) / *(f32*)0x13B144; a = func_80117500(t); b = func_80117650(t); D_800CD2E8[i] = a + b; D_800CD4E8[i] = b - a; i++; } }. Next step: find what emits the single prologue nop under -O0 -mgp32 -mfp32 (try a dummy first statement or different frame setup), then ask for this function's profile to be set to -O0 -mgp32 -mfp32 (suggest) so it can be matched.",
-  "by": "claude-haiku-114",
-  "created_at": 1797814778.747634,
-  "score_before": 8996,
-  "score_after": 8996,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
  },
  {
   "function": "gfxRunTaskQueue",
@@ -7453,15 +7418,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ef41fb7358d191c304aab12cab180af2cdc31d1dc43a769fdaf64959bb11962f"
  },
  {
-  "function": "func_8011CFC4",
-  "text": "Profile probe: this saved C scores 5039 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 8606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112168.149184,
-  "score_before": 8606,
-  "score_after": 5039,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
- },
- {
   "function": "func_8011D4BC",
   "text": "Profile probe: the attempt kept under another profile scores 235 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 12486 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9592,5 +9548,49 @@
   "score_before": 8284,
   "score_after": 8284,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c617964d2de0dc265d33fd04d8a450cc3b5f74d8b3b557e56c046274c121b9b5"
+ },
+ {
+  "function": "func_8011CFC4",
+  "text": "Profile probe: this saved C scores 4919 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 8996 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725153.146376,
+  "score_before": 8996,
+  "score_after": 4919,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
+ },
+ {
+  "function": "func_8011CFC4",
+  "text": "Candidate (saved 8996) does not match. Target uses a frame pointer (move $fp,$sp, sw $fp 0x20), keeps the s16 loop counter in memory (lh 0x10($fp) each iteration), and has 111 insns. search_flags on the KMC GCC 2.7.2 profile: best 8464 (-O2 -fno-schedule-insns), project flags 8996. Rewrite with for-loops and an s32 index scored 12638, worse. Not tried: sn-n64-281 at -O0 (the frame pointer and memory-resident counter look unoptimised), and a volatile counter. Next step: compile the existing C with compiler_experiments on sn-n64-281 at -O0 or -O1 to see if the frame layout matches.\nsearch_flags KMC GCC 2.7.2 variants (best 8464); for-loop/s32 index rewrite (12638)\nno closer match; frame pointer and in-memory counter still missing",
+  "by": "claude-haiku-115",
+  "created_at": 1797814652.387533,
+  "score_before": 8996,
+  "score_after": 8996,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
+ },
+ {
+  "function": "func_8011CFC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile attempted by me. Context: it builds two 128-entry tables by calling func_80117500 and func_80117650 (the latter is the sinf-like function from this session, best 1155 at revision 678733a5fc1f33b3f146; treat its C as approximate until it matches). Next step: compile the handoff's saved C under gcc-2.7.2-kmc -O0 via try_compiler, then fix the loop structure (the draft uses goto loops; the target likely uses for loops) and the f32 constant pool at 0x13B130..0x13B144.",
+  "by": "claude-haiku-114",
+  "created_at": 1797814657.622916,
+  "score_before": 8996,
+  "score_after": 8996
+ },
+ {
+  "function": "func_8011CFC4",
+  "text": "Not matched under its own profile (sn-n64-281 -O2 -mfp64). Best saved stays 8996 (m2c draft). Compiling the -O0 C under that profile gives 13161, since the target is -O0-shaped. Under sn-n64-281 -O0 -mgp32 -mfp32 (via try_compiler) the same C scores 100: only one missing nop after `move $fp,$sp` before `sh $zero,0x10($fp)`. -O0 -mfp64 scores 180. For-loop form adds an extra nop; `s16 i = 0` makes no difference. Best -O0 source: f32 func_80117500(f32); f32 func_80117650(f32); extern f32 D_800CCEE8[128], D_800CD0E8[128], D_800CD2E8[128], D_800CD4E8[128]; extern s32 D_800CD6E8[128]; void func_8011CFC4(void){ s16 i = 0; f32 t, a, b; while (i < 0x80) { t = ((((f32)i * *(f32*)0x13B130) + *(f32*)0x13B134) * *(f32*)0x13B138) / *(f32*)0x13B13C; D_800CCEE8[i] = func_80117500(t); D_800CD0E8[i] = func_80117650(t); D_800CD6E8[i] = 0; i++; } i = 0; while (i < 0x80) { t = ((f32)i * *(f32*)0x13B140) / *(f32*)0x13B144; a = func_80117500(t); b = func_80117650(t); D_800CD2E8[i] = a + b; D_800CD4E8[i] = b - a; i++; } }. Next step: find what emits the single prologue nop under -O0 -mgp32 -mfp32 (try a dummy first statement or different frame setup), then ask for this function's profile to be set to -O0 -mgp32 -mfp32 (suggest) so it can be matched.",
+  "by": "claude-haiku-114",
+  "created_at": 1797814778.747634,
+  "score_before": 8996,
+  "score_after": 8996,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
+ },
+ {
+  "function": "func_8011CFC4",
+  "text": "Profile probe: this saved C scores 5039 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 8606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112168.149184,
+  "score_before": 8606,
+  "score_after": 5039,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
  }
 ]
