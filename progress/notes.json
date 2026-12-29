@@ -5346,14 +5346,6 @@
   "score_after": 4951
  },
  {
-  "function": "func_8011BD48",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at the end of a low-effort session without compiling. Supplied candidate is an unedited m2c draft (display-list style writes with 0x02000000/0x08000000/0x0A000000/0x04000000 tags, loop_5/block_8/block_17 goto structure). Not yet checked against the target. Next step: get_assembly for the target, then compile a cleaned draft from the loop structure.",
-  "by": "claude-haiku-114",
-  "created_at": 1797815120.3298519,
-  "score_before": 6207,
-  "score_after": 6207
- },
- {
   "function": "handleTlbFault",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at the end of a low-effort session without compiling. Supplied candidate is an unedited m2c draft (block_12/block_13 gotos, D_800D16E8 offsets 0x828/0x10D8/0x12C0, func_8010CC00/func_8010CD80 calls). Not yet checked against the target. Next step: get_assembly for the target, then compile a cleaned draft.",
   "by": "claude-haiku-114",
@@ -6424,15 +6416,6 @@
   "created_at": 1797819121.592097,
   "score_before": 14922,
   "score_after": 14922
- },
- {
-  "function": "func_8011BD48",
-  "text": "Best: revision 2668585ff3f25b1bc412, score 3440 (saved best 3635). Fixed: func_8011E320 is called with no args. Still open: register assignment (target keeps arg0 in s4, arg2 in s5, and holds &D_800C0968 in s6 for the += update). Tried with no gain: separate pointer for &D_800C0968 (score 3903, frame 0x38); inlining p (3440, no diff change); D_800C0968 = D_800C0968 + t (3440, no change); try_local_repairs families narrowing, compound_update_two_step_local, loop_minuend_constant_local, later_tail_goto_earlier_copy, or_operand_commute(_pair): best 3440. Variant with k=8 constant 4603; shared-tail goto 3635; or-commute of 0x0A000000 3510.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819185.782589,
-  "score_before": 3635,
-  "score_after": 3440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ea176218329120535bf792e87478047bf1906222b4d3bfa6cdba9e86d111e6c9"
  },
  {
   "function": "func_80101E7C",
@@ -9592,5 +9575,22 @@
   "score_before": 5615,
   "score_after": 4386,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d544d4b705e3b82bbdeb67af9aa9f048264ea1a19cbf535fc28189ecb1417c2a"
+ },
+ {
+  "function": "func_8011BD48",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at the end of a low-effort session without compiling. Supplied candidate is an unedited m2c draft (display-list style writes with 0x02000000/0x08000000/0x0A000000/0x04000000 tags, loop_5/block_8/block_17 goto structure). Not yet checked against the target. Next step: get_assembly for the target, then compile a cleaned draft from the loop structure.",
+  "by": "claude-haiku-114",
+  "created_at": 1797815120.3298519,
+  "score_before": 6207,
+  "score_after": 6207
+ },
+ {
+  "function": "func_8011BD48",
+  "text": "Best: revision 2668585ff3f25b1bc412, score 3440 (saved best 3635). Fixed: func_8011E320 is called with no args. Still open: register assignment (target keeps arg0 in s4, arg2 in s5, and holds &D_800C0968 in s6 for the += update). Tried with no gain: separate pointer for &D_800C0968 (score 3903, frame 0x38); inlining p (3440, no diff change); D_800C0968 = D_800C0968 + t (3440, no change); try_local_repairs families narrowing, compound_update_two_step_local, loop_minuend_constant_local, later_tail_goto_earlier_copy, or_operand_commute(_pair): best 3440. Variant with k=8 constant 4603; shared-tail goto 3635; or-commute of 0x0A000000 3510.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819185.782589,
+  "score_before": 3635,
+  "score_after": 3440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ea176218329120535bf792e87478047bf1906222b4d3bfa6cdba9e86d111e6c9"
  }
 ]
