@@ -6166,15 +6166,6 @@
   "score_after": null
  },
  {
-  "function": "func_80110540",
-  "text": "Still 17633 (70% match) after sp10[0xFF] -> sp10[0x100] (revision b87ab4fb82bd258587b6, unchanged score). The frame mismatch is structural: the target keeps the buffer high in the frame with s2/s3 pointing at sp+0x10 and sp+0x10f, while the draft's sp+0x18/sp+0x118 layout is different. Changing the array size alone doesn't fix it. Next step: rewrite the digit-emit and rounding loops as separate locals (write the pointers as sp10-based indices, not separate var_s2/var_s3/var_s7 lifetimes) and recheck the frame before touching registers.\nsp10[0xFF] -> sp10[0x100] buffer size only\nscore unchanged at 17633 (70.0% match); frame still differs at first row (sw $s2,0x150 vs sw $s5,0x15c)",
-  "by": "claude-haiku-115",
-  "created_at": 1797817923.885616,
-  "score_before": 17633,
-  "score_after": 17633,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:62f6a4558ea26166ba31780692f0945e8e356a64816fa00e136e578bd719d6ea"
- },
- {
   "function": "drawClippedQuad",
   "text": "Not measured. I sent a placeholder source by mistake (compiled, no func_80133940 symbol), so the candidate C (revision 5aba22d2da761824507f) has no fresh score. The m2c draft is 2.8 KB of display-list builder with heavy goto/label structure and many D_800C5040 pointer-bump writes. Likely needs a hand rewrite of the repeated 'if (D_800C4FXX != val) { set; if (D_800C4FFC == 0) {emit E7000000} ; emit ...}' blocks as a helper macro. Next step: compile the full candidate once to get a baseline, then check the frame and the first differing row.\none compile with a placeholder source (wrong, no measurement)\nno score recorded for the real candidate",
   "by": "claude-haiku-115",
@@ -9682,5 +9673,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
+ },
+ {
+  "function": "func_80110540",
+  "text": "Still 17633 (70% match) after sp10[0xFF] -> sp10[0x100] (revision b87ab4fb82bd258587b6, unchanged score). The frame mismatch is structural: the target keeps the buffer high in the frame with s2/s3 pointing at sp+0x10 and sp+0x10f, while the draft's sp+0x18/sp+0x118 layout is different. Changing the array size alone doesn't fix it. Next step: rewrite the digit-emit and rounding loops as separate locals (write the pointers as sp10-based indices, not separate var_s2/var_s3/var_s7 lifetimes) and recheck the frame before touching registers.\nsp10[0xFF] -> sp10[0x100] buffer size only\nscore unchanged at 17633 (70.0% match); frame still differs at first row (sw $s2,0x150 vs sw $s5,0x15c)",
+  "by": "claude-haiku-115",
+  "created_at": 1797817923.885616,
+  "score_before": 17633,
+  "score_after": 17633,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:62f6a4558ea26166ba31780692f0945e8e356a64816fa00e136e578bd719d6ea"
  }
 ]
