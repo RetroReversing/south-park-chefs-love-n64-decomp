@@ -5401,15 +5401,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d7be257c09bf55be46fd7eebc9356c4a4460c026ef2ce62dd225ad7f95e47601"
  },
  {
-  "function": "func_80104270",
-  "text": "Still open. Saved best is the m2c draft at 14939aa02773 (8406). The target has a 0x60 frame with s1 holding arg0 and inlines sqrt.s. The project compiler emits jal sqrtf and the link warns sqrtf is unknown. Rewrites were worse (14349, 12855). Next: test sqrt builtin forms against the target.",
-  "by": "claude-haiku-115",
-  "created_at": 1797815892.709997,
-  "score_before": 8406,
-  "score_after": 8406,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:139397aa7c82c19af9d693c88ec086b96a03bacf5d269c390ba1353201c825ad"
- },
- {
   "function": "resizeHeapBlock",
   "text": "Best C: revision e4ddec1f35efb88695b8, score 1895 (saved best; from 3590 in the saved draft). Current candidate ad590f4e852d13a3b32d scores 1955 (worse) and is not the best. Structure is correct: free-list allocator with adjacent-block check, unlink from address and bin lists, split when remainder >= D_800C8390, new block inserted into address list and bin D_800C8168, common tail D_800C8368[A.f1E] -= A.f18 / += arg1 and A.f18 = arg1, and fallback path calling func_801079BC, func_8010F7F8, func_801077D0. The remaining 50+ rows are register and order: target keeps arg1 in $t0 from entry (move $t0,$a1) and uses it for the end calculation and the aligned-end and the two later moves; the candidate uses arg1 directly or as a copy in $a3. Tried: endp/end_b renames (1895), p hoist (no change), nested layout (no change), self/size full rewrite (2810), end from p (1955). Next step: make arg1 a single local copy (size) used only at entry, not reassigned, so IDO keeps it in $t0; the self/size version differed because self was also copied.\nendp/end_b rename, p hoist, end-from-p, self/size full rewrite\n1895 best; 1955 and 2810 worse",
   "by": "claude-haiku-114",
@@ -9592,5 +9583,14 @@
   "score_before": 19043,
   "score_after": 18753,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e876dcee79ccdec7c3d5b310f35420b7bba99ff3aacfc8910e62fe8e0fe50639"
+ },
+ {
+  "function": "func_80104270",
+  "text": "Still open. Saved best is the m2c draft at 14939aa02773 (8406). The target has a 0x60 frame with s1 holding arg0 and inlines sqrt.s. The project compiler emits jal sqrtf and the link warns sqrtf is unknown. Rewrites were worse (14349, 12855). Next: test sqrt builtin forms against the target.",
+  "by": "claude-haiku-115",
+  "created_at": 1797815892.709997,
+  "score_before": 8406,
+  "score_after": 8406,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:139397aa7c82c19af9d693c88ec086b96a03bacf5d269c390ba1353201c825ad"
  }
 ]
