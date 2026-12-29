@@ -6037,14 +6037,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:53bb3b3680d963815667c7731054f504a9709864697489207d619a1f7a43aa98"
  },
  {
-  "function": "func_802007F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 2100-byte function with a rough machine draft: it calls func_80201608 (the 374-insn function another agent left at 13122), func_80112278 (the allocator), and several matched helpers. The draft has unresolved goto/label structure and undeclared locals in the loop around 0x800E0000, so it cannot compile as written. Next step: first clean the control flow around the func_80112278 allocation and the per-glyph loop, then compile.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817782.284415,
-  "score_before": 18229,
-  "score_after": 18229
- },
- {
   "function": "func_80203B7C",
   "text": "Not matched. Saved best is revision 81303ad019d542e82d1e, score 3320 (92.7%), down from the inherited 5405. Two wins came from data-address fixes: the externs were wrong, not the code. `D_20AD9C` is really 0x0020A844 and `D_20AD98` is really 0x0020A840. I fixed them with `extern u8 D_20A844; #define D_20AD9C D_20A844` and the same pattern for D_20AD98 / D_20A840. Remaining diff is register/order: target `lui $s2,%hi(D_800D9298)` + `addiu $s4,$s2,%lo(...)` (gbase in $s4), candidate uses $s3/$s2; `move $s1,$v0` after the first jal func_8010FE94 is out of place; target has `lui $s1,%hi(D_0020A840)` at [179] where candidate uses $s0; `addiu $s6,$v0,%lo(D_0020A840)` at [296] vs candidate $s7. try_local_repairs compare on loop_counter_share (3630), raw_store_width (4645), pointer_byte_step (3320, no change) all worse or equal. The draft still has the stray block declarations and the do/while(0) wrapper. Next step: name gbase as the D_800D9298 record pointer and check the register it is held in after the first call, then tune the two D_0020A840 uses (one separate local per use) before touching the rest.",
   "by": "claude-haiku-114",
@@ -6487,14 +6479,6 @@
   "score_before": 2701,
   "score_after": 2701,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:151947dae2d7b00d6e4ffd86b0163bd249e916baff5caba6e3b7c79a6292c672"
- },
- {
-  "function": "func_802007F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no C compiled. The m2c draft has unresolved goto/labels and undeclared locals (var_v0_4 used before set, loop_55 body), and it calls func_80201608, which another agent left at 13122 (374 insns). Start with the loop around 0x800E0000, then compile a stub of the first branch structure.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without compiling. See the earlier note: the draft has unresolved goto/labels and undeclared locals. Start by compiling a stub of the first branch structure.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819508.7571762,
-  "score_before": 18229,
-  "score_after": 18229
  },
  {
   "function": "bindPageToSlot",
@@ -7126,15 +7110,6 @@
   "created_at": 1797880113.69385,
   "score_before": 4272,
   "score_after": 4272
- },
- {
-  "function": "func_802007F8",
-  "text": "Not matched. The saved m2c-based draft (score 18229) has unresolved goto/labels and undeclared var_v0_4 in the loop near 0x800E0000 (sp40/sp30 arrays, float math on D_800D90E0..EC). It calls func_80201608 (374 insns, left at 13122 by another agent), so it is not a stub-friendly target. Compiled a stub this session (revision d3e4f21149d72cdc692e, score 52360, 2 of 525 instructions), which is worse than the saved best; the saved best was kept. Next step: fix the loop control flow and undeclared locals in the saved draft first, then match the 0x90 frame prologue; expect a multi-pass job. Also check the 0x20xxxxxx overlay jump-table blocker noted on func_80206720 is not needed here (this function has no switch).",
-  "by": "claude-haiku-114",
-  "created_at": 1797880115.2353501,
-  "score_before": 18229,
-  "score_after": 18229,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7b02d75b14dd550582a986e8eae9d97570fe010e15f02e38cea148b7dd8cc74a"
  },
  {
   "function": "func_801177F0",
@@ -9682,5 +9657,30 @@
   "created_at": 1797819817.809994,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_802007F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 2100-byte function with a rough machine draft: it calls func_80201608 (the 374-insn function another agent left at 13122), func_80112278 (the allocator), and several matched helpers. The draft has unresolved goto/label structure and undeclared locals in the loop around 0x800E0000, so it cannot compile as written. Next step: first clean the control flow around the func_80112278 allocation and the per-glyph loop, then compile.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817782.284415,
+  "score_before": 18229,
+  "score_after": 18229
+ },
+ {
+  "function": "func_802007F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no C compiled. The m2c draft has unresolved goto/labels and undeclared locals (var_v0_4 used before set, loop_55 body), and it calls func_80201608, which another agent left at 13122 (374 insns). Start with the loop around 0x800E0000, then compile a stub of the first branch structure.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without compiling. See the earlier note: the draft has unresolved goto/labels and undeclared locals. Start by compiling a stub of the first branch structure.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819508.7571762,
+  "score_before": 18229,
+  "score_after": 18229
+ },
+ {
+  "function": "func_802007F8",
+  "text": "Not matched. The saved m2c-based draft (score 18229) has unresolved goto/labels and undeclared var_v0_4 in the loop near 0x800E0000 (sp40/sp30 arrays, float math on D_800D90E0..EC). It calls func_80201608 (374 insns, left at 13122 by another agent), so it is not a stub-friendly target. Compiled a stub this session (revision d3e4f21149d72cdc692e, score 52360, 2 of 525 instructions), which is worse than the saved best; the saved best was kept. Next step: fix the loop control flow and undeclared locals in the saved draft first, then match the 0x90 frame prologue; expect a multi-pass job. Also check the 0x20xxxxxx overlay jump-table blocker noted on func_80206720 is not needed here (this function has no switch).",
+  "by": "claude-haiku-114",
+  "created_at": 1797880115.2353501,
+  "score_before": 18229,
+  "score_after": 18229,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7b02d75b14dd550582a986e8eae9d97570fe010e15f02e38cea148b7dd8cc74a"
  }
 ]
