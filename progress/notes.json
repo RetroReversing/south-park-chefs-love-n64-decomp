@@ -3728,15 +3728,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
-  "function": "func_8011D8DC",
-  "text": "Profile probe: this saved C scores 7067 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 35915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725179.49706,
-  "score_before": 35915,
-  "score_after": 7067,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
- },
- {
   "function": "func_8011C690",
   "text": "Profile probe: this saved C scores 11967 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 42445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5997,14 +5988,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a05118d8524902617efb7f6ac264a7d9c27f2fddc91bc575e745d3ea30ab0d7a"
  },
  {
-  "function": "func_8011D8DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiler hypothesis confirmed: -O0 (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the right level; at -O2 the best saved is 35915. A fresh -O0 draft (bit-reverse swap loop + butterfly loop nest, arg0/arg3/arg4 as f32*, arg5 as s32*, i and k as ints, `arg0[i*2]` indexing) scores 10886 (64.2%), better than the saved 35915. Earlier draft with raw s32 casts scored 13274. Remaining diff: frame size (target 0x40, yours 0x38), local slots (target loop var i at 0x8($fp), float tmp at 0x14($fp), mine at 0x0), and the loop-index scaling (target computes index*2 then *4 via sll 1 / sll 2, mine emits sll 3 for arg0[i*2]). Next step: declare locals in the order i, j, k, m, step, half, base, and a 4-byte pad so i lands at 0x8, then f32 tmp at 0x14; write `arg0 + i*2` as pointer arithmetic (f32 *p = arg0 + (i<<1)) to match the sll/addu chain. Submit with try_compiler at -O0 before compile_and_diff.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817405.430664,
-  "score_before": 35915,
-  "score_after": 35915
- },
- {
   "function": "func_801319BC",
   "text": "Not matched. Current draft (revision 2714f8da9325c3b00fa9, the m2c draft) scores 16245 (47.9%); 312 target insns vs 296 mine. This is a display-list builder: it writes Gfx words (0xFA/0xFB/0xE3/0xF5/0xE6/0xF3/0xE7/0xF2 command headers) into D_800C5040. Mismatches start at the global-address order: target loads D_800C4FB4 before D_800C4FC4 and emits `lui $a0,0xff` and `sw` into D_800C4FD0 in a different order than the draft. The draft's word-building expressions are also not in the target's order (target builds `(arg1 & 0xFFFFFF) << 8 | arg1 >> 24` into a temp before the first store). Next step: rewrite the stores as separate statements in target order, one per display word, and fix the D_800C4FB4 / D_800C4FC4 load order first, then the two branch arms, which are duplicated in the draft and need merging into one common tail (the target has one copy of the `F2`/`F5` tail).\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed without new work. Previous release notes stand: best 16245 (47.9%), next step is to fix the D_800C4FB4 / D_800C4FC4 load order and merge the two branch-arm tails.",
   "by": "claude-haiku-115",
@@ -6575,14 +6558,6 @@
   "score_after": 10712
  },
  {
-  "function": "func_8011D8DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under the function's own profile stays 35915. try_compiler with sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the handoff's -O0 C scores 10886 (64.2%), so -O0 is closer but not exact.\n\nDiff at -O0 (for the next agent): the target indexes with `sll 2` and `sll 1` (scaled 4 then 8 bytes per complex element), uses `lw 8($fp)` for the loop counter, and keeps `arg5[i]` in a different stack slot than mine. My draft uses `sll 3` and reads the loop variable from ($fp). Mismatch categories: 35 register, 31 stack, 65 operand, 32 missing, 28 reordered, 10 extra.\n\nNext step: at -O0, write the element access as f32 pointer arithmetic (`*(f32 *)((u8 *)arg0 + i * 8)`) and rewrite the bit-reverse loop as a while with the index in a separate int. Then compare the diff's stack offsets before touching registers.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819402.050459,
-  "score_before": 35915,
-  "score_after": 35915
- },
- {
   "function": "func_80129A24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0x38 dispatches through the 24-entry table at 0x13B620, whose bytes are not in the project, so the case bodies cannot be drafted. Import that table's bytes (overlay data region at 0x13B620), then rebuild the cases from the target asm. The draft's loop (alEvtqNextEvent and the 0x1C accumulate) is a usable skeleton once the table is in.",
   "by": "claude-haiku-114",
@@ -6854,14 +6829,6 @@
   "created_at": 1797820162.029143,
   "score_before": 10712,
   "score_after": 10712
- },
- {
-  "function": "func_8011D8DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). The recorded -O0 FFT draft scores 10886 (64.2%) under sn-n64-281 -O0; the -O2 best is 35915. Next step: try the -O0 draft with try_compiler, then fix the stack-slot order of i/j/k before touching registers.",
-  "by": "claude-haiku-115",
-  "created_at": 1797820171.544224,
-  "score_before": 35915,
-  "score_after": 35915
  },
  {
   "function": "func_8011CC48",
@@ -7243,15 +7210,6 @@
   "created_at": 1797871908.371213,
   "score_before": 19206,
   "score_after": 19206
- },
- {
-  "function": "func_8011D8DC",
-  "text": "Not matched. Best under the -O0 profile (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): score 5474, down from 10886. Its frame layout matches the target: base 0x0, k 0x4, i 0x8, wr 0xC, wi 0x10, tmp/tr 0x14, ti 0x18, half 0x1C, m 0x20, dist 0x24, ii 0x28, tw 0x2C, j 0x34. Declaration order is the stack order. The C is the 5474 version: the first loop uses arg5[i] directly (no j temp), and the butterfly uses ii as the loop index with i = ii. Remaining diff: the target indexes arg0[i*2] as sll 1; move; sll 2, but this compiles to sll 3. Register allocation also differs. Tried: a j temp in the swap (6060, worse); the same C twice (no change). Under the function's own -O2 profile, the same C scores 34295 (a stub, 96 of 304 insns). The -O2 path is not worth more effort.",
-  "by": "claude-haiku-114",
-  "created_at": 1797872181.933294,
-  "score_before": 35915,
-  "score_after": 34295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
  },
  {
   "function": "copyElemValues",
@@ -8103,15 +8061,6 @@
   "score_before": 10997,
   "score_after": 2285,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
- },
- {
-  "function": "func_8011D8DC",
-  "text": "Profile probe: the attempt kept under another profile scores 3018 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 34295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112194.260403,
-  "score_before": 34295,
-  "score_after": 3018,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
  },
  {
   "function": "func_8011C690",
@@ -9682,5 +9631,56 @@
   "score_before": 21785,
   "score_after": 21785,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:79b28f3cb1a3f74b01c0fb0623825fdb8d0d231f17e2023e4fbc628d3dfc027d"
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "Profile probe: this saved C scores 7067 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 35915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725179.49706,
+  "score_before": 35915,
+  "score_after": 7067,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiler hypothesis confirmed: -O0 (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the right level; at -O2 the best saved is 35915. A fresh -O0 draft (bit-reverse swap loop + butterfly loop nest, arg0/arg3/arg4 as f32*, arg5 as s32*, i and k as ints, `arg0[i*2]` indexing) scores 10886 (64.2%), better than the saved 35915. Earlier draft with raw s32 casts scored 13274. Remaining diff: frame size (target 0x40, yours 0x38), local slots (target loop var i at 0x8($fp), float tmp at 0x14($fp), mine at 0x0), and the loop-index scaling (target computes index*2 then *4 via sll 1 / sll 2, mine emits sll 3 for arg0[i*2]). Next step: declare locals in the order i, j, k, m, step, half, base, and a 4-byte pad so i lands at 0x8, then f32 tmp at 0x14; write `arg0 + i*2` as pointer arithmetic (f32 *p = arg0 + (i<<1)) to match the sll/addu chain. Submit with try_compiler at -O0 before compile_and_diff.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817405.430664,
+  "score_before": 35915,
+  "score_after": 35915
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under the function's own profile stays 35915. try_compiler with sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the handoff's -O0 C scores 10886 (64.2%), so -O0 is closer but not exact.\n\nDiff at -O0 (for the next agent): the target indexes with `sll 2` and `sll 1` (scaled 4 then 8 bytes per complex element), uses `lw 8($fp)` for the loop counter, and keeps `arg5[i]` in a different stack slot than mine. My draft uses `sll 3` and reads the loop variable from ($fp). Mismatch categories: 35 register, 31 stack, 65 operand, 32 missing, 28 reordered, 10 extra.\n\nNext step: at -O0, write the element access as f32 pointer arithmetic (`*(f32 *)((u8 *)arg0 + i * 8)`) and rewrite the bit-reverse loop as a while with the index in a separate int. Then compare the diff's stack offsets before touching registers.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819402.050459,
+  "score_before": 35915,
+  "score_after": 35915
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). The recorded -O0 FFT draft scores 10886 (64.2%) under sn-n64-281 -O0; the -O2 best is 35915. Next step: try the -O0 draft with try_compiler, then fix the stack-slot order of i/j/k before touching registers.",
+  "by": "claude-haiku-115",
+  "created_at": 1797820171.544224,
+  "score_before": 35915,
+  "score_after": 35915
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "Not matched. Best under the -O0 profile (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): score 5474, down from 10886. Its frame layout matches the target: base 0x0, k 0x4, i 0x8, wr 0xC, wi 0x10, tmp/tr 0x14, ti 0x18, half 0x1C, m 0x20, dist 0x24, ii 0x28, tw 0x2C, j 0x34. Declaration order is the stack order. The C is the 5474 version: the first loop uses arg5[i] directly (no j temp), and the butterfly uses ii as the loop index with i = ii. Remaining diff: the target indexes arg0[i*2] as sll 1; move; sll 2, but this compiles to sll 3. Register allocation also differs. Tried: a j temp in the swap (6060, worse); the same C twice (no change). Under the function's own -O2 profile, the same C scores 34295 (a stub, 96 of 304 insns). The -O2 path is not worth more effort.",
+  "by": "claude-haiku-114",
+  "created_at": 1797872181.933294,
+  "score_before": 35915,
+  "score_after": 34295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "Profile probe: the attempt kept under another profile scores 3018 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 34295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112194.260403,
+  "score_before": 34295,
+  "score_after": 3018,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
  }
 ]
