@@ -162,3 +162,63 @@ typedef struct SeqPlayer {
     SeqLoop *loop;      /* 0x80 */
     s32 loopCount;      /* 0x84: remaining loops, -1 for forever */
 } SeqPlayer;
+
+/* Audio envelope mixer (EnvMixer) and its control events. Filters chain through `source`. */
+typedef union { struct { u32 w0; u32 w1; } words; long long int force_structure_alignment; } Cmd;
+
+typedef struct EnvFilter {
+    struct EnvFilter *source;
+    Cmd *(*handler)(void *, s16 *, s32, s32, Cmd *);
+    s32 (*setParam)(void *, s32, s32);
+    s16 inp;
+    s16 outp;
+    s32 type;
+} EnvFilter;
+
+/* Start-of-note parameters packed into an event's second word (type 13). */
+typedef struct EnvStart {
+    s16 volume;
+    u8 pan;
+    u8 dryIndex;        /* dry gain index into envPanGains; wet uses 127 - dryIndex */
+} EnvStart;
+
+typedef struct EnvEvent {
+    struct EnvEvent *next;
+    s32 time;
+    s16 type;
+    s16 reset;
+    s32 value;
+    union { s32 raw; EnvStart start; } value2;
+    s32 value3;
+    s32 value4;
+} EnvEvent;
+
+typedef struct EnvMixer {
+    EnvFilter filter;
+    void *state;
+    s16 pan;
+    s16 volume;
+    s16 cvolL;
+    s16 cvolR;
+    s16 dryamt;
+    s16 wetamt;
+    u16 lratl;
+    s16 lratm;
+    s16 ltgt;
+    u16 rratl;
+    s16 rratm;
+    s16 rtgt;
+    s32 delta;
+    s32 segEnd;
+    s32 first;
+    EnvEvent *ctrlList;
+    EnvEvent *ctrlTail;
+    void *eventList;
+    s32 motion;
+} EnvMixer;
+
+extern s16 envPanGains[];
+extern u8 D_0013AF98[];
+extern u8 D_0013AF9C[];
+extern void *synthDrvr;
+Cmd *envMixerEmitCmds(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Cmd *p);

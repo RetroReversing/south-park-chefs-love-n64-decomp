@@ -20,7 +20,7 @@ void queueSaveSlotEvent(s32, s32);
 void gfxTaskQueuePush(void *, void *);
 void osRecvMesg(void *, void *, s32);
 void pollControllers(void);
-void func_8011F61C(void *);
+void handleSaveSlotRequest(void *);
 void removeQueuedEntry(void *);
 void readControllerPakBlock(void *);
 void osSetThreadPri(void *, s32);
@@ -79,7 +79,7 @@ void func_8011F94C(void) {
         } else if (msg[0] == 1) {
             pollControllers();
         } else {
-            func_8011F61C(msg);
+            handleSaveSlotRequest(msg);
         }
     }
     removeQueuedEntry(&node);

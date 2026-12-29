@@ -2,7 +2,7 @@
 /* identical to func_80119980 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80293B1C_code_802892D8 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
 /* identical to func_8010F6CC in Shadowman (matched), with its names changed by decompdecomp */
-s32 func_8012B974(void *, s32);
+s32 handleSndVoiceEvent(void *, s32);
 s32 alEvtqNextEvent(void *, void *);
 s32 alEvtqPostEvent(void *, s16 *, s32);
 /* Runs queued events for a synth unit until one yields a nonzero time delta; adds it to the unit's clock and returns it. */ s32 synAdvanceEvents(void *unit)
@@ -21,7 +21,7 @@ s32 alEvtqPostEvent(void *, s16 *, s32);
     }
     else
     {
-      func_8012B974(unit, (s32) (p + 0x28));
+      handleSndVoiceEvent(unit, (s32) (p + 0x28));
     }
     delta = alEvtqNextEvent(p + 0x14, p + 0x28);
     *((s32 *) (p + 0x4C)) = delta;

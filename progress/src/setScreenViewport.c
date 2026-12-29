@@ -4,7 +4,7 @@ typedef struct { short vscale[4]; short vtrans[4]; } Vp_t;
 typedef struct { u8 pad[0x118]; s32 left; s32 top; s32 right; s32 bottom; } View;
 extern View debugViewport;
 extern Gfx *gfxDlCursor;
-void func_80115FCC(View *, u8 *, u16 *);
+void updateCameraProjection(View *, u8 *, u16 *);
 void gfxSendMatrix(u8 *);
 void *audioAccountBytes(s32);
 
@@ -23,7 +23,7 @@ int __repair_constant_index;
     s32 halfHeight;
     Vp_t *viewport;
 
-    func_80115FCC(&debugViewport, sp10, &sp50);
+    updateCameraProjection(&debugViewport, sp10, &sp50);
     gfxSendMatrix(sp10);
     { Gfx *_g = gfxDlCursor++; _g->words.w0 = 0xDB0E0000; _g->words.w1 = sp50; }
     left = debugViewport.left;

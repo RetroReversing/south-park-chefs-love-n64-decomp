@@ -1758,7 +1758,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f1764c9614c1e43e753cda8bf8b502ff0b1cfab1c47fb14fd310392ac3798fa3"
  },
  {
-  "function": "func_8012AC38",
+  "function": "calcVoiceVolume",
   "text": "Profile probe: this saved C scores 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (58 functions of this project were built with it), 3090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1796672766.122027,
@@ -3719,7 +3719,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:942d079b462cb2398e8b137ab8358df2ac911dcd5ea9077676cb72b577702b74"
  },
  {
-  "function": "func_80114AD8",
+  "function": "updateCameraFrustumPlanes",
   "text": "Profile probe: this saved C scores 9680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (140 functions of this project were built with it), 11567 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797725177.865321,
@@ -3728,7 +3728,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
-  "function": "func_8011D8DC",
+  "function": "fftRunRadix2",
   "text": "Profile probe: this saved C scores 7067 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 35915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797725179.49706,
@@ -3854,7 +3854,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:942d079b462cb2398e8b137ab8358df2ac911dcd5ea9077676cb72b577702b74"
  },
  {
-  "function": "func_80114AD8",
+  "function": "updateCameraFrustumPlanes",
   "text": "Profile probe: this saved C scores 9680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (142 functions of this project were built with it), 11567 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797783045.2593548,
@@ -4087,7 +4087,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:6e07e66b69fe6be8d0aadf49c7cd05937a885ce0758f14149f7301e44b337cea"
  },
  {
-  "function": "func_8012AC38",
+  "function": "calcVoiceVolume",
   "text": "Best 30 (98.9%), revision a1ecf9016e23135beec9. Fix that matters: the arg1+0x60 field is a pointer that is dereferenced before the byte read at +(arg0->0x31)*0x10+9 (the draft treated it as an integer offset, giving 285). Remaining 6 rows are all register allocation: target produces the first product's mflo into $v1 and computes sra of the other product in $v0/$v1 differently. Tried: inline byte-address helper, split temp for the first product, commuted factors, field struct views (30/50/35/1570), reordering the two groups as factors (1660, worse). Next step: hoist the arg0->0x20 deref into a local declared after the first product so the first mult's destination becomes $v1.",
   "by": "claude-haiku-115",
   "created_at": 1797809706.37005,
@@ -5710,7 +5710,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8726a43ce27b3e80e3db5f2b0b33ee230f7773d5e35372ee2f807e59de341471"
  },
  {
-  "function": "func_80202D80",
+  "function": "preloadOverlayTextures",
   "text": "My hand-written version (revision de57af4bc6ec2dfa959c, score 15273) is a stub that drops the loops and calls; do not use it. Restore the saved best (score 2380) as the starting point. The target is 207 insns with frame 0x68 and saves ra, fp, s0-s7. The draft's control flow is: two func_801083DC calls with table arrays sp30 (3 words per entry) and sp34 (1 word per entry), a do/while loop over D_800D9298.m25C records of 0x1C bytes at m260 computing 8/4/16-byte-aligned sizes into sp30/sp34, then an inner accumulation loop (var_s4, var_a1_2, var_s2) calling func_8010FEDC and func_801393AC, and a second loop that bumps a u16 at m268 + 8*i + 4. The draft's goto loop_goto_1 and fence macros were sketches and should be rebuilt as plain loops. Next step: rebuild from get_assembly, starting with the outer do/while loop over the 0x1C records, then add the func_8010FEDC and func_801393AC inner calls.\nhand rewrite of the outer setup only, with loops omitted\nscore 15273 (stub, not usable)",
   "by": "claude-haiku-115",
   "created_at": 1797816453.73839,
@@ -5728,7 +5728,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
  },
  {
-  "function": "func_80206244",
+  "function": "handleToggleResourceMsg",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. No C was tried. The brief's machine draft is for sn-n64-281 while the draft header mentions gcc; check the compiler profile first. Structure: a loop over an s16 table at D_800D9540+4, a switch on arg0's u16 at +6 (0x109..0x111), calls to func_80208378 and func_80206150, then a bit set or clear in D_800D9540 + 0xC78.",
   "by": "claude-haiku-114",
   "created_at": 1797816462.6161668,
@@ -5736,7 +5736,7 @@
   "score_after": 9775
  },
  {
-  "function": "func_802031A8",
+  "function": "loadOverlayImages",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The brief's draft is a 904-byte function with a 0x180 local buffer and a loop over 0x60 entries. It calls func_801083DC, func_8010F81C, func_8010F7F8, func_80101568 and func_80138398. Start by reading the assembly and checking the frame size against the draft's locals.",
   "by": "claude-haiku-114",
   "created_at": 1797816478.3893929,
@@ -5744,7 +5744,7 @@
   "score_after": 2701
  },
  {
-  "function": "func_80207C48",
+  "function": "dispatchResourceCommand",
   "text": "Best candidate revision 81d8a5144954c4608a8d, score 8915 (62% match). Target 236 insns, candidate 183. The jump table jtbl_20A980 (16 entries, indexed by arg0-1 when < 0x10) is not drafted, so the switch-like tail is only approximate. Register allocation differs: target keeps arg0 in s1, arg1 in s0, arg2 in s4, arg3 in s7, &D_800D9548+0x520 in s2, and spills var_s5 at 0x2c. The candidate assigns s0=arg0, s5=arg1, s3=arg2 and s2=0. Local repairs (temporary_hoist_block, relational_operand_mirror, store_value_before_stores) gave no gain: the best was the starting candidate (8915), and store_value_before_stores made it worse (9345). Related: func_80207548 (saved best 5370, revision fdae9216213bcac50359) has the same dispatch shape and was released earlier. Next step: copy the four args into locals in target order (arg1 first, then arg0, arg2, arg3) so the callee-saved allocation lines up, then check the jump table entries.\nlocal repair families temporary_hoist_block, relational_operand_mirror, store_value_before_stores\nno gain; store_value_before_stores worsened to 9345",
   "by": "claude-haiku-115",
   "created_at": 1797816697.258206,
@@ -5753,7 +5753,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:b236ce3ead9e18c2a9785eb38a696d8629a18152657e9c3f69d6188895a475de"
  },
  {
-  "function": "func_80207888",
+  "function": "sendToResourceEntries",
   "text": "Rewritten as a for(;;) loop with local pointer reads of D_800D9548 (score 18899, worse than the saved best 14244, which was kept). The target's prologue saves s0..s7 and keeps arg1 in s7 and arg0 at 0x58(sp). Ours reorders the saves and reads the loop-invariant D_800D9548 each time. The 0x800E0000 var_a0 path is a pointer-to-pointer read (*(u8**)0x800E0000 + 4), which the draft also has, so verify it. Next step: start from the saved best (get_candidate base=saved_best), and fix the callee-saved register order first by declaring s7 = arg1 explicitly, then test one loop-counter variant.\nfor(;;) rewrite with reloaded D_800D9548 fields\n18899, worse than saved best 14244",
   "by": "claude-haiku-114",
   "created_at": 1797816711.046595,
@@ -5803,7 +5803,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:625a22efba35c8f093c6564ccb2388f7665f9383de2fa7d0bcfc4d9c1beaed30"
  },
  {
-  "function": "func_8011F61C",
+  "function": "handleSaveSlotRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in full. The machine draft covers only the dispatch header (if index >= 0x14, call func_8010CD80(arg0 + 8, 0, 1); else jump through jtbl_13B178). The target is 816 bytes / 210 insns with about 20 case bodies, and the table's bytes are not imported into the project, so a switch compile cannot be checked against the ROM table. Target case bodies visible in the assembly include: sw $zero, 0x84(v0); trunc.w.s of a scaled float into offset 0x78; a float store to offset 0x80; and tail-jumps to func_8011F928. Next step: import jtbl_13B178 (memory_regions) so the case targets can be checked, then write the case bodies from get_assembly paging.",
   "by": "claude-haiku-115",
   "created_at": 1797816787.771513,
@@ -5820,7 +5820,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:48502fbd0cb78bfdbed62bdcdbdd04addb1792b3e93342fcbf68d1482f4f01ee"
  },
  {
-  "function": "func_80115FCC",
+  "function": "updateCameraProjection",
   "text": "Best candidate revision 0ecdc50391ea6013d23a, score 8775 (58% match). Target 209 insns, candidate 204; compiled with gcc-2.7.2-kmc profile as the draft suggested. Main gap: frame size. Target allocates 0x130 bytes (s0-s4, ra, f20-f24 saved at 0x100-0x128), candidate 0x118. Target's first call passes $sp+0xB0 to func_80106454 and writes its +0x30/+0x34/+0x38 fields, so spB0 is the buffer at 0xB0 and the target has about 0x18 more bytes of locals than the draft declares. Draft's sp20/sp60/spB0 are 0x40 each; the spA0..spA8 floats and spF0..spF8 words are as drafted. Tried: draft as-is only. Next step: add one 0x18-byte local (for example a f32 spXX[6] or s32 spXX[6]) between spB0 and spF0 and check whether the frame goes to 0x130 and sp20/sp60 move to the target offsets.",
   "by": "claude-haiku-115",
   "created_at": 1797816811.367434,
@@ -5837,7 +5837,7 @@
   "score_after": 1819
  },
  {
-  "function": "func_801128C4",
+  "function": "gfxSetupLights",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (this was the tenth claim of the session). The machine draft has a goto-based loop (__repair_rows) and a switch-like tail whose jump table jtbl_13ADF0 is not imported, so it cannot be compiled to a meaningful score as drafted. Known structure: a 4-iteration loop over a 0x14-byte record array starting at D_800CCDB8 (fields 0x8, 0xC), with func_80112278(0x10) allocations and writes into D_800C5040 display-list words (0xDC08000A pattern); a final allocation block; then return of jtbl_13ADF0[var_s5] when var_s5 < 5. Next step: rewrite the loop as a plain for loop over 4 records, then add the jump-table tail once the table bytes are imported.",
   "by": "claude-haiku-115",
   "created_at": 1797816839.018804,
@@ -5872,7 +5872,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:86c88e8e5d99f3baf26d63c3cc14118b7745fcd4d711560b85a3045db669e5e5"
  },
  {
-  "function": "func_801047D8",
+  "function": "mat4Invert",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in full. The machine draft is a 4x4 float Gauss-Jordan style routine (pivot search with abs, row swaps through an int index array sp80[16], an 8-column augmented float matrix in sp[256], then a final copy-out into arg0). The draft does not compile as written (undeclared var_a2_3, var_a3_4/var_a3_5 typed inconsistently, pointer arithmetic on sp). Next step: rewrite from the assembly with a float matrix `f32 m[4][8]` (or a flat array with the 0x20 row stride seen in the shifts), an `s32 piv[4]` index array, and `s32 pass`; then check the float ops with compile_and_diff. The float compare pattern is `!(x >= 0.0f)` for fabs.",
   "by": "claude-haiku-115",
   "created_at": 1797817097.5076969,
@@ -5880,7 +5880,7 @@
   "score_after": 14922
  },
  {
-  "function": "func_80101E7C",
+  "function": "mathPow",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft looks like a libm pow() (ido-7.1): an integer-exponent path using a reduction (x = frac, multiply by 1/ln2 style constants) and a polynomial, with a call to func_80101B80 (ldexp-like) and func_80101D18 (log-like). The draft has invalid C (goto into an if block, undeclared temp_fs1 used before assignment, a `block_21`/`block_30` label structure that needs a restructure). Every constant is loaded from ROM data at 0x13A138..0x13A230, so a match also needs those data values read with read_data. Next step: read the constants with read_data, rewrite the control flow as plain if/else, then compile. Expect a long session; not a quick win.",
   "by": "claude-haiku-115",
   "created_at": 1797817121.967337,
@@ -5888,7 +5888,7 @@
   "score_after": 2674
  },
  {
-  "function": "func_80124930",
+  "function": "initRomLoader",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft is a 984-byte boot/init routine: clears D_800D16E8 (0x1977 bytes), fills D_800D29B0 and D_800D1F10 with 0xFF, a loop over 0x1FU entries, a 0x40U loop calling func_80125FE4, several func_8010A650 calls, a DMA-like path via func_8012E934 / func_80139600 / func_801394B8, and a final loop calling func_8010CD80 over D_800D27C0 entries of 0x1C. The draft is not valid C: it has a cast `(s8 * *)` that does not parse, undeclared labels, and misuses of sp slots. Next step: read the struct at D_800D16E8 (offsets 0x12C0, 0x1548-0x156C) with guess_struct, then rewrite from the assembly. Low yield on a first pass; the first useful step is to type the global block.",
   "by": "claude-haiku-115",
   "created_at": 1797817138.03107,
@@ -5896,7 +5896,7 @@
   "score_after": 8284
  },
  {
-  "function": "func_80114AD8",
+  "function": "updateCameraFrustumPlanes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The draft is a float matrix routine (1012 bytes): a 3-element pass that builds a 3x3 result with func_80104C0C and func_801148F0/func_80105794, then writes 12 f32 outputs. The draft does not compile: `unset_f0` and `temp_fs1_2` are used before assignment, and `temp_fs0`/`temp_fv1` are assigned from an undeclared `func_8010513C` path. Saved score 9680 under sn-n64-281 -mfp32 (profile probe note). Next step: try_compiler on the saved C under sn-n64-281 as the probe suggests, then fix the float locals (declare f32 temps for the 0x13AE18/0x13AE1C/0x13AE20 constants with read_data) before tuning registers.",
   "by": "claude-haiku-115",
   "created_at": 1797817149.170686,
@@ -5913,7 +5913,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:916ab35cb9922461da6ccb5612cfdced77718b086700fb592dc9783df21b90ae"
  },
  {
-  "function": "func_80206720",
+  "function": "applyObjEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data. The function starts with a switch through jtbl_20A850 (jump table in the 0x20xxxxxx overlay) whose bytes are not imported, so the draft cannot be finished. The rest is a bit-flag table update at D_800D9540+0xD7C indexed by (var_s0 >> 3) with 1 << (var_s0 & 7), plus func_80208378 and func_8020968C calls. Next step: import the jump table bytes (memory_regions or read_data on 0x20A850) and regenerate the switch cases before any compile.",
   "by": "claude-haiku-115",
   "created_at": 1797817162.0880089,
@@ -5921,7 +5921,7 @@
   "score_after": 23214
  },
  {
-  "function": "func_8020704C",
+  "function": "routeResourceMsg",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, same as func_80206720. Two jump tables (jtbl_20A878 for the 0x10-case switch, jtbl_20A8B8 for the second) are not imported, so the switch bodies cannot be drafted. The current draft also does not compile (unset_v0 undeclared, return-from-integer warnings) and uses a bad function-pointer declaration for the callback at temp_s1+0x40. Next step: import the two jump-table byte ranges from the 0x20 overlay, redraft the switch cases, and declare the callback as a typedef `M2C_UNK (*)(void *, u32, s32, s32, s32)` before any compile.",
   "by": "claude-haiku-115",
   "created_at": 1797817185.498601,
@@ -5929,7 +5929,7 @@
   "score_after": null
  },
  {
-  "function": "func_80118F6C",
+  "function": "fxDelayInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data. The first switch on arg1->0x1C - 1 (6 cases) jumps through the table at 0x13AF60, which is not imported, so the cases cannot be drafted. The draft also does not compile: `M2C_FIELD(temp_s0, ...)` on void*, `(f32 *)(s32 *)` casts, and the `*(f32 *)0x13AF90` style constants are not declared. The remaining body is a table loop over D_800C0828 (4-byte words, stride 4 with `& 0xFFFF` indices) that fills 0x28-byte records at arg0+0x20 with func_8011B498 allocations. Next step: import the 0x13AF60 jump table and the D_800C0828 data, then redraft with a typed record struct.",
   "by": "claude-haiku-115",
   "created_at": 1797817197.8174038,
@@ -5937,7 +5937,7 @@
   "score_after": 10712
  },
  {
-  "function": "func_80204754",
+  "function": "loadOverlayTexture",
   "text": "Not matched. Best stays the saved 14385 (rev ced01af65b160b4dab7a). My rewrite (rev 7c05d19ef114c369e617, score 21446) is worse: 212 insns vs target 297, so it lost the shared tails and extra argument setup. Facts from the target: record stride 0x1C at D_800D9298.m260 (integer base, not a typed pointer); m268 is an 8-byte-stride table; the m4 flag bit 0 gates the big branch; func_8010FE94 is called with (&D_800D9298+4, &D_20A844) and its return is stored in D_800D9298.m0, which conflicts with the header's void(void) declaration; func_8010FF68 and func_8010FEDC get arguments (D_800D9298.m248 + rec.m14 and D_800D9298.m0), which my version omitted. Several branches jump into shared tails inside this function (0x80204BA8/BAC/9C, 0x802049F0, 0x80204A88), so the return path is duplicated and merged.\nfrom-scratch C with pointer-integer record access (score 21446, 212 insns vs 297)\nfewer instructions than target: the arg1 switch tails and the func_8010FF68/FEDC argument setup are missing",
   "by": "claude-haiku-114",
   "created_at": 1797817300.8495958,
@@ -5946,7 +5946,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
  },
  {
-  "function": "func_8012B974",
+  "function": "handleSndVoiceEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The function is a 9-case switch: `sltiu 9`, then `jr` through a jump table at 0x140000-0x4940 relative to $at. The table's bytes are not in the project, so the cases cannot be drafted. The draft's only body is the bounds check and a load from 0x13B6C0, which does not match the target. Next step: import the jump table data (memory_regions or the overlay data), regenerate the draft, then compile the cases. Do not compile the current draft; it cannot match.",
   "by": "claude-haiku-114",
   "created_at": 1797817311.412889,
@@ -5971,7 +5971,7 @@
   "score_after": 5100
  },
  {
-  "function": "func_80115738",
+  "function": "boxIsVisible",
   "text": "Not matched. Saved best 9449 (machine-draft-based) stays. My compile (rev bc98155b7e5304472f28, score 24605) was only a stub: it omitted the loops, the calls to func_80103604 and func_80112040/func_80112150, and the early-return paths, so it is not evidence against the draft. Target: 284 insns, frame 0xE0, saves s0-s7/fp/ra at 0xB8-0xDC. Structure per draft: a 2-point average scaled by constant at 0x13AE54, an early `return 1` if func_801151B0 is nonzero, then a 6-iteration loop over D_800C0600 that fills sp28[12] and calls func_80103604 chains. Next step: start from the saved 9449 draft, not from my stub, and fix the loop-carried var_s3 / var_s3_2 / var_s3_3 lifetimes (the draft hints say they can share one local) before touching registers.",
   "by": "claude-haiku-115",
   "created_at": 1797817332.4574568,
@@ -5980,7 +5980,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:28603176188d17d0e35fb84b831fe1c0ff49f0c3b41692b3ac13c653b6acc624"
  },
  {
-  "function": "func_8012B974",
+  "function": "handleSndVoiceEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, no compile of a switch body. The jump table is read via `lui $at,0x14` and `lw -0x4940($at)`, so its address is 0x0013B6C0. read_data on 0x0013B6C0 and 0x8013B6C0 both report it is not in a loaded part of the ROM. Without the table bytes the 9 case targets can't be assigned, so no switch can be drafted. The saved draft only checks the bound and loads from 0x13B6C0; it scores 26415. Next step: load the ROM segment that holds 0x13B6C0 (or import the table as data), then regenerate the draft with a C switch or explicit table reads.",
   "by": "claude-haiku-114",
   "created_at": 1797817383.334802,
@@ -5997,7 +5997,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a05118d8524902617efb7f6ac264a7d9c27f2fddc91bc575e745d3ea30ab0d7a"
  },
  {
-  "function": "func_8011D8DC",
+  "function": "fftRunRadix2",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiler hypothesis confirmed: -O0 (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the right level; at -O2 the best saved is 35915. A fresh -O0 draft (bit-reverse swap loop + butterfly loop nest, arg0/arg3/arg4 as f32*, arg5 as s32*, i and k as ints, `arg0[i*2]` indexing) scores 10886 (64.2%), better than the saved 35915. Earlier draft with raw s32 casts scored 13274. Remaining diff: frame size (target 0x40, yours 0x38), local slots (target loop var i at 0x8($fp), float tmp at 0x14($fp), mine at 0x0), and the loop-index scaling (target computes index*2 then *4 via sll 1 / sll 2, mine emits sll 3 for arg0[i*2]). Next step: declare locals in the order i, j, k, m, step, half, base, and a 4-byte pad so i lands at 0x8, then f32 tmp at 0x14; write `arg0 + i*2` as pointer arithmetic (f32 *p = arg0 + (i<<1)) to match the sll/addu chain. Submit with try_compiler at -O0 before compile_and_diff.",
   "by": "claude-haiku-115",
   "created_at": 1797817405.430664,
@@ -6005,7 +6005,7 @@
   "score_after": 35915
  },
  {
-  "function": "func_801319BC",
+  "function": "setGlyphImage",
   "text": "Not matched. Current draft (revision 2714f8da9325c3b00fa9, the m2c draft) scores 16245 (47.9%); 312 target insns vs 296 mine. This is a display-list builder: it writes Gfx words (0xFA/0xFB/0xE3/0xF5/0xE6/0xF3/0xE7/0xF2 command headers) into D_800C5040. Mismatches start at the global-address order: target loads D_800C4FB4 before D_800C4FC4 and emits `lui $a0,0xff` and `sw` into D_800C4FD0 in a different order than the draft. The draft's word-building expressions are also not in the target's order (target builds `(arg1 & 0xFFFFFF) << 8 | arg1 >> 24` into a temp before the first store). Next step: rewrite the stores as separate statements in target order, one per display word, and fix the D_800C4FB4 / D_800C4FC4 load order first, then the two branch arms, which are duplicated in the draft and need merging into one common tail (the target has one copy of the `F2`/`F5` tail).\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed without new work. Previous release notes stand: best 16245 (47.9%), next step is to fix the D_800C4FB4 / D_800C4FC4 load order and merge the two branch-arm tails.",
   "by": "claude-haiku-115",
   "created_at": 1797817423.125472,
@@ -6014,7 +6014,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:13bc87d6ab92bcd2d1293e8bcd9fb8bd9d1f764649402324b53efcd4cce321d4"
  },
  {
-  "function": "func_8012ED30",
+  "function": "dataStreamRead",
   "text": "Not matched; the m2c draft (revision 390eb6de78246ee60c9d) does not compile. Tried adding a declaration for var_s4_2 (already declared, so that edit was wrong; revision 67be08012b8702b277e2 is the failing patch, use get_candidate(base=\"last_compiling\") or saved_best to recover). Blockers: undeclared/mistyped temporaries (var_s4_2 usage in the mid block, temp_v1_5 and var_s2_3 scope), and the first `if` chain uses nested gotos (block_57, block_39) that need restructuring into the 0x80/0x81/0x83 switch shape. Next step: fix the compile errors by declaring every var_* used in the body once and removing the goto labels, then compile_and_diff for the first mismatch. Function is a 1276-byte command-list emitter (writes through arg0 record fields 0x0/0x4/0x8/0x10/0x14/0x18/0x1C/0x20 and calls func_8010F7F8 / func_8012E934 / func_8012F960 / func_801083DC).",
   "by": "claude-haiku-115",
   "created_at": 1797817445.548802,
@@ -6039,7 +6039,7 @@
   "score_after": 13122
  },
  {
-  "function": "func_80126DD0",
+  "function": "setSwayVoicePosition",
   "text": "Constants are absolute addresses 0x13B48C..0x13B4D0 (ROM values, e.g. 0x13B48C = 0.001f); literal placeholders fail the data check. Control flow is structurally right. Next: fix CSE and FP register assignment.\nvolatile constant macros (worse, 16957); inline Cam0 offsets and s0 formation (no effect)\nscore 7997, best; extra saved s3 and CSE of constant lui remain",
   "by": "claude-haiku-114",
   "created_at": 1797817652.965106,
@@ -6056,7 +6056,7 @@
   "score_after": 33572
  },
  {
-  "function": "func_80129A24",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C: the draft's switch is cut at a jump table at 0x13B620 (24 entries, indexed by u16 at arg0+0x38), and that table's bytes are not in the project, so case bodies cannot be drafted. Next: import the jump table data for this overlay (memory_regions / data region at 0x13B620), then rebuild the cases from the assembly.",
   "by": "claude-haiku-115",
   "created_at": 1797817663.7616808,
@@ -6064,7 +6064,7 @@
   "score_after": 32207
  },
  {
-  "function": "func_80128740",
+  "function": "seqpRunEventQueue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on a jump table at 0x0013B548 (lui $at,0x14 / lw -0x4AB8($at)), not in a loaded ROM part. 24-way switch on the u16 field at +0x38; default goes to func_80128C20. Same blocker as func_8012B974. Next step: load the segment or import the table, then redraft.",
   "by": "claude-haiku-114",
   "created_at": 1797817668.8531709,
@@ -6080,7 +6080,7 @@
   "score_after": 42445
  },
  {
-  "function": "func_80119768",
+  "function": "envMixerProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by the switch. get_assembly shows `sltiu $v0,$v1,0x11` then a jump through a table at 0x13AFA8 (17 entries); read_data reports 0x13AFA8 is not in a loaded part of the ROM, so the case targets and bodies cannot be drafted. Current best 26218 is the machine draft with the cases cut. Not tried: any C rewrite of the switch bodies, since the case bodies are unknown. Next step: import the bytes at 0x13AFA8 (and the 0x13AF98/0x13AF9C strings) into the project, then regenerate the draft and rebuild the cases.",
   "by": "claude-haiku-115",
   "created_at": 1797817708.401518,
@@ -6122,7 +6122,7 @@
   "score_after": 18229
  },
  {
-  "function": "func_8012A104",
+  "function": "seqpHandleMidiEvent",
   "text": "Not matched. Best stays 27449 (revision 50a620c2ed415697dfd9). Target frame is addiu $sp,-0x70 with $s0 saved at 0x40; the draft is -0x68 with $s0 at 0x38. Adding unused s32 locals (revision d01dd5a6090e8b63dbd5) did not change the frame, because the compiler drops unused locals. try_local_repairs (temporary_hoist, temporary_hoist_block, retry_goto_scope) gave no gain. The draft's control flow (the 0xB0/0x90/0xA0/0x80/0xC0/0xD0/0xE0 switch) is structurally different from the target: target has 7 beq to 0x420 and 5 jumps to +0x858, draft has 7 bne to 0x7d8. The 489 differing rows are mostly reorder/insert/delete, so local tweaks won't reach 0. Next step: rebuild the switch from the assembly's branch tree (compare the dispatch compare chain on the status byte) rather than patching the m2c draft, and make the locals that are live across calls (sp20-sp3C) match the 0x70 frame.\ncompile_patch adding unused s32 sp40/sp44 locals\nno change: score 27449, frame still -0x68, identical diff",
   "by": "claude-haiku-115",
   "created_at": 1797817859.947856,
@@ -6149,7 +6149,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
  },
  {
-  "function": "func_80128DBC",
+  "function": "seqpDispatchMidiEvent",
   "text": "Not matched. Best 27523 (revision 698d4a496e5ba75ce0f4). Stopping here for effort reasons: the m2c draft is about 50% match with a structural frame gap (target -0x70 with saves at 0x40-0x64, draft -0x60 with saves at 0x30-0x54) and a different status-byte dispatch shape. Local tweaks won't close this; it needs a hand rewrite of the top-level dispatch. Next step: rebuild the dispatch from the branch tree in get_assembly, then widen the frame.\ncompile_patch removing unused unksp29/unksp2A stores\nscore 27523, frame still -0x60 vs target -0x70",
   "by": "claude-haiku-115",
   "created_at": 1797817879.670466,
@@ -6479,7 +6479,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1ddb2040167c285c07c1318c1edfd013c167ad050e227cd0900327d418dce522"
  },
  {
-  "function": "func_8011F61C",
+  "function": "handleSaveSlotRequest",
   "text": "Not attempted in full: 204-insn target with a 20-case switch over jtbl_13B178 and a stack frame. A dispatch-only switch compile (revision b7fea2259266fbe90afd, score 18753) showed the same data blocker as func_801311CC: the ROM table entries are 0x0011xxxx (e.g. 00 11 f9 28, 00 11 f7 a4) while the compiler emits 0x8011xxxx. The table cannot match as a C switch until the project handles the link form (shared as knowledge). Next step: after that is resolved, write the case bodies from get_assembly paging (case 0 starts at the lui D_800CEBD0 block after the jr).",
   "by": "claude-haiku-114",
   "created_at": 1797819071.065877,
@@ -6497,7 +6497,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d9d09c7848bf4a4cd0fdda5d5526177239d2b40ca008372e3a1e53cde799fe36"
  },
  {
-  "function": "func_801128C4",
+  "function": "gfxSetupLights",
   "text": "Not drafted. The tail indexes jtbl_13ADF0 (`var_s5 < 5`), the same jump-table blocker as func_801311CC and func_8011F61C. A 5-case switch stub (revision 8219cede7cbe992af862) compiles to a local .rdata table, and the linker reports \"your code refers to .rdata+0x0 where the ROM's code has no address\". The code should reference the fixed table symbol jtbl_13ADF0 at 0x0013ADF0, not a compiler-local table. Main body: a 4-iteration loop over 0x14-byte records at D_800CCDB8 (f32 scale from 0x13ADE8, emits 0x10-byte nodes via func_80112278 and D_800C5040 command pairs), then a tail. Next step: resolve how a switch can reference the fixed table, then write the loop from the assembly.\n5-case switch stub\ncompiles to a local .rdata table; linker reports the ROM code has no address there; score 22085 (stub), saved best 8201 remains",
   "by": "claude-haiku-114",
   "created_at": 1797819114.951385,
@@ -6506,7 +6506,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e8b5a9feddf6709f667305d5ab463d7d42b1e0fe25545c4f7b5f0cccb3b6eb7f"
  },
  {
-  "function": "func_801047D8",
+  "function": "mat4Invert",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not drafted. The machine draft is a 4x4 float Gauss-Jordan (pivot by largest |value| over an int index array sp80[16], row swap, 8-column augmented matrix in sp[256], back-substitution loops, copy-out into arg0). It does not compile: var_a2_3 is undeclared, var_a3_4 and var_a3_5 are typed inconsistently, and the loop labels use goto. Constants come from 0x13A520 (1.0f-style pivot value) and 0x13A524. Next step: rewrite as nested for loops over a float sp[4][8] matrix, compile once, and compare the pivot-search block first.",
   "by": "claude-haiku-114",
   "created_at": 1797819121.592097,
@@ -6523,7 +6523,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ea176218329120535bf792e87478047bf1906222b4d3bfa6cdba9e86d111e6c9"
  },
  {
-  "function": "func_80101E7C",
+  "function": "mathPow",
   "text": "Best now 2659 (rev a1e13615e72aba9abfa8), from local repair variant 4 (renamed temp_ft3_2 to temp_ft3 in the non-integer path). Still unmatched.\n\nRemaining mismatch: frame. Target is addiu $sp,-0x38 and saves $ra, s0, and fs0..fs3 (f20,f22,f24,f26). Candidate is -0x40 with an extra 8-byte spill, so it keeps one more callee-saved double live across the calls. Find which temp is live across func80101D18 and remove it.\n\nTried, no gain: spill_normalization, stack_padding, declaration_order families on 2659; a separate flat-goto rewrite (7739) with extra s1 spill; duplicating the raw constant loads.\n\nNotes on the function: data constants are ROM addresses 0x140000 - off (lui/ldc1 form matches). func_8010203C is the block_21 start (computes then negates), not a return.\n\nNext step: on rev a1e13615e72aba9abfa8, merge temp_fs1 and temp_fs2 into the window comparisons (load 0x13A180 and 0x13A188 at their uses, not hoisted), then check whether the frame drops to 0x38.",
   "by": "claude-haiku-114",
   "created_at": 1797819251.328268,
@@ -6541,7 +6541,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:843866120f4092a954437692c6fdfaa188b95fcf003fd51f0be6a79effabc447"
  },
  {
-  "function": "func_80124930",
+  "function": "initRomLoader",
   "text": "Not matched. Saved best 8284 is still the best. My rewrites score 18203 and 18303. Their bodies are simpler than the target, so it is not a near-match.\n\nFrame finding: a u8 buf[0x400] local gives addiu $sp,-0x428. The target is -0x458, so the local is about 0x430 bytes, not 0x400. The target saves $ra, $fp, $s7..$s0 at 0x454..0x43c. Set the buffer to about 0x430 and check the saves.\n\nThe saved handoff C does not compile (invalid `(s8 * *)` casts). Fix that before tuning.\n\nNext step: take the loop shapes from the target asm (a0 as the pointer, v1 as the counter, 33 `move $v0,$v1` and 19 `jal osUnmapTLBAll`), not from the draft.\nAdded a u8 buf[0x400] local to the rewrite body (frame -0x428).\nFrame is now -0x428 (target -0x458); score 18303, still worse than the saved 8284.",
   "by": "claude-haiku-114",
   "created_at": 1797819285.235452,
@@ -6559,7 +6559,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3120c8e67c1208bb30c1801fd3826ad98553c84b8a670339ef41faf066fa715e"
  },
  {
-  "function": "func_80206244",
+  "function": "handleToggleResourceMsg",
   "text": "Best revision fa2ce606c92056e51745, score 8825 (draft 9775). Fixed: D_800D9540 flag tests now go through a char* ent (= D_800D9540 + ((s16)arg0[2] << 6) + 0x20) and read ent+0xC78; the draft folded 0x20 into the offset (0xC98). Remaining big mismatch is dispatch shape: target tests x==0x109 first, then for x<0x10A (other than 0x109) it does `bnel ... j` straight to the func_80206150 tail (func_802064D4, a0=arg0) and skips the func_80208378 call; the 0x10C/0x10E/0x111 cases each end in a shared func_802064C4 tail that calls func_80208378(s1, var_a1, s0, 0) with 5th arg stored at sp+0x10. Also the arg0 register is s2 in the target (ours s0). Next step: model the switch as if(x==0x109){...} else if(x<0x10A){goto tail_206150;} else ... with a shared block that calls func_80208378 then falls into func_80206150; then compile and compare the first branch block.",
   "by": "claude-haiku-115",
   "created_at": 1797819356.471584,
@@ -6568,7 +6568,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2d0ef7ace955aefbd3dc4f7d2dee8564f7bdae2db2527ce4fbda572efa1046b8"
  },
  {
-  "function": "func_80114AD8",
+  "function": "updateCameraFrustumPlanes",
   "text": "Not matched. Best stays the saved 11567. Why it can't get closer with what I tried: 3 compiles of the rewrite (rev 5021d4cda6e6de197fbc, 12062) show identical instruction diffs. Keeping arg2 in a local changed nothing, because the compiler already keeps it live.\n\nFacts for the next agent:\n- The saved draft does not compile as written. `unset_f0` is the return of func_80104C0C. Define M2C_FIELD locally. Do not declare the matched callees (func_80104C0C, func_80105794, func_801148F0), since the harness adds them and the prototypes conflict.\n- search_flags (gcc-2.7.2-kmc, -G0 -mips3 -mgp32 -mfp32 -O2) gives 11567 for the project flags and 10727 for -fno-schedule-insns2. Neither matches.\n- Target frame is -0x68 and saves s0..s7. My rewrite is -0x70 and saves s1..s7, so the save-set and frame need work. That is the structural gap.\n\nNext step: try the -fno-schedule-insns2 flag on the saved C to see whether the remaining diff is scheduling only.",
   "by": "claude-haiku-114",
   "created_at": 1797819365.1792169,
@@ -6577,7 +6577,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
-  "function": "func_80206720",
+  "function": "applyObjEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch dispatches through jtbl_20A850 in the 0x20xxxxxx overlay, and its bytes are not imported. Same blocker as the earlier table-data functions. Import the overlay's table bytes (memory_regions for the overlay) and regenerate the switch cases before compiling. The bit-flag update at D_800D9540+0xD7C is a plausible next draft once the table is in.",
   "by": "claude-haiku-114",
   "created_at": 1797819370.8542159,
@@ -6585,7 +6585,7 @@
   "score_after": 23214
  },
  {
-  "function": "func_8020704C",
+  "function": "routeResourceMsg",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: two jump tables (jtbl_20A878, jtbl_20A8B8) in the 0x20xxxxxx overlay are not imported, same blocker as func_80206720. The draft also does not compile (unset_v0 is undeclared where D_800D9548 and the switch are used, plus pointer/integer return warnings). Import the overlay's table bytes first, then rewrite the switch from the target asm.",
   "by": "claude-haiku-114",
   "created_at": 1797819385.2586398,
@@ -6593,7 +6593,7 @@
   "score_after": null
  },
  {
-  "function": "func_80118F6C",
+  "function": "fxDelayInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the first switch (arg1->0x1C - 1, 6 cases) dispatches through the table at 0x13AF60, which is not imported. The draft also does not compile (M2C_FIELD on void*, (f32 *)(s32 *) casts, undeclared constants at 0x13AF78/0x13AF80/0x13AF88/0x13AF90). Import the table bytes for that region first, then fix the constants and casts, then compile the switch cases.",
   "by": "claude-haiku-114",
   "created_at": 1797819389.54889,
@@ -6601,7 +6601,7 @@
   "score_after": 10712
  },
  {
-  "function": "func_8011D8DC",
+  "function": "fftRunRadix2",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under the function's own profile stays 35915. try_compiler with sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the handoff's -O0 C scores 10886 (64.2%), so -O0 is closer but not exact.\n\nDiff at -O0 (for the next agent): the target indexes with `sll 2` and `sll 1` (scaled 4 then 8 bytes per complex element), uses `lw 8($fp)` for the loop counter, and keeps `arg5[i]` in a different stack slot than mine. My draft uses `sll 3` and reads the loop variable from ($fp). Mismatch categories: 35 register, 31 stack, 65 operand, 32 missing, 28 reordered, 10 extra.\n\nNext step: at -O0, write the element access as f32 pointer arithmetic (`*(f32 *)((u8 *)arg0 + i * 8)`) and rewrite the bit-reverse loop as a while with the index in a separate int. Then compare the diff's stack offsets before touching registers.",
   "by": "claude-haiku-114",
   "created_at": 1797819402.050459,
@@ -6617,7 +6617,7 @@
   "score_after": 33572
  },
  {
-  "function": "func_80129A24",
+  "function": "seqpProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0x38 dispatches through the 24-entry table at 0x13B620, whose bytes are not in the project, so the case bodies cannot be drafted. Import that table's bytes (overlay data region at 0x13B620), then rebuild the cases from the target asm. The draft's loop (alEvtqNextEvent and the 0x1C accumulate) is a usable skeleton once the table is in.",
   "by": "claude-haiku-114",
   "created_at": 1797819421.2888,
@@ -6625,7 +6625,7 @@
   "score_after": 32207
  },
  {
-  "function": "func_80119768",
+  "function": "envMixerProcessEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on the u16 at (type+0x8) dispatches through the 17-entry table at 0x13AFA8, which is not in a loaded part of the ROM (read_data reports this), so case bodies can't be drafted. Import that table's bytes, then rebuild the cases from the target asm. The draft also needs the D_0013AF98/AF9C/0x13AFA8 constants declared before use.",
   "by": "claude-haiku-114",
   "created_at": 1797819436.1865878,
@@ -6633,7 +6633,7 @@
   "score_after": 26218
  },
  {
-  "function": "func_802031A8",
+  "function": "loadOverlayImages",
   "text": "Best candidate is my clean rewrite, revision 40017d3183cdadf9c6bf, score 6361 (71.8%). The saved-best draft (revision b909eb4434ac67e9ae62, historical 2701) has junk locals (phantom_wide, aliased sp38/sp1EC) and is not a good base. Structure in the rewrite: g = D_800D9298 base pointer (needed: the target keeps &D_800D9298 in s1 and loads 0x254(s1); direct global access folds offsets into absolute addresses). Loop 1 (j < 0x60): tab[j] = (b9*bA*mode [+7 if negative]) >> 3; ent->m304[j] = ent->m304 + (rec.w4 - recp->m18); loop 2 (j < 0x60, k = 4+8j): if (thr < tab[j]) call func_8010139C, func_80101568(obj, a1v, s0[4], s0[5], s0[6], s0[5], 0, tab[j], m304[j], 0, m8*2, *ent->m488, m8), func_80138398, j++, func_801013BC. Frame: target 0x220, ours 0x218 (one spill slot missing); register roles differ (target: fp=recp, s7=mode, s6=ent, s5=off, s4=k, s3=j, s1=&D_800D9298). Next step: make the frame 0x220 by adding one more local (for example keep h2 or the per-entry value live across the calls), then permute the locals so mode is s7 and recp is fp.",
   "by": "claude-haiku-115",
   "created_at": 1797819460.408771,
@@ -6711,7 +6711,7 @@
   "score_after": 21811
  },
  {
-  "function": "func_8012B974",
+  "function": "handleSndVoiceEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the 9-case switch's jump table (read via lui $at,0x14 / lw -0x4940($at), i.e. 0x0013B6C0) is not in the loaded ROM per read_data, so the case bodies cannot be drafted or scored. Blocked on table data, not on C. Next step: import the jump-table bytes (overlay memory region or ROM offset for 0x0013B6C0), then regenerate the draft and draft the 9 cases.",
   "by": "claude-haiku-115",
   "created_at": 1797819657.1853702,
@@ -6736,7 +6736,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:17113d2aa19f49d966a9d0e1778ee6977daf6c72e5eb268f4fc74075887e4cb0"
  },
  {
-  "function": "func_80128740",
+  "function": "seqpRunEventQueue",
   "text": "Blocked, not drafted. read_data(0x0013B548) says the jump table is not in a loaded part of the ROM, so the 24-way switch cases (u16 at +0x38, default to func_80128C20) cannot be written. The stub compiled at 31907 (3.8%) is only the loop head and is not a meaningful attempt. Next step: load the segment holding 0x13B548 or import the table bytes, then redraft the switch.",
   "by": "claude-haiku-115",
   "created_at": 1797819780.3993258,
@@ -6857,7 +6857,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f819e051aa6ee9182534beeef3d85abccd32b49433f3b11637910bfd7967c86c"
  },
  {
-  "function": "func_801047D8",
+  "function": "mat4Invert",
   "text": "Not matched. Best 13060 (43.7%) from a clean 4x4 Gauss-Jordan written from the assembly: f32 aug[4][8] at sp+0 (row stride 32 bytes), s32 piv[4] at sp+0x80, frame 0x90. The draft's 8x8 / 16-entry arrays were wrong (frame mismatch, fixed). Remaining: (1) the 1.0f and 0.0f literals become .rdata refs ('your code refers to .rdata+0x4'); the target loads 1.0f from 0x13A520 (lui 0x14 / lwc1 -0x5AE0) and uses mtc1 $zero for 0.0, so write them as *(f32 *)0x13A520 and 0.0 via an int zero. (2) The target's init loop uses byte offsets (row*16 from arg1, col offset from 0x10) and the pivot search and elimination loops are structured differently (goto-style loops with stride pointers); the register order is off throughout. Next step: fix the literals first, then re-express the elimination loops with pointer stride variables (t1..t5 in the asm) to match the loop shape.\nclean 4x4 Gauss-Jordan with f32 aug[4][8], s32 piv[4]\n13060 (43.7%), frame size now matches",
   "by": "claude-haiku-115",
   "created_at": 1797820138.206348,
@@ -6866,7 +6866,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7e8971f79411a8c4be4e32be09198968cfb460d7f1e32296c54c8c8e2636e1e2"
  },
  {
-  "function": "func_80206720",
+  "function": "applyObjEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C. Confirmed: read_data(0x0020A850) reports it is not in a loaded part of the ROM, so the jump table jtbl_20A850 (switch dispatch at the top) cannot be read and the switch cases cannot be drafted. The tail (bit-flag update at D_800D9540+0xD7C with the 1<<(s0&7) mask, calls to func_80208378 and func_8020968C) is in the draft but unverified. Next step: load the 0x20xxxxxx overlay's segment so the table bytes are readable, then regenerate the switch cases.",
   "by": "claude-haiku-115",
   "created_at": 1797820146.369403,
@@ -6874,7 +6874,7 @@
   "score_after": 23214
  },
  {
-  "function": "func_8020704C",
+  "function": "routeResourceMsg",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C. Confirmed: read_data(0x0020A878) reports it is not in a loaded part of the ROM, so jtbl_20A878 and jtbl_20A8B8 cannot be read and the switch cases cannot be drafted. Same overlay blocker as func_80206720 (0x20xxxxxx). The draft also has compile errors (unset_v0 undeclared where D_800D9548 is meant, return-from-integer warnings) that need fixing once the tables are loaded. Next step: make the 0x20xxxxxx overlay segment readable, then rewrite the switch cases and fix the undeclared name.",
   "by": "claude-haiku-115",
   "created_at": 1797820156.668376,
@@ -6882,7 +6882,7 @@
   "score_after": null
  },
  {
-  "function": "func_80118F6C",
+  "function": "fxDelayInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C. Confirmed: read_data(0x0013AF60) reports it is not in a loaded part of the ROM, so the 6-case switch table cannot be read and the cases cannot be drafted. Same missing-segment problem as func_11794C (0x13AEE8). The draft also has compile errors (M2C_FIELD applied to void*, '(f32 *)(s32 *)' casts, constants 0x13AF78/0x13AF80/0x13AF88/0x13AF90 undeclared). Next step: make the 0x13Axxxx segment readable (search_rom or the memory_regions entry), then draft the switch and fix the casts.",
   "by": "claude-haiku-115",
   "created_at": 1797820162.029143,
@@ -6890,7 +6890,7 @@
   "score_after": 10712
  },
  {
-  "function": "func_8011D8DC",
+  "function": "fftRunRadix2",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). The recorded -O0 FFT draft scores 10886 (64.2%) under sn-n64-281 -O0; the -O2 best is 35915. Next step: try the -O0 draft with try_compiler, then fix the stack-slot order of i/j/k before touching registers.",
   "by": "claude-haiku-115",
   "created_at": 1797820171.544224,
@@ -6915,7 +6915,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
  },
  {
-  "function": "func_80129A24",
+  "function": "seqpProcessEvents",
   "text": "Cannot get closer: blocked on data. read_data(0x0013B620) reports the 24-entry jump table is not in a loaded ROM part, so the switch case bodies cannot be drafted. The compiled stub reaches 26 of 335 instructions (score 32347, worse than saved best 32207). Next step once the 0x13Axxxx segment is loaded: import the 24 table words at 0x13B620, then write each case from the target asm.",
   "by": "claude-haiku-115",
   "created_at": 1797820242.685884,
@@ -6924,7 +6924,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9881d938ee385fc8dfe605ffb8fe045c978c5a97d8421bff1bec1a717c880351"
  },
  {
-  "function": "func_80119768",
+  "function": "envMixerProcessEvents",
   "text": "Cannot get closer: blocked on data. read_data(0x0013AFA8) reports the 17-entry jump table is not in a loaded ROM part, so the switch case bodies cannot be drafted. The saved best 26218 is a machine draft with the switch cut. A stub compile scores 31568 (30 of 339 instructions), worse than saved best. Next step once the 0x13Axxxx segment is loaded: import the 17 table words at 0x13AFA8, then write the cases from the target asm.",
   "by": "claude-haiku-115",
   "created_at": 1797820254.301599,
@@ -6942,7 +6942,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
  },
  {
-  "function": "func_80206720",
+  "function": "applyObjEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. read_data(0x0020A850) reports it is not in a loaded part of the ROM, so the switch's jump table jtbl_20A850 cannot be read and the first switch arm (the early return at temp_v1 < 9) cannot be drafted. The tail (bit-flag update at D_800D9540+0xD7C, calls to func_80208378 with 0xA/0xB/9) is drafted in the best candidate, but the whole function cannot match until the table bytes are imported for the 0x20xxxxxx overlay. Next step: import the overlay's table bytes (memory_regions for the overlay), then regenerate the switch cases and compile.",
   "by": "claude-haiku-115",
   "created_at": 1797823743.10368,
@@ -6950,7 +6950,7 @@
   "score_after": 21178
  },
  {
-  "function": "func_80206720",
+  "function": "applyObjEvent",
   "text": "Not matched. Blocked on data: read_data(0x0020A850) reports it is not in a loaded ROM part, so the switch's jump table (jtbl_20A850) cannot be read and its 9 cases cannot be drafted. Saved best (21178) remains the starting point; my latest candidate (9f758a965dba24316082) scored 22642 and emits 122 of 267 target instructions, so it is a stub and worse than saved best. The tail (flag bits at D_800D9540+0xD7C, calls to func_80208378 with 0xA/0xB/9) is structurally plausible. Next step: import the overlay's bytes (memory_regions for 0x20xxxxxx), read jtbl_20A850 entries, then regenerate the switch cases before compiling.\ncompiled m2c-style tail with jtbl_20A850 extern and a do-while search loop\nscore 22642, 122/267 instructions; stub, worse than saved best 21178",
   "by": "claude-haiku-114",
   "created_at": 1797823802.111308,
@@ -6959,7 +6959,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:b898cfc828cba1eca64f37875e3019e101f76fd60c33dfe83fdb4179eefb8717"
  },
  {
-  "function": "func_80118F6C",
+  "function": "fxDelayInit",
   "text": "Blocked on data, not C. The switch at the top (lbu 0x1C(arg1), addiu -1, sltiu 6) dispatches via lui $at,0x140000>>16; lw -0x50A0($at), i.e. jump table at 0x0013AF60. read_data reports 0x0013AF60 is not in a loaded part of the ROM, so the case bodies cannot be checked. Same missing-segment issue as func_11794C (0x13AEE8). The machine draft does not compile as written (M2C_FIELD on void*, (f32 *)(s32 *) casts, undeclared constants at 0x13AF78/0x13AF80/0x13AF88/0x13AF90). Compiled only a 4-line stub this session (score 24448, 20 of 257 instructions); it is not a useful start. Saved best 10712 is the draft-based attempt.\nConfirmed the data gap; compiled a 4-line stub (score 24448, not useful).\nStub has 20 of 257 target instructions; no structure recovered.",
   "by": "claude-haiku-115",
   "created_at": 1797864693.40611,
@@ -7247,7 +7247,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:916ab35cb9922461da6ccb5612cfdced77718b086700fb592dc9783df21b90ae"
  },
  {
-  "function": "func_80114AD8",
+  "function": "updateCameraFrustumPlanes",
   "text": "Profile probe: this saved C scores 9385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (148 functions of this project were built with it), 10997 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797864743.618529,
@@ -7288,7 +7288,7 @@
   "score_after": 19206
  },
  {
-  "function": "func_8011D8DC",
+  "function": "fftRunRadix2",
   "text": "Not matched. Best under the -O0 profile (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): score 5474, down from 10886. Its frame layout matches the target: base 0x0, k 0x4, i 0x8, wr 0xC, wi 0x10, tmp/tr 0x14, ti 0x18, half 0x1C, m 0x20, dist 0x24, ii 0x28, tw 0x2C, j 0x34. Declaration order is the stack order. The C is the 5474 version: the first loop uses arg5[i] directly (no j temp), and the butterfly uses ii as the loop index with i = ii. Remaining diff: the target indexes arg0[i*2] as sll 1; move; sll 2, but this compiles to sll 3. Register allocation also differs. Tried: a j temp in the swap (6060, worse); the same C twice (no change). Under the function's own -O2 profile, the same C scores 34295 (a stub, 96 of 304 insns). The -O2 path is not worth more effort.",
   "by": "claude-haiku-114",
   "created_at": 1797872181.933294,
@@ -7324,7 +7324,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c743d5a5de6e1b02e49977335c9142188f44415bc21e07a2a94f36178ce69fd5"
  },
  {
-  "function": "func_8012B974",
+  "function": "handleSndVoiceEvent",
   "text": "Blocked on data, same as func_8011794C. The 9-case switch's jump table at 0x0013B6C0 (lui $at,0x14 / lw -0x4940($at)) is not in a loaded ROM part per read_data, so case bodies can't be assigned. Compiled the stub this session (revision 2e78ef648db6f6d93750, score 26415, 12 of 275 instructions). The target has a 0x50 frame with s3-s5 and ra saves, so the body needs a full redraft. Next step: import the table bytes for 0x0013B6C0 (and the 0x0013AEE8 table used by func_8011794C), then redraft from the target assembly.",
   "by": "claude-haiku-114",
   "created_at": 1797880088.10369,
@@ -7333,7 +7333,7 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:85b197bbd2a3e959b256973e2fd8005d9e78d07b9cc70830a7a2874cea4fa254"
  },
  {
-  "function": "func_8020704C",
+  "function": "routeResourceMsg",
   "text": "Blocked on data, same overlay blocker as func_80206720. Two jump tables (jtbl_20A878, jtbl_20A8B8, 0x20xxxxxx overlay) are not in a loaded ROM part, so the switch cases can't be drafted. The saved draft doesn't compile (unset_v0 undeclared where D_800D9548 is meant; return-from-integer warnings). Compiled a body-only stub this session (revision 1892ffd2a4dbf1c4296b, score 31060, 10 of 319 instructions). Next step: import the overlay's table bytes for jtbl_20A878/jtbl_20A8B8, then redraft the 0x48-frame body from the target assembly.",
   "by": "claude-haiku-114",
   "created_at": 1797880099.3722181,
@@ -7493,7 +7493,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf75dcc99836a794e63adfb6fc73930a2fd3c23b9037fa8b4f7925efa0d2f39"
  },
  {
-  "function": "func_8012AC38",
+  "function": "calcVoiceVolume",
   "text": "The saved draft treats the pointer at arg1+0x60 as an integer; use the corrected candidate as the functional starting point. Corrected version scores 30 with six final register differences. The available source and compiler variants did not improve it.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
   "by": "codex-gpt-6.1-terra-13",
   "created_at": 1797891794.148567,
@@ -8139,7 +8139,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:916ab35cb9922461da6ccb5612cfdced77718b086700fb592dc9783df21b90ae"
  },
  {
-  "function": "func_80114AD8",
+  "function": "updateCameraFrustumPlanes",
   "text": "Profile probe: the attempt kept under another profile scores 2285 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (149 functions of this project were built with it), the saved C scores 10997 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798112190.383839,
@@ -8148,7 +8148,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
-  "function": "func_8011D8DC",
+  "function": "fftRunRadix2",
   "text": "Profile probe: the attempt kept under another profile scores 3018 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 34295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798112194.260403,
@@ -9612,7 +9612,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
  },
  {
-  "function": "func_80207C48",
+  "function": "dispatchResourceCommand",
   "text": "Typed rewrite reaches 30 (current saved candidate): sn-n64-281 current profile; Table{cur@4,entries@0xC,busy@0x520,last@0x524}, Entry stride 0x1C {node, layer, sub}; static inline classify(u32 cmd) and static inline defaultMsg (ret=0; switch(classify) case0: switch(cmd){5..8,1,2,15,16,default} case1/2/3 each ret=0); case 2: data = dev==0 ? (s32)ms - last : 0; flags=(s32)ms; literal 1000.0. Residual is only prologue order (s7=a3 vs s5=0) from a `s32 flags = value;` param copy that fixes the s3/s4/s5 assignment. Without the copy (135): only s4/s5 (flags/result) swapped, allocation tie 14/126 vs 10/89: result needs live length +1 or flags -1 with no code; a lockBusy() inline around save/clear in case 2 gives that (165, stray move s6,v0); a `delta` copy of the ternary gives 110; a CALL_UNLOCKED do-while macro in case 2 gives 90 (s3/s4 swap). defaultHandler params, decl orders, copies of other params did not get to 0.",
   "by": "manual-8f8d8b207ddf4a0e",
   "created_at": 1798573026.505543,
@@ -9666,7 +9666,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
  },
  {
-  "function": "func_80204754",
+  "function": "loadOverlayTexture",
   "text": "spck-g44: typed rewrite takes 9945 -> 820 (submitted). Records Rec28 table at +0x260, 8-byte slots at +0x268, separate externs textureEntries/paletteColors, static inline setMode switch used twice, `do { return ...; } while (0)` fixes the return order, sp order desc, desc2, pixels. Left: (1) the palette `if (colors > 0)` branch is `blez; li a1,-1` / nop where the target has annulled `blezl v0,L; li a1,-1` jumping to the else arm (reorg steal from the second if`s slot; no do-while/goto/inline/default-placement form made SN 2.8.1 annul it; SN 2.7.2-0006 does annul with a single -1 before the second if (965) but has the wrong epilogue); (2) with -1 before both ifs the branch is right except the annul bit, and then only the order of the four zero moves (palette, paletteBytes, rowBytes, hasTransparent) differs. prove_chain all families: no gain at 820.",
   "by": "manual-963d3eed23684967",
   "created_at": 1798577032.726619,
@@ -9675,7 +9675,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
  },
  {
-  "function": "func_80204754",
+  "function": "loadOverlayTexture",
   "text": "best 820, one annulled branch and zero-move order left",
   "by": "manual-963d3eed23684967",
   "created_at": 1798577087.476525,
@@ -9698,5 +9698,22 @@
   "created_at": 1798586421.811025,
   "score_before": 435,
   "score_after": 435
+ },
+ {
+  "function": "huffmanDecodeBlock",
+  "text": "[Released without compiling it once; notes not checked by a compile.] make_readable and polish_function both fail with \"compiler context changed ... configuration\" (brief shows -O0 for this range). Renamed readPackedBits, sHuffBits, sHuffBitCount, huffmanDecodeBlock already applied. Remaining: arg0-arg4 and comment.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: make_readable and polish_function both return \"compiler context changed ... configuration\". Names applied: readPackedBits, sHuffBits, sHuffBitCount, huffmanDecodeBlock. Next: retry arg0-arg4 renames and comment once the configuration error clears.",
+  "by": "claude-haiku-288",
+  "created_at": 1798587990.968718,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "envMixerProcessEvents",
+  "text": "Renamed from func_80119768 (EnvFilter handler). Header has EnvMixer/EnvFilter/EnvEvent/EnvStart/Cmd and globals envPanGains. Readable rewrites reached score 1580 at best; remaining mismatch is argument order/regalloc around the compoundRate calls in case 11/12/16 and one branch offset in case 13. Renaming func_80119D84 is rejected while this function stays matched.\n\n[Released without compiling it once; notes not checked by a compile.] Still unpolished: best readable attempts mismatch (scores 1580 to 7125). Needs a make_readable that keeps the compoundRate argument order and call shape of the matched C; try a version that changes only names and comments on the prepared (VRALEnv-style) text.",
+  "by": "claude-haiku-289",
+  "created_at": 1798588216.599307,
+  "score_before": 7125,
+  "score_after": 1580,
+  "handoff_inputs": "0623de422f3288f5d0276fd183033c7964bba759d11a68e1527bc3b021418441:95ab3890138ca86b278cd0aed5c3d2b261a954f027f23917f22b9b1e08dd48ff:32d07b52a56abcdc8cf4c047e8488cba005e126302c07c9d188e9e26d3026fc8"
  }
 ]

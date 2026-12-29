@@ -5,7 +5,7 @@ typedef struct { char pad0[0x8]; s32 m8; s32 mC; } Rec_v1;
 typedef struct { char pad0[0x184]; f32 m184; f32 m188; } Rec_s0;
 
 M2C_UNK updateSwayVoice(s32, s32 *, M2C_UNK);
-M2C_UNK func_80126DD0(s32, f32, f32, f32, s32);
+M2C_UNK setSwayVoicePosition(s32, f32, f32, f32, s32);
 s32 findVoiceBySound(s32, s32);
 s32 spawnTrackEntry(void *, void *, s32, s32, f32);
 M2C_UNK applyWobble(s32, s32 *, s32);
@@ -41,7 +41,7 @@ extern u8 swayVoiceTemplates[];
     pos[1] = ((Rec_arg2 *) startPos)->m4;
     pos[2] = ((Rec_arg2 *) startPos)->m8;
     applyWobble(wobbleKey, (s32 *) pos, flags);
-    func_80126DD0(slot, pos[0], pos[1], pos[2], 0);
+    setSwayVoicePosition(slot, pos[0], pos[1], pos[2], 0);
     params = slotOffset + (swayVoiceTemplates + 0xC);
     ((Rec_v1 *) params)->mC = ((Rec_v1 *) params)->m8 = (s32) (((f32) ((Rec_v1 *) params)->m8) * scale);
     camCtl = slotOffset + (swayVoiceTemplates - 0x104);

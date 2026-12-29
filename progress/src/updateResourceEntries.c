@@ -20,7 +20,7 @@ void endEntryUpdate(void);
 void updateFlaggedEntry(void *entry, Args10 params);
 void resetTextDefaultClip(void);
 void calcNodeRect(s32 *, s32 *, void *, Args10 *);
-void func_80207888(void *, s32, s32, void *, s32);
+void sendToResourceEntries(void *, s32, s32, void *, s32);
 
 /* Per-frame pass: sets up the shared update params from the table origin and screen size, advances the frame timer, then updates and places every entry between first and last. */ void updateResourceEntries(void) {
     Args10 entryParams;
@@ -48,7 +48,7 @@ void func_80207888(void *, s32, s32, void *, s32);
     }
     frameMs = nowMs - D_800411F0;
     D_800411F0 = nowMs;
-    func_80207888(0, 0xE0A, 0, &entryParams, frameMs);
+    sendToResourceEntries(0, 0xE0A, 0, &entryParams, frameMs);
     for (i = gResourceTable->first; i <= gResourceTable->last; i++) {
         beginEntryUpdate();
         updateFlaggedEntry(gResourceTable->entries[i].entry, entryParams);
@@ -56,5 +56,5 @@ void func_80207888(void *, s32, s32, void *, s32);
         endEntryUpdate();
         calcNodeRect(rectA, rectB, gResourceTable->entries[i].entry, &entryParams);
     }
-    func_80207888(0, 0xE0A, 1, 0, frameMs);
+    sendToResourceEntries(0, 0xE0A, 1, 0, frameMs);
 }

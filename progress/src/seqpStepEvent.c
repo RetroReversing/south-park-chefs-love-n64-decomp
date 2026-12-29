@@ -1,10 +1,10 @@
 /* identical to func_80143F20 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80030D4C in PENNY RACERS (matched), with its names changed by decompdecomp */
-extern char D_0013B608[];
-extern char D_0013B60C[];
+extern char seqpAssertInfo[];
+extern char seqpSourceFile[];
 
 void alEvtqPostEvent(void *a0, s16 *a1, s32 a2);
-void func_8012A104(void *a0, s16 *a1);
+void seqpHandleMidiEvent(void *a0, s16 *a1);
 void seqpHandleTempoMeta(void *a0, s16 *a1);
 void seqpQueueNextEvent(void *a0);
 void parseMidiEvent(void *a0, s16 *a1);
@@ -17,7 +17,7 @@ void debugAssertNoOp(char *a0, char *a1, s32 a2);
         parseMidiEvent(*(void **)((u8 *)seqp + 0x18), event);
         switch (event[0]) {
         case 1:
-            func_8012A104(seqp, event);
+            seqpHandleMidiEvent(seqp, event);
             seqpQueueNextEvent(seqp);
             return;
         case 3:
@@ -30,7 +30,7 @@ void debugAssertNoOp(char *a0, char *a1, s32 a2);
             alEvtqPostEvent((u8 *)seqp + 0x48, event, 0x7FFFFFFF);
             return;
         default:
-            debugAssertNoOp(D_0013B608, D_0013B60C, 412);
+            debugAssertNoOp(seqpAssertInfo, seqpSourceFile, 412);
             break;
         }
     }

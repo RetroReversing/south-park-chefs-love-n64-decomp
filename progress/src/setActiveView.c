@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801128C4();                            /* extern */
+M2C_UNK gfxSetupLights();                            /* extern */
 M2C_UNK setScreenViewport();                            /* extern */
 M2C_UNK appendCursorRenderState();                            /* extern */
 M2C_UNK appendScreenScissorState();                            /* extern */
@@ -35,5 +35,5 @@ extern s32 activeViewIndex;
     appendCursorRenderState();
     appendScreenScissorState();
     setScreenViewport();
-    func_801128C4();
+    gfxSetupLights();
 }

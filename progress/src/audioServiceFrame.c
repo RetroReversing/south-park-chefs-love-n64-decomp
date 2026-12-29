@@ -23,7 +23,7 @@ void audioPeekFrameMsg(void); /* matched callee */
 void beginGfxTask(s32, s32); /* matched callee */
 s32 audioAccountBytes(s32);                             /* extern */
 M2C_UNK flipAudioBuffers();                            /* extern */
-M2C_UNK func_801128C4();                            /* extern */
+M2C_UNK gfxSetupLights();                            /* extern */
 M2C_UNK setScreenViewport();                            /* extern */
 M2C_UNK func_80136758();                            /* extern */
 M2C_UNK gfxFinishTask();                            /* extern */
@@ -71,7 +71,7 @@ extern f64 audioLastTime;
     audioLastBytes = sampleBytes;
     beginGfxTask(sampleBytes, D_800C054C);
     setScreenViewport();
-    func_801128C4();
+    gfxSetupLights();
     func_80136758();
     audioFrameCount += 1;
 }

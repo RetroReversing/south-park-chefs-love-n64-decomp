@@ -41,7 +41,13 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Build
 
 1. Keep both generated private inputs: `baserom.z64` (expanded analysis image) and `baserom.cartridge.z64` (original normalized cartridge). Reimport and export your ROM to regenerate them; the original cartridge alone is not the expanded analysis input.
-2. `python3 build.py` (it uses decompdecomp's period compiler and assembler, so decompdecomp must be installed).
+2. `python3 -m pip install -r requirements.txt` (Python 3.9 or later), unless decompdecomp is installed.
+3. `python3 build.py`. With decompdecomp installed it uses decompdecomp's period compiler and assembler; without it,
+   the first build downloads the same pinned compiler and binutils (checked against their SHA-256) into
+   `~/.cache/decompdecomp-build` (`DECOMP_TOOLS` picks another folder). On macOS the MIPS binutils are built from
+   their pinned source, as some compilers are on Apple Silicon: that needs Xcode's command line tools, and Intel
+   programs run under Rosetta. Before it downloads proprietary software the build asks; `DECOMP_ACCEPT_LICENSES=1`
+   answers yes. Only `python3 build.py check NAME`, which uses its matcher, needs decompdecomp.
 
 ## Layout
 

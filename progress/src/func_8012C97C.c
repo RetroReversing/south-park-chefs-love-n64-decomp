@@ -33,7 +33,7 @@ s32 func_8012CEE8(void *, s32, s32, Vec3 *);
 s32 findVoiceBySound(s32, s32);
 void updateTrack(void *, Voice *, s32);
 void func_8012D3AC(void *, Voice *);
-void func_80126DD0(s32, f32, f32, f32, s32);
+void setSwayVoicePosition(s32, f32, f32, f32, s32);
 void semaphoreWait(s32 *, s32);
 void func_80126110(s32, Vec3 *, s32);
 void refreshVoicePan(s32);
@@ -99,7 +99,7 @@ s32 func_8012C97C(Actor *actor, s32 unused, f32 pitch, s32 wobbleKey, s32 trackK
     mix->baseVolume = mix->volume = (s32)((f32)mix->volume * pitch);
     updateTrack(actor, voice, side);
     func_8012D3AC(actor, voice);
-    func_80126DD0(slot, pos.x, pos.y, pos.z, 0);
+    setSwayVoicePosition(slot, pos.x, pos.y, pos.z, 0);
     semaphoreWait((s32 *)(swayVoiceTemplates + 0x1B3C), 1);
     func_80126110(sound, &pos, 0);
     refreshVoicePan(slot);

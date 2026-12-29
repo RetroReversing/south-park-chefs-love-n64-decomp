@@ -12,7 +12,7 @@ void getClipBox(s32 *, s32 *, s32 *, s32 *);
 void setClipBox(s32, s32, s32, s32);
 s32 intersectRect(void *, void *);
 void flushTextBatch(void);
-s32 func_80204754(s32, s32);
+s32 loadOverlayTexture(s32, s32);
 void emitRenderMode(s32);
 void loadGlyphTexture(s32);
 void drawLetter(f32, f32, f32, f32, f32, s32);
@@ -61,7 +61,7 @@ void drawGlyphNode(Node *glyphNode, Vec3 pos, s32 arg4, s32 arg5, Rgba tint) {
     if (batchOverlaps(&glyphRect)) {
         flushTextBatch();
     }
-    glyphTexture = func_80204754(glyphNode->texture, 1);
+    glyphTexture = loadOverlayTexture(glyphNode->texture, 1);
     packedColor = (tint.r << 24) | 0xFFFFFF;
     setTextRenderMode();
     loadGlyphTexture(glyphTexture);

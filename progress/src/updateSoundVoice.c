@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void playSoundVoice(s16); /* matched callee */
 M2C_UNK alSndpSetPan(M2C_UNK *, u8);                /* extern */
-M2C_UNK func_80126DD0(s16, s32, s32, s32, s32);     /* extern */
+M2C_UNK setSwayVoicePosition(s16, s32, s32, s32, s32);     /* extern */
 s32 sndVoiceBindTableEntry(s16);                             /* extern */
 M2C_UNK resetSwayVoice(s16);                    /* extern */
 M2C_UNK updateVoiceEnvelope(s16);                         /* extern */
@@ -56,7 +56,7 @@ extern u8 swayVoiceTemplates[];
         return;
     }
     if (temp_a0 & 0x400) {
-        func_80126DD0(voiceIdx, M2C_FIELD(voiceRec, s32 *, 0x3C), M2C_FIELD(voiceRec, s32 *, 0x40), M2C_FIELD(voiceRec, s32 *, 0x44), 1);
+        setSwayVoicePosition(voiceIdx, M2C_FIELD(voiceRec, s32 *, 0x3C), M2C_FIELD(voiceRec, s32 *, 0x40), M2C_FIELD(voiceRec, s32 *, 0x44), 1);
     }
     updateVoiceEnvelope(voiceIdx);
     sum = (s32)sndPlayer;

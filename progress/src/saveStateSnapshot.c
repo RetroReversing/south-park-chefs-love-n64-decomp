@@ -3,12 +3,12 @@
 typedef struct { s32 w[4]; } W4;
 typedef struct { s32 w[2]; } W2;
 
-extern u8 D_800CCDB8[];
-s32 func_801128C4();
+extern u8 gLightingState[];
+s32 gfxSetupLights();
 
-/* Copies the 0x50-byte state block at state into the snapshot buffer D_800CCDB8, then calls func_801128C4. */ void saveStateSnapshot(u8 *state) {
+/* Copies the 0x50-byte state block at state into the snapshot buffer gLightingState, then calls gfxSetupLights. */ void saveStateSnapshot(u8 *state) {
     u8 *stateSrc = state;
-    u8 *snapshot = D_800CCDB8;
+    u8 *snapshot = gLightingState;
     u8 *stateEnd = stateSrc + 0x50;
 
     do {
@@ -17,5 +17,5 @@ s32 func_801128C4();
         snapshot += 0x10;
     } while (stateSrc != stateEnd);
     *(W2 *)snapshot = *(W2 *)stateSrc;
-    func_801128C4();
+    gfxSetupLights();
 }

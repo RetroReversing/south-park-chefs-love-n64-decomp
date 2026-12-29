@@ -1,9 +1,9 @@
 extern s32 (**msgState)();
 extern s32 sendResourceCommand(s32, s32, s32, s16, s32);
 extern s32 getCurrentLayerIndex(void);
-extern s32 func_80206244(void *);
+extern s32 handleToggleResourceMsg(void *);
 extern s32 func_80206588(void *);
-extern s32 func_80206720(void *);
+extern s32 applyObjEvent(void *);
 extern s32 func_80206B4C(void *);
 extern s32 handleMsgStateThree(void *);
 
@@ -31,7 +31,7 @@ void dispatchMessage(void *msg) {
             switch (state) {
             case 1:
                 F16(msg, 0) = state;
-                func_80206244(msg);
+                handleToggleResourceMsg(msg);
                 break;
             case 2:
                 F16(msg, 0) = state;
@@ -39,7 +39,7 @@ void dispatchMessage(void *msg) {
                 break;
             case 4:
                 F16(msg, 0) = 3;
-                func_80206720(msg);
+                applyObjEvent(msg);
                 break;
             }
             break;

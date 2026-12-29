@@ -21,7 +21,7 @@ M2C_UNK initHeapLists();                            /* extern */
 M2C_UNK addHeapRegion(s32, s32);                    /* extern */
 M2C_UNK initHeapsOnce();                            /* extern */
 M2C_UNK initGfxTaskSystem(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80124930();                            /* extern */
+M2C_UNK initRomLoader();                            /* extern */
 M2C_UNK func_803008A4(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK D_124468;
 extern M2C_UNK *D_800C4458;
@@ -49,7 +49,7 @@ extern s32 gPoolSlotMap;
     initHeapsOnce();
     initSinTable();
     D_800C4458 = &D_124468;
-    func_80124930();
+    initRomLoader();
     initGfxTaskSystem(&D_800D7460, 0xE);
     func_803008A4(0, 0);
 }

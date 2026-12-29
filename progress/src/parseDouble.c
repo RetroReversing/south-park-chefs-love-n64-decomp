@@ -1,4 +1,4 @@
-f64 func_80101E7C(f64, f64);
+f64 mathPow(f64, f64);
 
 /* Parses a decimal string (optional sign, digits, fraction, exponent) into a double, like atof. */ f64 parseDouble(u8 *str) {
     f64 __repair_pin_0 = 0.0;
@@ -87,7 +87,7 @@ f64 func_80101E7C(f64, f64);
                 } while (expValue != (__repair_pin_0 = 0.0));
             }
         } else {
-            powerOf10 = func_80101E7C(*(f64 *)0x13AB28, expValue);
+            powerOf10 = mathPow(*(f64 *)0x13AB28, expValue);
         }
         if (expSign < 0.0) {
             return (sign * (intPart + (fracPart / fracScale))) / powerOf10;

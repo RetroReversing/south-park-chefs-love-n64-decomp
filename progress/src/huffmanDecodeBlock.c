@@ -8,81 +8,81 @@ s16 copyElemValues(ElemList2 *, s16 *);
 extern u16 sHuffBits;
 extern u16 sHuffBitCount;
 
-s16 huffmanDecodeBlock(Ent *arg0, s16 *arg1, s16 arg2, u16 *arg3, s32 arg4) {
+/* Decodes Huffman-coded samples from the shared bit buffer into out until outCount values are filled, switching to the next block table as each block's range is reached; returns the number of values written or -1 on read failure. */ s16 huffmanDecodeBlock(Ent *blocks, s16 *out, s16 outCount, u16 *blockIndexOut, s32 src) {
     s16 node = 0;
     u16 bit;
-    s16 next;
-    s16 idx;
+    s16 child;
+    s16 blockIdx;
     Book *book;
     Node *tree;
     s16 i;
-    s16 code;
-    u16 cnt;
-    u16 k;
-    u16 len;
+    s16 symbol;
+    u16 elemCount;
+    u16 elemIdx;
+    u16 elemLen;
 
-    *arg3 = 0;
-    idx = 0;
-    book = arg0[idx].f10;
+    *blockIndexOut = 0;
+    blockIdx = 0;
+    book = blocks[blockIdx].f10;
     tree = book->m20;
     i = 0;
-    while (i < arg2) {
+    while (i < outCount) {
         if (sHuffBitCount != 0) {
             bit = sHuffBits & 0x8000;
             sHuffBits <<= 1;
             sHuffBitCount--;
             if (bit) {
-                next = tree[node].r;
+                child = tree[node].r;
             } else {
-                next = tree[node].l;
+                child = tree[node].l;
             }
-            if (tree[next].l != 0x800) {
-                node = next;
+            if (tree[child].l != 0x800) {
+                node = child;
             } else {
-                code = tree[next].r;
+                symbol = tree[child].r;
                 node = 0;
-                if ((code & 0xF00) == 0 || (code & 0xF00) == 0xF00) {
-                    arg1[i] = code;
+                if ((symbol & 0xF00) == 0 || (symbol & 0xF00) == 0xF00) {
+                    out[i] = symbol;
                     i++;
-                } else if (code == 0x900) {
-                    code = sHuffBits;
-                    if (!(u16)readPackedBits(&sHuffBits, book->mE, 1, 0, arg4)) {
+                } else if (symbol == 0x900) {
+                    symbol = sHuffBits;
+                    if (!(u16)readPackedBits(&sHuffBits, book->mE, 1, 0, src)) {
                         return -1;
                     }
-                    code |= sHuffBits >> sHuffBitCount;
+                    symbol |= sHuffBits >> sHuffBitCount;
                     sHuffBits <<= 0x10 - sHuffBitCount;
-                    arg1[i] = code;
+                    out[i] = symbol;
                     i++;
-                } else if ((code & 0xF00) == 0xA00) {
-                    k = code & 0xFF;
-                    len = book->m1C[k].m1AE;
-                    cnt = copyElemValues(&book->m1C[k], &arg1[i]);
-                    i += cnt;
-                } else if ((code & 0xF00) == 0xB00) {
-                    while (i < arg2) {
-                        arg1[i++] = 0;
+                } else if ((symbol & 0xF00) == 0xA00) {
+                    elemIdx = symbol & 0xFF;
+                    elemLen = book->m1C[elemIdx].m1AE;
+                    elemCount = copyElemValues(&book->m1C[elemIdx], &out[i]);
+                    i += elemCount;
+                } else if ((symbol & 0xF00) == 0xB00) {
+                    while (i < outCount) {
+                        out[i++] = 0;
                     }
                     {
-                    while (arg0[idx].f4 + arg0[idx].f8 <= arg2) {
-                        idx++;
-                        (*arg3)++;
+                    while (blocks[blockIdx].f4 + blocks[blockIdx].f8 <= outCount) {
+                        blockIdx++;
+                        (*blockIndexOut)++;
                     }
                     }
-                    return arg2;
+                    return outCount;
                 } else {
                 }
-                if (i >= arg0[idx].f4 + arg0[idx].f8) {
-                    idx++;
-                    (*arg3)++;
-                    book = arg0[idx].f10;
+                if (i >= blocks[blockIdx].f4 + blocks[blockIdx].f8) {
+                    blockIdx++;
+                    (*blockIndexOut)++;
+                    book = blocks[blockIdx].f10;
                     tree = book->m20;
-                    if (idx >= 3) {
+                    if (blockIdx >= 3) {
                         __builtin_mips_debug_break_1_2();
                     }
                 }
             }
         } else {
-            if (!(u16)readPackedBits(&sHuffBits, 0x10, 1, 0, arg4)) {
+            if (!(u16)readPackedBits(&sHuffBits, 0x10, 1, 0, src)) {
                 return -1;
             }
             sHuffBitCount += 0x10;

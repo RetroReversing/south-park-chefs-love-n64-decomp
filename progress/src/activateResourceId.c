@@ -38,7 +38,7 @@ void resetCurrentNode(void);
 void freeAllocSlot(Slot *);
 s32 sendResourceCommand(s32, s32, s32, s32, s32);
 s32 resourceDispatch(s32, s32, s32, s32, s32);
-s32 func_80207C48(s32, s32, s32, s32);
+s32 dispatchResourceCommand(s32, s32, s32, s32);
 f64 getAudioElapsedSeconds(void);
 
 static inline s32 post(s32 cmd, s32 data, s32 flags, s32 extra) {
@@ -85,7 +85,7 @@ static inline s32 postCurrent(s32 cmd, s32 data, s32 flags, s32 extra) {
             flags = (s32)(getAudioElapsedSeconds() * *(f64 *)0x20A9D0);
             data = flags - gResourceTable->last;
         }
-        return func_80207C48(cmd, data, flags, extra);
+        return dispatchResourceCommand(cmd, data, flags, extra);
     }
     return 0;
 }

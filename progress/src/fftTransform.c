@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8011D8DC(s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK fftRunRadix2(s32, s32, s32, s32, s32, s32); /* extern */
 
 /* Runs an in-place FFT over the data using the tables of an FftContext. */
 void fftTransform(s32 data, FftContext *ctx, s32 direction) {
-    func_8011D8DC(data, ctx->size, direction, (s32)ctx->cosTab, (s32)ctx->sinTab, (s32)ctx->bitRev);
+    fftRunRadix2(data, ctx->size, direction, (s32)ctx->cosTab, (s32)ctx->sinTab, (s32)ctx->bitRev);
 }

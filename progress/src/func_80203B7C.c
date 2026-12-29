@@ -74,9 +74,9 @@ extern void freeAllocation(void *ptr);
 extern void memsetBytes(void *dst, s32 value, s32 size);
 extern void resetImageDesc();
 extern void copyString(char *dst, char *src);
-extern void func_80202D80(void);
+extern void preloadOverlayTextures(void);
 extern void loadOverlayChunks(void);
-extern void func_802031A8(void);
+extern void loadOverlayImages(void);
 extern void func_80203688(void *a, void *b, s32 c);
 extern void func_80203998(s32);
 
@@ -112,7 +112,7 @@ void func_80203B7C(char *name) {
             resetImageDesc(&gOverlayState.images[i]);
         }
         if (D_8004116C != 0) {
-            func_80202D80();
+            preloadOverlayTextures();
         }
     }
     gOverlayState.m27C = gOverlayState.m22C >> 3;
@@ -181,7 +181,7 @@ void func_80203B7C(char *name) {
         }
         freeAllocation(offsets);
         if (D_8004116C != 0) {
-            func_802031A8();
+            loadOverlayImages();
         }
     } else {
         gOverlayState.numSlots = 0;

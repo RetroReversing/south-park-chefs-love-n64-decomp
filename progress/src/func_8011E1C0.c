@@ -1,4 +1,4 @@
-extern s16 D_800C0AE8;
+extern s16 packedBitsLeft;
 extern s16 sHuffBits;
 extern s16 sHuffBitCount;
 extern s16 D_800C0AEE;
@@ -22,7 +22,7 @@ u32 func_8011E1C0(s32 *data, u32 rate, s32 *out) {
     D_800CDB04++;
     D_800C0AEE = 0;
     D_800C0AF0 = 0;
-    D_800C0AE8 = 0;
+    packedBitsLeft = 0;
     sHuffBits = 0;
     sHuffBitCount = 0;
     *out = D_800CDAF0;

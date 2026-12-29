@@ -50,7 +50,7 @@ extern s32 D_800C0550;
 extern s32 D_800C0554;
 extern s32 activeViewIndex;
 extern s32 debugViewport;
-extern Rec_func_801125C0_ccdb8 D_800CCDB8;
+extern Rec_func_801125C0_ccdb8 gLightingState;
 extern u8 D_124580[];
 
 /* Initialises the screen grid for the given width and height: resets the eight entry records, sets up the grid buffers and clears the display state. */ s32 initScreenGrid(s32 width, s32 height, s32 arg2, s32 arg3) {
@@ -90,8 +90,8 @@ extern u8 D_124580[];
     sRenderState = 1;
     resetScreenGridRecord(&debugViewport);
     debugViewport = 1;
-    memsetBytes(&D_800CCDB8, 0, 0x58);
-    D_800CCDB8.m4 = -1;
+    memsetBytes(&gLightingState, 0, 0x58);
+    gLightingState.m4 = -1;
     setClipBox(0, 0, D_800C0550 - 1, D_800C0554 - 1);
     return 0;
 }

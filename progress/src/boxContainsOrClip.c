@@ -2,7 +2,7 @@
 /* identical to func_80113D90 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct { s32 f[3]; } S3i;
 
-s32 func_80115738(void *, f32 *, void *);
+s32 boxIsVisible(void *, f32 *, void *);
 
 /* Tests an object's position against the box from boxMin to boxMax. Returns 1 when it is inside; otherwise builds the box's corner points in corners and returns the result of the clip routine. */ s32 boxContainsOrClip(void *obj, f32 *boxMin, f32 *boxMax) {
     f32 corners[27];
@@ -42,7 +42,7 @@ block_7:
         corners[21] = boxMax[0];
         corners[22] = boxMax[1];
         corners[23] = boxMax[2];
-        result = func_80115738(obj, corners, boxMax);
+        result = boxIsVisible(obj, corners, boxMax);
     }
     return result;
 }

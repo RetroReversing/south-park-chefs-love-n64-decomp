@@ -1,5 +1,5 @@
-extern char D_0013B608[];
-extern char D_0013B60C[];
+extern char seqpAssertInfo[];
+extern char seqpSourceFile[];
 extern void debugAssertNoOp();
 
 inline static char *ptrTableAt(char *table, s32 index)
@@ -29,7 +29,7 @@ void *findRangeEntry(char *bank, unsigned char keyA, unsigned char keyB, u32 slo
   lo = 1;
   if (rangeTable == NULL)
   {
-    debugAssertNoOp(D_0013B608, D_0013B60C, 886, (*((char **) (bank + 0x60))) + (slotIndex * 16));
+    debugAssertNoOp(seqpAssertInfo, seqpSourceFile, 886, (*((char **) (bank + 0x60))) + (slotIndex * 16));
   }
   if (hi > 0)
   {

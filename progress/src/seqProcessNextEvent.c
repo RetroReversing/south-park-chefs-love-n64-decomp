@@ -3,7 +3,7 @@
 /* identical to func_8011A984 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8002B454 in PENNY RACERS (matched), with its names changed by decompdecomp */
 void seqNextEvent(s32 a, u16 *b);
-void func_80128DBC(void *a, u16 *b);
+void seqpDispatchMidiEvent(void *a, u16 *b);
 void seqApplyTempoEvent(void *a, u16 *b);
 void alEvtqPostEvent(void *a, u16 *b, s32 c);
 void seqScheduleNextEvent(void *a);
@@ -21,7 +21,7 @@ void seqProcessNextEvent(void *seq) {
         if ((u32)index < 0x14) {
             switch (index) {
             case 0:
-                func_80128DBC(seq, &eventCode);
+                seqpDispatchMidiEvent(seq, &eventCode);
                 break;
             case 1:
             case 4: case 5: case 6: case 7: case 8: case 9: case 10:

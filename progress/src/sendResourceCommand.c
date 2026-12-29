@@ -11,8 +11,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 isResourceIndexValid(s32 arg0);
-s32 func_8020704C(s32, s32, s32, s32, s32);
-s32 func_80207C48(s32, s32, s32, s32);
+s32 routeResourceMsg(s32, s32, s32, s32, s32);
+s32 dispatchResourceCommand(s32, s32, s32, s32);
 extern void *gResourceTable;
 
 /* Sends a command to resource resId: runs its handler from the resource table, or the matching command path when the resource is not loaded this frame it is ignored. */
@@ -46,9 +46,9 @@ extern void *gResourceTable;
         M2C_FIELD(gResourceTable, s32 *, 0x520) = savedFlag;
     }
     if (resId == M2C_FIELD(M2C_FIELD(M2C_FIELD(gResourceTable, s32 *, 0xC) + M2C_FIELD(gResourceTable, s32 *, 4) * 0x1C, s32 *, 0), s16 *, 0xC)) {
-        result = func_80207C48(cmd, data, flags, extra);
+        result = dispatchResourceCommand(cmd, data, flags, extra);
     } else {
-        result = func_8020704C(resId, cmd, data, flags, extra);
+        result = routeResourceMsg(resId, cmd, data, flags, extra);
     }
     return result;
 }

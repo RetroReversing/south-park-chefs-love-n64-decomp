@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80204754();
+s32 loadOverlayTexture();
 s32 releaseResourceEntry();
 
 /* Recursively releases a resource node tree: children first, then the node's own resource handle by type. */ void releaseResourceTree(void *node, s32 releaseMode, s32 recurseChildren) {
@@ -41,7 +41,7 @@ s32 releaseResourceEntry();
         switch (nodeType) {
         case 3:
             if (releaseMode != 0) {
-                func_80204754(M2C_FIELD(node, s32 **, 0x2C), 3);
+                loadOverlayTexture(M2C_FIELD(node, s32 **, 0x2C), 3);
                 return;
             }
             releaseResourceEntry(M2C_FIELD(node, s32 **, 0x2C));

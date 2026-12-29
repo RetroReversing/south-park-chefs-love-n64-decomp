@@ -33,7 +33,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x801183B4` | `func_801183B4` |  | Calls alLink, alUnlink | Matched C |
 | `0x80118860` | `func_80118860` |  | Calls alAuxBusNew, alLink, alLoadNew and 2 more | Matched C |
 | `0x80118B34` | `func_80118B34` |  | Calls _collectPVoices | Matched C |
-| `0x80119768` | [func\_80119768](../progress/src/func_80119768.c "[[func_80119768]]") |  | Calls _freePVoice | Not matched yet |
+| `0x80119768` | `func_80119768` |  | Calls _freePVoice | Not matched yet |
 | `0x80126110` | `func_80126110` |  | Calls alSndpSetFXMix, alSndpSetPan, alSndpSetPitch and 1 more | Matched C |
 | `0x8012629C` | `func_8012629C` |  | Calls alSndpStop | Matched C |
 | `0x801265EC` | `func_801265EC` |  | Calls alSndpSetFXMix, alSndpSetPan, alSndpSetPitch and 1 more | Matched C |
@@ -45,18 +45,18 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x801278D0` | `func_801278D0` |  | Calls alSndpPlay | Matched C |
 | `0x80127AD8` | `func_80127AD8` |  | Calls alSndpDelete | Matched C |
 | `0x801285D0` | `func_801285D0` |  | Calls alEvtqNew, alSynAddPlayer | Matched C |
-| `0x80128740` | [func\_80128740](../progress/src/func_80128740.c "[[func_80128740]]") |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
-| `0x80128DBC` | [func\_80128DBC](../progress/src/func_80128DBC.c "[[func_80128DBC]]") |  | Calls __mapVoice | Not matched yet |
+| `0x80128740` | `func_80128740` |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
+| `0x80128DBC` | `func_80128DBC` |  | Calls __mapVoice | Not matched yet |
 | `0x80129648` | `func_80129648` |  | Calls alLink, alUnlink | Matched C |
 | `0x8012989C` | `func_8012989C` |  | Calls alEvtqNew, alSynAddPlayer | Not matched yet |
-| `0x80129A24` | [func\_80129A24](../progress/src/func_80129A24.c "[[func_80129A24]]") |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
+| `0x80129A24` | `func_80129A24` |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
 | `0x80129F60` | `func_80129F60` |  | Calls __alSeqNextDelta | Matched C |
-| `0x8012A104` | [func\_8012A104](../progress/src/func_8012A104.c "[[func_8012A104]]") |  | Calls __mapVoice | Not matched yet |
+| `0x8012A104` | `func_8012A104` |  | Calls __mapVoice | Not matched yet |
 | `0x8012AD08` | `func_8012AD08` |  | Calls alLink, alUnlink | Matched C |
 | `0x8012AE28` | `func_8012AE28` |  | Calls alLink, alUnlink | Matched C |
 | `0x8012B7B8` | `func_8012B7B8` |  | Calls alEvtqNew, alEvtqNextEvent, alSynAddPlayer | Matched C |
 | `0x8012B8E8` | `func_8012B8E8` |  | Calls alEvtqNextEvent | Matched C |
-| `0x8012B974` | [func\_8012B974](../progress/src/func_8012B974.c "[[func_8012B974]]") |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
+| `0x8012B974` | `func_8012B974` |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
 | `0x8012BDC0` | `func_8012BDC0` |  | Calls alLink, alUnlink | Matched C |
 | `0x8012C220` | `func_8012C220` |  | Calls alLink, alUnlink | Matched C |
 | `0x8012C3F0` | `func_8012C3F0` |  | Calls _n_timeToSamples | Not matched yet |
