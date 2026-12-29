@@ -6201,14 +6201,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ac2e1cfe6efc1ddd5aaa53460cfc4f358df6c9fdb0c6348e3033389c9b412860"
  },
  {
-  "function": "debugFormatText",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. The body is a printf-style formatter (about 1079 insns, 3912 bytes) that dispatches on the format char through a jump table at 0x0013AC40 (jtbl_13AC40). read_data reports that address as not in a loaded part of the ROM, so the table's cases cannot be drafted. Also D_13AC38 (default-fill source) is outside the loaded ROM. The machine draft's constant-folded branches (for example `0 & 0x20`) are not usable as-is. Next step: import the overlay/data region covering 0x13AC38-0x13AC40 and the strings at D_800C04D0/D_800C04E0, then regenerate the draft and rebuild the switch.",
-  "by": "claude-haiku-114",
-  "created_at": 1797818002.4955251,
-  "score_before": 94877,
-  "score_after": 94877
- },
- {
   "function": "scaleTicksByTempo",
   "text": "Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 is score 330 (the clean source with an s32 return path, arg2 reused as the result). Under the function's own profile the clean source scores 2650 (revision 0118821f3cf54d4adbaa), so its own profile is probably not the right one. Tried this session under mfp32: single ret variable with if/else assignment, 840; OR folded into the return expression, 335. Remaining difference in every 330-class variant: target does mfc1 into $a2 then move $v0,$a2 on the fall-through path (two copies of the move), while ours keeps the value in $v0 and reorders the or/lui.\ntry_compiler mfp32 with the score-330 source; variants with a ret variable (840) and OR folded into returns (335)\nNo variant beat 330. Remaining diff: move $v0,$a2 placement and the mfc1 target register",
   "by": "claude-haiku-114",
@@ -6759,15 +6751,6 @@
   "created_at": 1797819817.809994,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "debugFormatText",
-  "text": "Blocked on data, not attempted. The printf-style formatter (978 insns, 3912 bytes) dispatches on the format char through jtbl_13AC40 (0x0013AC40); read_data reports that address is not in a loaded part of the ROM, so its cases cannot be drafted. D_13AC38 (default-fill source) is outside the loaded ROM too. The saved draft is a stub that emits 144 of 978 target instructions (score 94877, 2.9%) and is not a usable start. Next step: import the bytes for 0x13AC38-0x13AC40 (and D_800C04D0/E0 if they are rodata), regenerate the draft, then rebuild the control flow from the target assembly. Not matched.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819823.237327,
-  "score_before": 94877,
-  "score_after": 94877,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:196c3b3a092026f4cdd64ab4f655e73ab2b915f059bb7628f6ba596c1893150e"
  },
  {
   "function": "gfxFinishTask",
@@ -9682,5 +9665,22 @@
   "score_before": 17633,
   "score_after": 17633,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:62f6a4558ea26166ba31780692f0945e8e356a64816fa00e136e578bd719d6ea"
+ },
+ {
+  "function": "debugFormatText",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. The body is a printf-style formatter (about 1079 insns, 3912 bytes) that dispatches on the format char through a jump table at 0x0013AC40 (jtbl_13AC40). read_data reports that address as not in a loaded part of the ROM, so the table's cases cannot be drafted. Also D_13AC38 (default-fill source) is outside the loaded ROM. The machine draft's constant-folded branches (for example `0 & 0x20`) are not usable as-is. Next step: import the overlay/data region covering 0x13AC38-0x13AC40 and the strings at D_800C04D0/D_800C04E0, then regenerate the draft and rebuild the switch.",
+  "by": "claude-haiku-114",
+  "created_at": 1797818002.4955251,
+  "score_before": 94877,
+  "score_after": 94877
+ },
+ {
+  "function": "debugFormatText",
+  "text": "Blocked on data, not attempted. The printf-style formatter (978 insns, 3912 bytes) dispatches on the format char through jtbl_13AC40 (0x0013AC40); read_data reports that address is not in a loaded part of the ROM, so its cases cannot be drafted. D_13AC38 (default-fill source) is outside the loaded ROM too. The saved draft is a stub that emits 144 of 978 target instructions (score 94877, 2.9%) and is not a usable start. Next step: import the bytes for 0x13AC38-0x13AC40 (and D_800C04D0/E0 if they are rodata), regenerate the draft, then rebuild the control flow from the target assembly. Not matched.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819823.237327,
+  "score_before": 94877,
+  "score_after": 94877,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:196c3b3a092026f4cdd64ab4f655e73ab2b915f059bb7628f6ba596c1893150e"
  }
 ]
