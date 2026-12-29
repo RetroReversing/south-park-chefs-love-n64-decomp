@@ -5770,14 +5770,6 @@
   "score_after": 8120
  },
  {
-  "function": "buildFileTree",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is a 796-byte function: it calls func_801083DC and func_8010840C with a 0x24-byte node list, parses a path string (0x5C and 0x2F separators, lowercase folding), and uses the 0xDEADBEEF sentinel. Start by reading the assembly and checking the list-node struct layout.",
-  "by": "claude-haiku-114",
-  "created_at": 1797816724.151092,
-  "score_before": 8845,
-  "score_after": 8845
- },
- {
   "function": "emitRenderMode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is an 800-byte display-list builder: it writes F3D-style command pairs (0xE7000000, 0xE3000A01, 0xD9..., 0xE200001C) to D_800C5040 and sets flags D_800C4FD8/D_800C4FFC. It calls func_80135224, func_801132C4, func_80113498, func_80105F90 and func_80106124 (float 0.125). Start by reading the assembly and checking the command-word constants against the draft.",
   "by": "claude-haiku-114",
@@ -6657,15 +6649,6 @@
   "score_before": 8120,
   "score_after": 8120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:90ae1af10fe4669a74f90c98753500c9eeff64295b695714676447a6752c985b"
- },
- {
-  "function": "buildFileTree",
-  "text": "Compiled the saved draft (revision 7391f656fc9a99d8623c): 8845 (55.5%), 199 target insns vs 196. Stack frame is wrong: the target spills $s2/$s4 at 0x30/0x38 and places the outgoing arg at 0x10($sp), while the draft spills at 0x14 and has extra fp/s5-s7 slots with the wrong order. The draft's locals (sp10/sp14/sp18/sp20, var_s5/var_fp) need a fresh pass on the target's register assignment. Warnings: several 'assignment makes pointer from integer' in the list-node stores (M2C_FIELD on var_s0/var_s2 typed M2C_UNK). Next step: retype var_s2/var_s4 as struct node pointers (0x24-byte node, next at 0, child at 0x1C, flags at 0x20) and recompile before touching registers.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819585.2102542,
-  "score_before": 8845,
-  "score_after": 8845,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
  },
  {
   "function": "divToClampedInt",
@@ -9595,24 +9578,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:b236ce3ead9e18c2a9785eb38a696d8629a18152657e9c3f69d6188895a475de"
  },
  {
-  "function": "buildFileTree",
-  "text": "spck-g40: 325 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (NOT the current KMC -O1 profile; compiler_experiments trial 490068cf2d99389b8ee7 on revision b1318f7e716d278d8196 holds the exact C). Fresh typed C: FileNode{next;char name[0x18];s32 offset_or_child;s32 size_or_0xDEADBEEF} (0x24); root is fileRootDir; capacity 200, +100 realloc; `while (size != -1)`; size = 4 byte reads ORed in separate statements; in-loop `if (c != '\\\\' && c != '/')` lowercase arm first. Key steps: node index copy `idx = count; if (idx == capacity) {idx = count+100; capacity = idx; realloc} idx = count; count++; node = &nodes[idx];` keeps the outer loop's count*36 from being strength-reduced (plain count++ there: 2711); do{}while(0) around the name loop and an s32 copy `wide` of c for the range test (prove_chain: 885->395). Left: one extra `move` at that index, the target's duplicated `beqz v0` at the name loop's entry, and c in a0 (ours v1).",
-  "by": "manual-d0c548f83e224567",
-  "created_at": 1798575489.273845,
-  "score_before": 7996,
-  "score_after": 7996,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
- },
- {
-  "function": "buildFileTree",
-  "text": "325 under sn-n64-281 as a diagnostic trial; see note",
-  "by": "manual-d0c548f83e224567",
-  "created_at": 1798575489.703106,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
- },
- {
   "function": "func_80139B30",
   "text": "Plain C below (score 560) links to the target's bytes everywhere except the jump at 0x80139BAC-0x80139BB8 (lui $a0; jalr $a0; nop; nop); its other three rows are only %hi/%lo(entrypoint) renderings of 0x80300000. SN GCC 2.8.1, the three SN 2.7.2 builds and KMC print a constant call as li $at; jalr $at; one nop, and a pointer call through the first free register ($v0) with one nop: 14 spellings judged (literal, reused pointer variable, volatile local, loop/block pointer, address also passed as argument, symbol call). No other listing in the game has jalr followed by two nops. Reads as asm: la $4,0x80300000; jalr $4; nop. needs_inline_asm (never_emitted, those 4 addresses) was refused by the RUNNING app only because it compares rendered symbols; decompdecomp PR #10670, merged but not yet in the running app, compares linked words. After the app is updated: claim, submit this C, call needs_inline_asm again. Do not spend more C spellings.\n\nextern void __osDisableInt(void);\nextern void osViBlack(s32);\n\nvoid func_80139B30(void) {\n    s32 i;\n    s32 *src;\n    s32 *dst;\n    volatile u32 *status;\n\n    for (i = 0; i < 1000000; i++) {\n        osViBlack(1);\n    }\n    __osDisableInt();\n    src = (s32 *)0xB0001000;\n    dst = (s32 *)0x80300000;\n    status = (volatile u32 *)0xA4600010;\n    for (i = 0; i < 0x4000; i++) {\n        while (*status & 3) {\n        }\n        *dst++ = *src++;\n    }\n    ((void (*)(void))0x80300000)();\n}",
   "by": "manual-f0ea83eac792431a",
@@ -9629,15 +9594,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:17113d2aa19f49d966a9d0e1778ee6977daf6c72e5eb268f4fc74075887e4cb0"
- },
- {
-  "function": "buildFileTree",
-  "text": "spck-g40 addendum: an alternative without the index copy: outer loop as `if (size != -1) { loop: do {...} while (0); if (size != -1) goto loop; }` with plain `node = &nodes[count]; count++;` matches the top increment exactly (595, 485 when the name loop reuses `u8 lower` as its loop variable). Left in both forms: the second `beqz v0` at the name loop entry and c in a0 (ours v1).",
-  "by": "manual-d0c548f83e224567",
-  "created_at": 1798576634.207845,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
  },
  {
   "function": "func_80204754",
@@ -9682,5 +9638,49 @@
   "score_before": 94877,
   "score_after": 94877,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:196c3b3a092026f4cdd64ab4f655e73ab2b915f059bb7628f6ba596c1893150e"
+ },
+ {
+  "function": "buildFileTree",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is a 796-byte function: it calls func_801083DC and func_8010840C with a 0x24-byte node list, parses a path string (0x5C and 0x2F separators, lowercase folding), and uses the 0xDEADBEEF sentinel. Start by reading the assembly and checking the list-node struct layout.",
+  "by": "claude-haiku-114",
+  "created_at": 1797816724.151092,
+  "score_before": 8845,
+  "score_after": 8845
+ },
+ {
+  "function": "buildFileTree",
+  "text": "Compiled the saved draft (revision 7391f656fc9a99d8623c): 8845 (55.5%), 199 target insns vs 196. Stack frame is wrong: the target spills $s2/$s4 at 0x30/0x38 and places the outgoing arg at 0x10($sp), while the draft spills at 0x14 and has extra fp/s5-s7 slots with the wrong order. The draft's locals (sp10/sp14/sp18/sp20, var_s5/var_fp) need a fresh pass on the target's register assignment. Warnings: several 'assignment makes pointer from integer' in the list-node stores (M2C_FIELD on var_s0/var_s2 typed M2C_UNK). Next step: retype var_s2/var_s4 as struct node pointers (0x24-byte node, next at 0, child at 0x1C, flags at 0x20) and recompile before touching registers.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819585.2102542,
+  "score_before": 8845,
+  "score_after": 8845,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
+ },
+ {
+  "function": "buildFileTree",
+  "text": "spck-g40: 325 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (NOT the current KMC -O1 profile; compiler_experiments trial 490068cf2d99389b8ee7 on revision b1318f7e716d278d8196 holds the exact C). Fresh typed C: FileNode{next;char name[0x18];s32 offset_or_child;s32 size_or_0xDEADBEEF} (0x24); root is fileRootDir; capacity 200, +100 realloc; `while (size != -1)`; size = 4 byte reads ORed in separate statements; in-loop `if (c != '\\\\' && c != '/')` lowercase arm first. Key steps: node index copy `idx = count; if (idx == capacity) {idx = count+100; capacity = idx; realloc} idx = count; count++; node = &nodes[idx];` keeps the outer loop's count*36 from being strength-reduced (plain count++ there: 2711); do{}while(0) around the name loop and an s32 copy `wide` of c for the range test (prove_chain: 885->395). Left: one extra `move` at that index, the target's duplicated `beqz v0` at the name loop's entry, and c in a0 (ours v1).",
+  "by": "manual-d0c548f83e224567",
+  "created_at": 1798575489.273845,
+  "score_before": 7996,
+  "score_after": 7996,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
+ },
+ {
+  "function": "buildFileTree",
+  "text": "325 under sn-n64-281 as a diagnostic trial; see note",
+  "by": "manual-d0c548f83e224567",
+  "created_at": 1798575489.703106,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
+ },
+ {
+  "function": "buildFileTree",
+  "text": "spck-g40 addendum: an alternative without the index copy: outer loop as `if (size != -1) { loop: do {...} while (0); if (size != -1) goto loop; }` with plain `node = &nodes[count]; count++;` matches the top increment exactly (595, 485 when the name loop reuses `u8 lower` as its loop variable). Left in both forms: the second `beqz v0` at the name loop entry and c in a0 (ours v1).",
+  "by": "manual-d0c548f83e224567",
+  "created_at": 1798576634.207845,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
  }
 ]
