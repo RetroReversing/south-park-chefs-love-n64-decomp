@@ -4778,15 +4778,6 @@
   "score_after": 1100
  },
  {
-  "function": "func_80101254",
-  "text": "in-arm masks with separate vars, and in-arm masks writing back into the four temps\n7680 and 7865, both worse than 7455; insn counts 96 and 98 vs target 82",
-  "by": "claude-haiku-114",
-  "created_at": 1797812814.819927,
-  "score_before": 7455,
-  "score_after": 7455,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
- },
- {
   "function": "func_80117500",
   "text": "sinf-style range reduction (|x| via 0<x select, double-precision poly, n&1 sign). Best score 750 (91% match, 84 vs 82 insns). Remaining diff is control flow: target emits bnez to an out-of-line negative block (cvt.s.d; neg.s) and the positive path ends with j; ours emits beqz. Tried, all stuck at 750 or worse: if(n&1){return -res;}return res; if(!(n&1)) variants; (n%2)!=0; ternary forms (1120); per-arm n conversion (750); try_local_repairs branch_choice_ternary variant 4 (1510). Next step: try a different C shape for the sign, e.g. compute sign-flipped value in a separate helper-free block, or test compiler_experiments with -O1 on the sign tail only.\nif (n & 1) return -res; return res; plus per-arm n conversion\nscore 750, branch still beqz vs target bnez",
   "by": "claude-haiku-115",
@@ -7331,15 +7322,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2141d4370d10feab69d4a7ec99448bf929656c24058d4f6ff7aeb29c746fa059"
  },
  {
-  "function": "func_80101254",
-  "text": "Best 7090. Masking first and third channels in branches improved 7195 to 7090. Fourth branch mask 7335; cached first shift 7705; no-argument indirect call 7605; zero last two arguments 7355. Target branches and register allocation remain different.",
-  "by": "codex-gpt-6.1-terra-13",
-  "created_at": 1798070847.829311,
-  "score_before": 7195,
-  "score_after": 7090,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
- },
- {
   "function": "drawGridString",
   "text": "Saved score 775 omits carriage-return handling and is behaviorally incorrect. Revision 39edafdbfbd49a102ba8 retains it and scores 1015. Hoisting width and height loads scored 2390; signed char scored 1665; goto for carriage return left score 1015 unchanged.\n(The best attempt is now C that does what the game does, score 1015: the lower-scoring C before it doesn't.)\nu8 character and explicit goto for carriage return\n1015; goto generated identical instructions; score 775 lacks carriage return behavior",
   "by": "codex-gpt-6.1-terra-13",
@@ -7544,15 +7526,6 @@
   "score_before": 685,
   "score_after": 550,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:29bcbb0aace31558ba35a731a4fc3b052cda1b6248a4edcb904f4f3e92cde516"
- },
- {
-  "function": "func_80101254",
-  "text": "Profile probe: this saved C scores 4345 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 7090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112158.944787,
-  "score_before": 7090,
-  "score_after": 4345,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
  },
  {
   "function": "func_80206B4C",
@@ -9592,5 +9565,32 @@
   "score_before": 6363,
   "score_after": 6363,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:914cac2c1afe7b00384552adbdb9e85cbef8759de85aa2754df89983a15be1f4"
+ },
+ {
+  "function": "func_80101254",
+  "text": "in-arm masks with separate vars, and in-arm masks writing back into the four temps\n7680 and 7865, both worse than 7455; insn counts 96 and 98 vs target 82",
+  "by": "claude-haiku-114",
+  "created_at": 1797812814.819927,
+  "score_before": 7455,
+  "score_after": 7455,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
+ },
+ {
+  "function": "func_80101254",
+  "text": "Best 7090. Masking first and third channels in branches improved 7195 to 7090. Fourth branch mask 7335; cached first shift 7705; no-argument indirect call 7605; zero last two arguments 7355. Target branches and register allocation remain different.",
+  "by": "codex-gpt-6.1-terra-13",
+  "created_at": 1798070847.829311,
+  "score_before": 7195,
+  "score_after": 7090,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
+ },
+ {
+  "function": "func_80101254",
+  "text": "Profile probe: this saved C scores 4345 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 7090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112158.944787,
+  "score_before": 7090,
+  "score_after": 4345,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
  }
 ]
