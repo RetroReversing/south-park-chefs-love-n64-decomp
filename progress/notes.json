@@ -6080,14 +6080,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:62f6a4558ea26166ba31780692f0945e8e356a64816fa00e136e578bd719d6ea"
  },
  {
-  "function": "drawClippedQuad",
-  "text": "Not measured. I sent a placeholder source by mistake (compiled, no func_80133940 symbol), so the candidate C (revision 5aba22d2da761824507f) has no fresh score. The m2c draft is 2.8 KB of display-list builder with heavy goto/label structure and many D_800C5040 pointer-bump writes. Likely needs a hand rewrite of the repeated 'if (D_800C4FXX != val) { set; if (D_800C4FFC == 0) {emit E7000000} ; emit ...}' blocks as a helper macro. Next step: compile the full candidate once to get a baseline, then check the frame and the first differing row.\none compile with a placeholder source (wrong, no measurement)\nno score recorded for the real candidate",
-  "by": "claude-haiku-115",
-  "created_at": 1797817949.897625,
-  "score_before": 15812,
-  "score_after": 15812
- },
- {
   "function": "func_80138510",
   "text": "Baseline measured: score 38950 (49.2%) at revision 89d2a730b9569caa6ae3 (the draft plus a trailing newline; no real change). Target 768 insns, candidate 731. First mismatch is in the prologue: the target copies $a1 to $t1 and $a0 to $t2 before the width/height loops, while the draft reads arg0 directly. The rest is the 10-way display-list emit chain (0xE3001001, 0xFD100000, 0xF5..., etc.), which is shaped differently (the target re-reads the size fields per branch). Next step: restructure the prologue so arg0 is copied into two locals (width/height pointers) before the first slt, then recheck the first differing row before changing the emit chain.\ntrailing-newline no-op patch to measure baseline\nscore 38950 (49.2%); first mismatch is the prologue register copy order",
   "by": "claude-haiku-115",
@@ -9682,5 +9674,13 @@
   "score_before": 22885,
   "score_after": 22885,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
+ },
+ {
+  "function": "drawClippedQuad",
+  "text": "Not measured. I sent a placeholder source by mistake (compiled, no func_80133940 symbol), so the candidate C (revision 5aba22d2da761824507f) has no fresh score. The m2c draft is 2.8 KB of display-list builder with heavy goto/label structure and many D_800C5040 pointer-bump writes. Likely needs a hand rewrite of the repeated 'if (D_800C4FXX != val) { set; if (D_800C4FFC == 0) {emit E7000000} ; emit ...}' blocks as a helper macro. Next step: compile the full candidate once to get a baseline, then check the frame and the first differing row.\none compile with a placeholder source (wrong, no measurement)\nno score recorded for the real candidate",
+  "by": "claude-haiku-115",
+  "created_at": 1797817949.897625,
+  "score_before": 15812,
+  "score_after": 15812
  }
 ]
