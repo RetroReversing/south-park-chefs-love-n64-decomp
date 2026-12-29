@@ -6046,14 +6046,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:53bb3b3680d963815667c7731054f504a9709864697489207d619a1f7a43aa98"
  },
  {
-  "function": "func_8012FB24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 1676-byte float-heavy function: a corner/clip test on arg0..arg2 against D_800D6170/D_800D6174/D_800D6178, then a quad build into D_800C5040 with the display-list tail. The machine draft reads float constants as raw ROM addresses (0x13B894..0x13B8B0), which need symbols or a proper mapping before the draft can compile. Next step: compile a cleaned version after naming those four constants, starting with the first compare block.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817775.746933,
-  "score_before": 27052,
-  "score_after": 27052
- },
- {
   "function": "func_802007F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 2100-byte function with a rough machine draft: it calls func_80201608 (the 374-insn function another agent left at 13122), func_80112278 (the allocator), and several matched helpers. The draft has unresolved goto/label structure and undeclared locals in the loop around 0x800E0000, so it cannot compile as written. Next step: first clean the control flow around the func_80112278 allocation and the per-glyph loop, then compile.",
   "by": "claude-haiku-115",
@@ -6546,15 +6538,6 @@
   "score_before": 2701,
   "score_after": 2701,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:151947dae2d7b00d6e4ffd86b0163bd249e916baff5caba6e3b7c79a6292c672"
- },
- {
-  "function": "func_8012FB24",
-  "text": "Tried a rewrite from the m2c draft (candidate 778d2300fb7dd6685df3, score 36078, worse than saved 27052). It is a stub: only 100 of the target's 419 instructions. Only the first corner/clip test was reconstructed. Findings: (1) The float constants at raw addresses 0x13B894..0x13B8B0 do not compile as written. Map them to real .rodata symbols first; the linker reports 'your code refers to .rdata+0x0' for D_800D6170 when used as a plain symbol. (2) The function has a display-list tail: 0x01004008 / 0x08000200 / 0x08020400 / 0x08040600 / 0x08060000 words written into D_800C5040, plus a 0x06000204 branch when D_800D60D4 != 0. Use u32 writes through a pointer, not Gfx. (3) Target frame is 0xe0 bytes with saved $f20..$f30, but the draft gives 0x80. Local arrays sp10/sp20/sp50/sp60/sp70/sp80 need to be larger or fewer. Next step: rebuild the full body from the target assembly (the sp80/sp70 vector sums and the four quad corners) before any register tuning.\nclip-test prologue only, from the m2c draft\nstub: 100 of 419 target instructions, score 36078, worse than saved 27052",
-  "by": "claude-haiku-114",
-  "created_at": 1797819482.034733,
-  "score_before": 27052,
-  "score_after": 27052,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0aa090c12db6680d783ee259f4d4d0266cc73ffccdedb85a0e36d565072a3eff"
  },
  {
   "function": "func_802007F8",
@@ -9682,5 +9665,22 @@
   "score_before": 27449,
   "score_after": 27449,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:73fe9fdc7146d360617236341c2d00e927d7256583369750fb0f1a3364fa6136"
+ },
+ {
+  "function": "func_8012FB24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 1676-byte float-heavy function: a corner/clip test on arg0..arg2 against D_800D6170/D_800D6174/D_800D6178, then a quad build into D_800C5040 with the display-list tail. The machine draft reads float constants as raw ROM addresses (0x13B894..0x13B8B0), which need symbols or a proper mapping before the draft can compile. Next step: compile a cleaned version after naming those four constants, starting with the first compare block.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817775.746933,
+  "score_before": 27052,
+  "score_after": 27052
+ },
+ {
+  "function": "func_8012FB24",
+  "text": "Tried a rewrite from the m2c draft (candidate 778d2300fb7dd6685df3, score 36078, worse than saved 27052). It is a stub: only 100 of the target's 419 instructions. Only the first corner/clip test was reconstructed. Findings: (1) The float constants at raw addresses 0x13B894..0x13B8B0 do not compile as written. Map them to real .rodata symbols first; the linker reports 'your code refers to .rdata+0x0' for D_800D6170 when used as a plain symbol. (2) The function has a display-list tail: 0x01004008 / 0x08000200 / 0x08020400 / 0x08040600 / 0x08060000 words written into D_800C5040, plus a 0x06000204 branch when D_800D60D4 != 0. Use u32 writes through a pointer, not Gfx. (3) Target frame is 0xe0 bytes with saved $f20..$f30, but the draft gives 0x80. Local arrays sp10/sp20/sp50/sp60/sp70/sp80 need to be larger or fewer. Next step: rebuild the full body from the target assembly (the sp80/sp70 vector sums and the four quad corners) before any register tuning.\nclip-test prologue only, from the m2c draft\nstub: 100 of 419 target instructions, score 36078, worse than saved 27052",
+  "by": "claude-haiku-114",
+  "created_at": 1797819482.034733,
+  "score_before": 27052,
+  "score_after": 27052,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0aa090c12db6680d783ee259f4d4d0266cc73ffccdedb85a0e36d565072a3eff"
  }
 ]
