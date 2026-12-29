@@ -5719,15 +5719,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d5321ad025a509018e713d222bf9fe4a2b62ad121a6db85cd09428c44eae1b02"
  },
  {
-  "function": "func_80203688",
-  "text": "Best 4086 at revision ab5d416c5d7442a6cc08. C: struct Node with s32 f00, f04/f08 pointers, u16 f0E, u16 f12, s32 f2C/f30/f34/f38/f44; clamp of f2C/f30/f34 done by an inlined macro (a helper function is not in the binary). Base pointer `u8 *s6 = D_800D9298` as a local (this gave the largest gain, 5444 -> 4341). Still differs: stack frame 0x38 vs ours 0x30 and register assignment (target s1 = arg0, s4 = arg1, s5 = arg2, fp = 2, s7 = 0xFFFF0000; ours shifts them by one). Next step: try declaring `s32 s4 = arg1; s32 s5 = arg2;` in that order and an explicit `u32 mask = 0xFFFF0000` local to match the target's saved-register layout; then try_local_repairs(families=[declaration_order, run_weight_scope]).",
-  "by": "claude-haiku-114",
-  "created_at": 1797816456.046975,
-  "score_before": 6669,
-  "score_after": 4086,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
- },
- {
   "function": "func_80206244",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. No C was tried. The brief's machine draft is for sn-n64-281 while the draft header mentions gcc; check the compiler profile first. Structure: a loop over an s16 table at D_800D9540+4, a switch on arg0's u16 at +6 (0x109..0x111), calls to func_80208378 and func_80206150, then a bit set or clear in D_800D9540 + 0xC78.",
   "by": "claude-haiku-114",
@@ -7220,15 +7211,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:96552e341cf77524c6144d7b2cfc42923c36115dbf442521e2db7919dbabf2bf"
  },
  {
-  "function": "func_80203688",
-  "text": "Profile probe: this saved C scores 3051 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4086 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797864736.1522272,
-  "score_before": 4086,
-  "score_after": 3051,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
- },
- {
   "function": "func_8011C260",
   "text": "Profile probe: this saved C scores 2100 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 26191 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8101,15 +8083,6 @@
   "score_before": 14628,
   "score_after": 7855,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:00525c8e22b0f07b54489a2f081555226216a6bdfc3cf1ee766dce417d07fef8"
- },
- {
-  "function": "func_80203688",
-  "text": "Profile probe: the attempt kept under another profile scores 2850 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4086 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112183.9429572,
-  "score_before": 4086,
-  "score_after": 2850,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
  },
  {
   "function": "func_8011CC48",
@@ -9592,5 +9565,32 @@
   "score_before": 5405,
   "score_after": 3320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c9c3584885fd2dd81adcb359325f7e25dfa85beaeb90237dd82247221b5f47d"
+ },
+ {
+  "function": "func_80203688",
+  "text": "Best 4086 at revision ab5d416c5d7442a6cc08. C: struct Node with s32 f00, f04/f08 pointers, u16 f0E, u16 f12, s32 f2C/f30/f34/f38/f44; clamp of f2C/f30/f34 done by an inlined macro (a helper function is not in the binary). Base pointer `u8 *s6 = D_800D9298` as a local (this gave the largest gain, 5444 -> 4341). Still differs: stack frame 0x38 vs ours 0x30 and register assignment (target s1 = arg0, s4 = arg1, s5 = arg2, fp = 2, s7 = 0xFFFF0000; ours shifts them by one). Next step: try declaring `s32 s4 = arg1; s32 s5 = arg2;` in that order and an explicit `u32 mask = 0xFFFF0000` local to match the target's saved-register layout; then try_local_repairs(families=[declaration_order, run_weight_scope]).",
+  "by": "claude-haiku-114",
+  "created_at": 1797816456.046975,
+  "score_before": 6669,
+  "score_after": 4086,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
+ },
+ {
+  "function": "func_80203688",
+  "text": "Profile probe: this saved C scores 3051 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4086 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797864736.1522272,
+  "score_before": 4086,
+  "score_after": 3051,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
+ },
+ {
+  "function": "func_80203688",
+  "text": "Profile probe: the attempt kept under another profile scores 2850 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4086 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112183.9429572,
+  "score_before": 4086,
+  "score_after": 2850,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
  }
 ]
