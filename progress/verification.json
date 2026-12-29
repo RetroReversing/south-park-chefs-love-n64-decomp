@@ -70655,6 +70655,110 @@
    "vram": 2148592676,
    "unit": "code_80100400_1010824",
    "mode": "rom"
+  },
+  "func_8012DE20": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "0344b569e8410a860cd54165bc33130e80760896"
+   },
+   "symbols_sha256": "5f4388d02b737215e09ec782a8ec79e3788387e24a893c6041ceb3fc7f8c45ac",
+   "recorded_at": 1798569250.016126,
+   "attempt_id": 1073741840818,
+   "source_sha256": "938496c776b5255dbd8be076437b7471441d9871605a0ad40b49ee90810381ca",
+   "header_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c",
+   "context_version": 180,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "da89a208474416a51658568ae87426d0b5d3755466362bb21f0e19649a9e0568",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "0344b569e8410a860cd54165bc33130e80760896",
+     "game_code": "NCYE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--native-cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1073741825061",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c"
+   },
+   "target_sha256": "db848172ecb37105d55af22409771ead44b1eb1112f1204ac8da6f1faffb8c71",
+   "relocations_sha256": "9a1eb4bdd006db549f393158cd949035e168e4d7a4ff3878c523070d2d27a247",
+   "vram": 2148720160,
+   "unit": "local_source_1073741825061",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -71607,7 +71711,8 @@
   "5bc6724a0b19e7266af2cb2e25c53b0db77ef06196fa070dba57e43248c1b63a": "typedef struct OvNode {\n    s32 f00;\n    struct OvNode *next;\n    struct OvNode *child;\n    u8 pad0C[2];\n    u16 type;\n    u8 pad10[2];\n    u16 flags;\n    u8 pad14[0x18];\n    s32 f2C;\n    s32 f30;\n    s32 f34;\n    s32 f38;\n    u8 pad3C[8];\n    s32 f44;\n} OvNode;\ntypedef struct {\n    u8 pad0[0x25C];\n    s16 count;\n    u8 pad25E[0x3E];\n    u16 *refFlags;\n} OvTables;\nextern OvTables gOverlayState;\ns32 getLayerRoot(s32 layer);\nvoid acquireOverlayEntry(s32 index);\ns32 getOverlayTableValue(s32 index);\n\nstatic inline void relocate(s32 *slot, s32 base, s32 oldBase) {\n    if (*slot != 0) {\n        *slot = *slot + base - oldBase;\n    }\n}\n\n#define RESOLVE(slot) \\\n    value = *(slot); \\\n    layer = (value & 0xFFFF0000) >> 16; \\\n    offset = value & 0xFFFF; \\\n    if (layer != 0 || offset != 0) { \\\n        root = getLayerRoot(layer); \\\n        if (root == 0) { \\\n            acquireOverlayEntry(layer); \\\n            root = getLayerRoot(layer); \\\n            gOverlayState.refFlags[layer] |= 1; \\\n        } \\\n        *(slot) = root + offset; \\\n    }\n\nvoid func_80203688(OvNode *node, s32 base, s32 oldBase) {\n    while (node != NULL) {\n        if (node->flags & 0x10) {\n            relocate(&node->f2C, base, oldBase);\n            relocate(&node->f30, base, oldBase);\n            relocate(&node->f34, base, oldBase);\n            relocate(&node->f38, base, oldBase);\n        }\n        switch (node->type) {\n        case 3:\n            if (node->f2C < 0) {\n                node->f2C = 0;\n            } else if (node->f2C > gOverlayState.count - 1) {\n                node->f2C = 0;\n            }\n            break;\n        case 2:\n            relocate(&node->f44, base, oldBase);\n            node->flags |= 0x800;\n            break;\n        case 4:\n            node->f38 = getOverlayTableValue(node->f34);\n            break;\n        case 8:\n            {\n                OvNode *n = node;\n                u32 value;\n                s32 layer;\n                s32 offset;\n                s32 root;\n                RESOLVE(&n->f2C);\n                RESOLVE(&n->f30);\n                RESOLVE(&n->f34);\n            }\n            break;\n        }\n        if ((node->f00 != 0 && (node->next != 0 || node->child != 0)) || node->type != 2) {\n            node->f00 = node->f00 + base - oldBase;\n        } else {\n            node->f00 = 0;\n        }\n        if (node->child != 0) {\n            node->child = (OvNode *)((s32)node->child + base - oldBase);\n            func_80203688(node->child, base, oldBase);\n        }\n        relocate((s32 *)&node->next, base, oldBase);\n        node = node->next;\n    }\n}\n",
   "a3ff4d6343e5c5dca58b7306366d273c183db2b296b1909b5c6ce81129758a36": "typedef struct HeapBlock {\n    struct HeapBlock *next;\n    struct HeapBlock *prev;\n    u32 unk8;\n    u32 unkC;\n    u32 start;\n    s32 size;\n} HeapBlock;\ntypedef struct { HeapBlock *next; HeapBlock *prev; } HeapLink;\nextern HeapLink heapBins[21];\nextern HeapLink heapBinSentinels[21];\nextern HeapBlock *heapAllocInBlock(HeapBlock *block, u32 userPtr, s32 size, s32 tag, s32 a4, s32 a5);\n\nstatic inline s32 heapBinIndex(s32 size) {\n    s32 bin = 0;\n\n    size >>= 1;\n    while (size > 0 && bin < 20) {\n        size >>= 1;\n        bin++;\n    }\n    return bin;\n}\n\nstatic inline void findBlock(HeapBlock **outBlock, u32 *outData, s32 size, s32 shift) {\n    HeapBlock *block;\n    HeapBlock *best;\n    u32 data;\n    u32 bestData;\n    s32 bestSize;\n    u32 mask;\n    s32 i;\n\n    mask = (1 << shift) - 1;\n    i = heapBinIndex(((size + 0xF) & ~0xF) + 0x20);\n    size = (size + 0xF) & ~0xF;\n    best = NULL;\n    bestData = 0;\n    bestSize = 0;\n    for (; i < 21; i++) {\n        for (block = heapBins[i].next; block != (HeapBlock *) &heapBinSentinels[i]; block = block->next) {\n            if (block->size - 0x20 >= size) {\n                data = (u32) block + 0x20;\n                data = (data + mask) & ~mask;\n                if (data + size <= block->start + block->size) {\n                    if (block->size < bestSize || bestData == 0) {\n                        bestSize = block->size;\n                        bestData = data;\n                        best = block;\n                    }\n                }\n            }\n        }\n    }\n    *outBlock = best;\n    *outData = bestData;\n}\n\ns32 heapAllocBestFit(s32 tag, s32 size, s32 arg2, s32 arg3) {\n    HeapBlock *block;\n    u32 data;\n\n    if (size == 0) {\n        return -0x10;\n    }\n    findBlock(&block, &data, size, 4);\n    if (block != NULL) {\n        block = heapAllocInBlock(block, data, size, tag, arg2, arg3);\n        if (block != NULL) {\n            return (s32) block + 0x20;\n        }\n    }\n    return 0;\n}\n",
   "e54663aed00be68ffc1537600d95709dedffa0fa6e6353ec2a3ee9fe3af3a0d9": "typedef struct { s32 stride; u32 count; } TrackList;\ntypedef struct { u8 pad[6]; u16 flags; } Track;\ntypedef struct { s32 header[2]; TrackList *list[4]; } Sp;\n#define FIELD(p, T, o) (*(T *)((s8 *)(p) + (o)))\nvoid initSwayTrackList(void *, s32, s32);\nvoid setSwayHeader(void *, s32, s32);\ns32 stopSoundsById(s32);\ns32 func_8012C97C(Track *, s32, f32, s16, s32, s32);\ns32 semaphoreWait(void *, s32);\nvoid semaphorePost(void *);\ns32 swayEntryOffset(s32 *, s32, s16);\nextern s32 musicSysReady;\nextern u8 swayState[];\n\ns32 func_801177F0(s32 arg0, f32 arg1) {\n    Sp params;\n    u32 count;\n    u32 i;\n    s32 id;\n    u8 *ctx;\n    void *sem;\n    Track *track;\n    s32 pan;\n\n    if (musicSysReady == 0) {\n        return 0;\n    }\n    ctx = swayState;\n    setSwayHeader(params.header, FIELD(ctx, s32, 0x1C60), 0);\n    initSwayTrackList(params.list, swayEntryOffset(params.header, params.header[0], arg0), 0);\n    sem = swayState + 0x1C40;\n    count = params.list[0]->count;\n    semaphoreWait(sem, 1);\n    FIELD(ctx, s32, 0x1C3C) = FIELD(ctx, s32, 0x1C3C) + 1;\n    id = FIELD(ctx, s32, 0x1C3C);\n    semaphorePost(sem);\n    for (i = 0; i < count; i++) {\n        track = (Track *)((u8 *)params.list[0] + (i * params.list[0]->stride + 8));\n        if (track->flags & 1) {\n            pan = (i & 1) ? 2 : 1;\n        } else {\n            pan = 0;\n        }\n        if (func_8012C97C(track, 0, arg1, arg0, id, pan) == -1) {\n            stopSoundsById(id);\n            return -1;\n        }\n    }\n    return id;\n}\n",
-  "00793d49da920b2bc05cc1e4e20c301bf330a8d1befa716d319119c35285a24e": "typedef int (*Compare)(char *, char *);\nextern int gSortElemSize;\nextern int gSortStride4;\nextern int gSortStride6;\nextern Compare gSortCompare;\n\nvoid func_8010EC24(char *base, char *max) {\n    register char c, *i, *j, *jj;\n    register int ii;\n    char *mid, *tmp;\n    int lo, hi;\n\n    lo = max - base;\n    do {\n        mid = i = base + gSortElemSize * ((unsigned)(lo / gSortElemSize) >> 1);\n        if (lo >= gSortStride6) {\n            j = (*gSortCompare)((jj = base), i) > 0 ? jj : i;\n            if ((*gSortCompare)(j, (tmp = max - gSortElemSize)) > 0) {\n                j = (j == jj ? i : jj);\n                if ((*gSortCompare)(j, tmp) < 0)\n                    j = tmp;\n            }\n            if (j != i) {\n                ii = gSortElemSize;\n                do {\n                    c = *i;\n                    *i++ = *j;\n                    *j++ = c;\n                } while (--ii);\n            }\n        }\n        for (i = base, j = max - gSortElemSize; ; ) {\n            while (i < mid && (*gSortCompare)(i, mid) <= 0)\n                i += gSortElemSize;\n            while (j > mid) {\n                if ((*gSortCompare)(mid, j) <= 0) {\n                    j -= gSortElemSize;\n                    continue;\n                }\n                tmp = i + gSortElemSize;\n                if (i == mid) {\n                    mid = jj = j;\n                } else {\n                    jj = j;\n                    j -= gSortElemSize;\n                }\n                goto swap;\n            }\n            if (i == mid) {\n                break;\n            } else {\n                jj = mid;\n                tmp = mid = i;\n                j -= gSortElemSize;\n            }\n        swap:\n            ii = gSortElemSize;\n            do {\n                c = *i;\n                *i++ = *jj;\n                *jj++ = c;\n            } while (--ii);\n            i = tmp;\n        }\n        i = (j = mid) + gSortElemSize;\n        if ((lo = j - base) <= (hi = max - i)) {\n            if (lo >= gSortStride4)\n                func_8010EC24(base, j);\n            base = i;\n            lo = hi;\n        } else {\n            if (hi >= gSortStride4)\n                func_8010EC24(i, max);\n            max = j;\n        }\n    } while (lo >= gSortStride4);\n}\n"
+  "00793d49da920b2bc05cc1e4e20c301bf330a8d1befa716d319119c35285a24e": "typedef int (*Compare)(char *, char *);\nextern int gSortElemSize;\nextern int gSortStride4;\nextern int gSortStride6;\nextern Compare gSortCompare;\n\nvoid func_8010EC24(char *base, char *max) {\n    register char c, *i, *j, *jj;\n    register int ii;\n    char *mid, *tmp;\n    int lo, hi;\n\n    lo = max - base;\n    do {\n        mid = i = base + gSortElemSize * ((unsigned)(lo / gSortElemSize) >> 1);\n        if (lo >= gSortStride6) {\n            j = (*gSortCompare)((jj = base), i) > 0 ? jj : i;\n            if ((*gSortCompare)(j, (tmp = max - gSortElemSize)) > 0) {\n                j = (j == jj ? i : jj);\n                if ((*gSortCompare)(j, tmp) < 0)\n                    j = tmp;\n            }\n            if (j != i) {\n                ii = gSortElemSize;\n                do {\n                    c = *i;\n                    *i++ = *j;\n                    *j++ = c;\n                } while (--ii);\n            }\n        }\n        for (i = base, j = max - gSortElemSize; ; ) {\n            while (i < mid && (*gSortCompare)(i, mid) <= 0)\n                i += gSortElemSize;\n            while (j > mid) {\n                if ((*gSortCompare)(mid, j) <= 0) {\n                    j -= gSortElemSize;\n                    continue;\n                }\n                tmp = i + gSortElemSize;\n                if (i == mid) {\n                    mid = jj = j;\n                } else {\n                    jj = j;\n                    j -= gSortElemSize;\n                }\n                goto swap;\n            }\n            if (i == mid) {\n                break;\n            } else {\n                jj = mid;\n                tmp = mid = i;\n                j -= gSortElemSize;\n            }\n        swap:\n            ii = gSortElemSize;\n            do {\n                c = *i;\n                *i++ = *jj;\n                *jj++ = c;\n            } while (--ii);\n            i = tmp;\n        }\n        i = (j = mid) + gSortElemSize;\n        if ((lo = j - base) <= (hi = max - i)) {\n            if (lo >= gSortStride4)\n                func_8010EC24(base, j);\n            base = i;\n            lo = hi;\n        } else {\n            if (hi >= gSortStride4)\n                func_8010EC24(i, max);\n            max = j;\n        }\n    } while (lo >= gSortStride4);\n}\n",
+  "938496c776b5255dbd8be076437b7471441d9871605a0ad40b49ee90810381ca": "typedef struct {\n    void *next;\n    void *msgQ;\n} ScClient;\n\ntypedef struct {\n    char pad0[0xC];\n    void *info[12];\n} AudioMgr;\n\nextern s32 musicSysReady;\nextern u32 dmaFrameCount;\nextern s32 D_800C4F8C;\nextern u32 D_800C4F90;\nextern u32 D_800D4F28;\nextern char D_800D5A88[];\nextern u64 D_800D5AA0;\nextern AudioMgr D_800D5AB0;\nextern char D_800D5AEC[];\n\nvoid gfxTaskQueuePush(void *client, void *msgQ);\ns32 osRecvMesg(void *mq, void *msg, s32 flags);\nu64 osGetTime(void);\ns32 getAiStatus(void);\nvoid *audioFrameUpdate(void *frame, void *msgIn);\nvoid shutdownSynthDriver(void *arg);\n\nvoid func_8012DE20(void) {\n    ScClient client;\n    s16 *msg;\n    s32 done = 0;\n    void *info = NULL;\n    u32 count = 0;\n\n    gfxTaskQueuePush(&client, D_800D5A88);\n    while (!done) {\n        osRecvMesg(D_800D5A88, &msg, 1);\n        if (musicSysReady) {\n            switch (*msg) {\n            case 1:\n                count++;\n                if (count <= 20)\n                    break;\n                count = 0;\n            case 0xBE:\n                D_800C4F8C++;\n                D_800D5AA0 = osGetTime();\n                while (!(getAiStatus() & 0x80000000)) {\n                    info = audioFrameUpdate(D_800D5AB0.info[dmaFrameCount % 12], info);\n                    if (info == NULL)\n                        break;\n                }\n                D_800D4F28 = (osGetTime() - D_800D5AA0) * 64 / 3000;\n                if (D_800C4F90 < D_800D4F28)\n                    D_800C4F90 = D_800D4F28;\n                break;\n            case 4:\n                break;\n            }\n        }\n    }\n    shutdownSynthDriver(D_800D5AEC);\n}\n"
  },
  "headers": {
   "6dae1afb6e768c6dd2b6130afce91a5fec90fdea8a790d79d413975ffc715ba8": "/* context.h for South Park: Chef's L: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Music sequencer states (musicState). */\n#define MUSIC_STATE_IDLE          0x10\n#define MUSIC_STATE_STOP_WAIT     0x20\n#define MUSIC_STATE_STOPPING      0x40\n#define MUSIC_STATE_LOAD          0x80\n#define MUSIC_STATE_FADE_WAIT     0x100\n#define MUSIC_STATE_CHANGE        0x200\n\ntypedef struct {\n    char pad0[0x1C10];\n    f32 baseX;          /* 0x1C10: rest position used by the wobble */\n    f32 baseY;\n    f32 baseZ;\n    f32 orbitPhase;     /* 0x1C1C: phase of the orbit wobble */\n} SwayState;\n\n/* Virtual page cache for the TLB fault handler (handleTlbFault). */\ntypedef struct PageSlot {\n    struct PageSlot *next;\n    struct PageSlot **prev;\n    u16 page;           /* 0x08: virtual page held here, 0xFFFF if none */\n    u8 index;           /* 0x0A: physical slot number */\n    u8 owner;           /* 0x0B: 0xFF when the slot is unbound */\n    u8 pad_0C[4];\n} PageSlot;\n\ntypedef struct PageEntry {\n    u8 pad0[4];\n    u16 firstPage;\n    u8 pad6[2];\n    s32 compressed;\n    u32 romBase;\n    u8 *slotIndex;      /* one byte per page: physical slot, 0xFF if not resident */\n    u32 pageOffsets[1]; /* compressed-data offsets, indexed from firstPage - 1 */\n} PageEntry;\n\ntypedef struct PageMsg {\n    s32 unk0;\n    u32 src;\n    s32 size;\n    s16 type;           /* 1 = compressed, 0 = raw */\n    s16 page;\n    PageSlot *slot;\n    struct FaultThread *thread;\n    u8 *entry;\n} PageMsg;\n\ntypedef struct FaultThread {\n    u8 pad0[0x12];\n    u16 flags;\n    u8 pad14[3];\n    u8 id;\n    u8 pad18[0x108];\n    u32 cause;\n    u32 badvaddr;\n} FaultThread;\n\ntypedef struct PageCache {\n    s32 unk0;\n    s32 faults;\n    s32 packed;\n    s32 raw;\n    u32 addr;\n    u8 pad14[0x828 - 0x14];\n    PageSlot slots[139];\n    u8 msgQueue[0x1E8];\n    u8 lru[8];          /* head/tail of the slot LRU list: head is reclaimed first */\n} PageCache;\n\nextern PageCache pageCache;\n",

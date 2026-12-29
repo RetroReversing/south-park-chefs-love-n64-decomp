@@ -5225,15 +5225,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4038df88b2aeda44dcdc90d76fc67ea1b2313450a1f380415ded471a16df4b69"
  },
  {
-  "function": "func_8012DE20",
-  "text": "Saved best (6949) stays; my rewrite scored 7463 and is worse. The target keeps the frame at 0x48 with s7 as the zero source (move $s0,$s7 and move $s1,$s7 after move $s7,$zero), and has an extra call setup with addiu $a0,$sp,0x10 before the first func_80122DA8 call. Rows 5-7 and 11-13 are missing from my C, so the saved draft is missing the s4-s6 saves. Next step: start from the saved 6949 revision and restore the s7 zero-source pattern (var_s0 = var_s1 = s7 = 0 with separate moves) before changing the loop.\nrewrite with s32 loops and local sp10/sp18 (7463, worse than 6949)\nframe and register saves differ",
-  "by": "claude-haiku-115",
-  "created_at": 1797814789.964396,
-  "score_before": 6949,
-  "score_after": 6949,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d87ff623c6ac50918b8f49a1646dcf9144b0128163069287fbf78c97f7f887f9"
- },
- {
   "function": "releaseHeapBlock",
   "text": "Saved best (1680) stays; my struct rewrite (3340) is worse. Remaining mismatch in the struct version: the target puts the block pointer in a2 (move $a2,$a0 first) and loads fields through it, so the compiler kept the argument in a2 while mine used a0. The saved draft is an m2c macro form that won't compile cleanly; a compiling version still needs a typed struct for the two list nodes (next at 0, prev at 4, links at 8/0xC, flag 0x1C, u16 index 0x1E, s32 size 0x14/0x18). Next step: start from the saved best, not the struct rewrite, and make the arg0 copy explicit (Blk *p = arg0) so the pointer lives in a2.\nstruct-typed rewrite with explicit a0/a2 locals (3340)\nregister choice differs, arg0 kept in a0 instead of a2",
   "by": "claude-haiku-115",
@@ -9592,5 +9583,14 @@
   "score_before": 5285,
   "score_after": 5285,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:cc1d8fdd663361b02c3335e89b83ecfd3266dbd463f8946166dffcab8a7ba329"
+ },
+ {
+  "function": "func_8012DE20",
+  "text": "Saved best (6949) stays; my rewrite scored 7463 and is worse. The target keeps the frame at 0x48 with s7 as the zero source (move $s0,$s7 and move $s1,$s7 after move $s7,$zero), and has an extra call setup with addiu $a0,$sp,0x10 before the first func_80122DA8 call. Rows 5-7 and 11-13 are missing from my C, so the saved draft is missing the s4-s6 saves. Next step: start from the saved 6949 revision and restore the s7 zero-source pattern (var_s0 = var_s1 = s7 = 0 with separate moves) before changing the loop.\nrewrite with s32 loops and local sp10/sp18 (7463, worse than 6949)\nframe and register saves differ",
+  "by": "claude-haiku-115",
+  "created_at": 1797814789.964396,
+  "score_before": 6949,
+  "score_after": 6949,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d87ff623c6ac50918b8f49a1646dcf9144b0128163069287fbf78c97f7f887f9"
  }
 ]
