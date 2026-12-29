@@ -1,0 +1,6 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+extern s32 D_800D94F0;
+
+/* Returns the s32 value kept in D_800D94F0 (purpose not yet known). */ s32 getStoredS32(void) {
+    return D_800D94F0;
+}

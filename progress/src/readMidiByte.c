@@ -1,0 +1,9 @@
+/* Reads the next byte of a MIDI track and advances its read pointer at +8. */ u32 readMidiByte(void *track) {
+    u8 *data;
+    u32 byte;
+
+    data = *(u8 **)((u8 *)track + 8);
+    byte = *data;
+    *(u8 **)((u8 *)track + 8) = data + 1;
+    return byte;
+}

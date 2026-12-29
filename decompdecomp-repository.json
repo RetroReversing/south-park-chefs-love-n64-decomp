@@ -1,0 +1,39 @@
+{
+ "format": 1,
+ "files": [
+  ".gitignore",
+  "AGENTS.md",
+  "README.md",
+  "build.json",
+  "build.py",
+  "decompdecomp-repository.json",
+  "decompdecomp-sync.json",
+  "export_entry.py",
+  "include/common.h",
+  "include/macro.inc",
+  "objdiff.json",
+  "progress/README.md",
+  "progress/decompdecomp-progress.svg",
+  "progress/decompdecomp.json",
+  "progress/include/common.h",
+  "progress/notes.json",
+  "progress/verification.json",
+  "splat.yaml",
+  "symbol_addrs.txt"
+ ],
+ "hashes": {
+  ".gitignore": "79013c6d801de7b4b34bb9112cc50eec28b1169b15df84648356e89924883285",
+  "AGENTS.md": "7f39c7462d73eb76e45b89cfbe54658dcc0ecfc2057bb4761b1d6611fa8de714",
+  "README.md": "559ea6ad0d6a5d3220e90f777b990e3c99c0f99f6485fa8b1efbd8a35389782a",
+  "build.json": "4880bfcc80e78784ec234fed3084e678a20d799ebe795e974908dea80979e094",
+  "build.py": "b418939ae48765c8a3fce6a8d86e9bfa7c206166dbb70f69a014bdcdb8e44f35",
+  "decompdecomp-sync.json": "bb255cfc5e9b5920d5ab97483412ca87451a374333e8eb0521370a92e4456948",
+  "export_entry.py": "b184372f42d0c278a82a692ec1fe54a08d9373826af21922b8ac71ebd67a4630",
+  "include/common.h": "59175f2c81deed1351d469a65813c971f7ef66f23ca2f12028b61a74bc8df80b",
+  "include/macro.inc": "2e7bfb76784497ba386933c61b4e5466736a5fb0b61b7b422df2ce8084486021",
+  "objdiff.json": "b884cfb48a4c9c8e85b5a523830a4ad30d42a69fb2d1a40ba986fa9a78f78f92",
+  "splat.yaml": "e5dafedeaba4714bc0b8405cc291fa64b732853fe57590ac61196d913ac3093a",
+  "symbol_addrs.txt": "0a7d6a096aca88a68ace006e9b0dc9a38289c49e30a58a82e6d730877bf4846e"
+ },
+ "retired": []
+}
