@@ -6063,15 +6063,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c9c3584885fd2dd81adcb359325f7e25dfa85beaeb90237dd82247221b5f47d"
  },
  {
-  "function": "func_80132CE0",
-  "text": "Moving on, not matched. Draft scores 22885 (59.7%) on a 569-instruction target. The draft's frame is 0x30 but the target's is 0x70 with about ten saved registers; the draft is structurally far from the target (502 vs 569 insns, 383 differing rows). Reaching a match needs a full rewrite of the control flow from the assembly, not register tuning, and this session's budget is better spent elsewhere. Also check the draft's flags: it was generated with -mfp32 while this project compiles with -mfp64. Next step: rebuild from get_assembly, starting with the prologue and the first loop over arg0 (records of 0x18 bytes).",
-  "by": "claude-haiku-114",
-  "created_at": 1797817877.9200692,
-  "score_before": 22885,
-  "score_after": 22885,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
- },
- {
   "function": "activateResourceId",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The only candidate is the raw m2c draft, and it does not compile: func.sn.i:521 'too few arguments to function' (a call to a 5-argument extern is given fewer), and func.sn.i:608 passes a pointer as an integer argument. It is also heavily tangled (goto loop labels, block_N labels, and many temp_s0_N variables for the function-pointer slots in D_800D9548). Getting a match needs a full hand rewrite from get_assembly, which this session's budget is not set up for. Next step: fix the two call-arity errors first (func_80207548 and func_80208378 arities), then compile, then rebuild the control flow from the assembly.",
   "by": "claude-haiku-114",
@@ -9682,5 +9673,14 @@
   "score_before": 27052,
   "score_after": 27052,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0aa090c12db6680d783ee259f4d4d0266cc73ffccdedb85a0e36d565072a3eff"
+ },
+ {
+  "function": "func_80132CE0",
+  "text": "Moving on, not matched. Draft scores 22885 (59.7%) on a 569-instruction target. The draft's frame is 0x30 but the target's is 0x70 with about ten saved registers; the draft is structurally far from the target (502 vs 569 insns, 383 differing rows). Reaching a match needs a full rewrite of the control flow from the assembly, not register tuning, and this session's budget is better spent elsewhere. Also check the draft's flags: it was generated with -mfp32 while this project compiles with -mfp64. Next step: rebuild from get_assembly, starting with the prologue and the first loop over arg0 (records of 0x18 bytes).",
+  "by": "claude-haiku-114",
+  "created_at": 1797817877.9200692,
+  "score_before": 22885,
+  "score_after": 22885,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
  }
 ]
