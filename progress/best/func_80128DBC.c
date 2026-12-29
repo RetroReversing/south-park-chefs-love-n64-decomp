@@ -1,341 +1,213 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void alEvtqPostEvent(s32 *, s32, s32); /* matched callee */
-void * findRangeEntry(char *, unsigned char, unsigned char, u32); /* matched callee */
-s32 soundVoiceRemaining(void *, s32); /* matched callee */
-s32 sndCalcClampedLevel(void *, void *); /* matched callee */
-void synReleaseVoice(void *, void *, s32); /* matched callee */
-s32 synAllocVoice(void *, void *, void *); /* matched callee */
-void sendParamMessage(void *, void *, f32); /* matched callee */
-void synSetVoiceVolume(void *, void *, s16, s32); /* matched callee */
-void synSetVoiceParam(char *, char *, s32); /* matched callee */
-void synSetVoicePan(void *, void *, s32); /* matched callee */
-f32 centsToPitchRatio(s32); /* matched callee */
-void *__mapVoice(s8 *, u8, u8, u32);                /* extern */
-M2C_UNK __setInstChanState(s8 *, s32, u8);          /* extern */
-M2C_UNK debugAssertNoOp(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-void *eventQueueFindActive(s8 *, s32, u8);                 /* extern */
-s16 func_8012AC38(void *, s8 *);                    /* extern */
-M2C_UNK queueVoiceUpdate(s8 *, void *, s32, f32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_13B530;
-extern M2C_UNK D_13B534;
-
-void func_80128DBC(s8 *arg0, void *arg1) {
-    s32 unksp29;
-    s32 unksp2A;
-    s16 sp20;
-    void *sp24;
-    s32 sp28;                                       /* compiler-managed */
-    u8 sp2C;
-    s16 sp30;
-    s16 sp32;
-    s8 sp34;
-    s32 sp38;
-    f32 sp3C;
-    f32 temp_fs0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s16 *temp_a1;
-    s16 temp_s0_2;
-    s16 temp_s0_8;
-    s16 temp_s0_9;
-    s32 temp_a2;
-    s32 temp_a2_2;
-    s32 temp_a2_3;
-    s32 temp_a2_4;
-    s32 temp_s0_7;
-    s32 temp_s1_2;
-    s32 temp_s2_2;
-    s32 temp_s2_3;
-    s32 temp_s2_4;
-    s32 temp_v0_6;
-    s32 temp_v0_7;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 var_v0;
-    s32 var_v1;
-    s8 *temp_s0_6;
-    u32 temp_s0_3;
-    u8 temp_s0;
-    u8 temp_s0_5;
-    u8 temp_s1;
-    u8 temp_s2;
-    u8 temp_s4;
-    u8 temp_s6;
-    u8 temp_v0;
-    u8 temp_v0_10;
-    void *temp_fp;
-    void *temp_s0_4;
-    void *temp_s7;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v0_4;
-    void *temp_v0_5;
-    void *temp_v0_8;
-    void *temp_v0_9;
-    void *var_s1;
-    void *var_s1_2;
-    void *var_s1_3;
-    void *var_s1_4;
-    void *var_s1_5;
-    void *var_s1_6;
-
-    temp_fp = arg1 + 4;
-    temp_v0 = M2C_FIELD(arg1, u8 *, 8);
-    temp_s6 = M2C_FIELD(arg1, u8 *, 9);
-    temp_s0 = M2C_FIELD(arg1, u8 *, 0xA);
-    temp_s4 = temp_v0 & 0xF;
-    temp_v1 = temp_v0 & 0xF0;
-    if (temp_v1 != 0xB0) {
-        if (temp_v1 < 0xB1) {
-            if (temp_v1 != 0x90) {
-                if (temp_v1 < 0x91) {
-                    if (temp_v1 != 0x80) {
-                        return;
-                    }
-                    goto block_36;
-                }
-                if (temp_v1 != 0xA0) {
-                    return;
-                }
-                temp_v0_2 = eventQueueFindActive(arg0, temp_s6 & 0xFF, temp_s4);
-                if (temp_v0_2 != NULL) {
-                    M2C_FIELD(temp_v0_2, u8 *, 0x33) = temp_s0;
-                    temp_s0_2 = func_8012AC38(temp_v0_2, arg0);
-                    synSetVoiceVolume(M2C_FIELD(arg0, s8 **, 0x14), temp_v0_2 + 4, temp_s0_2, soundVoiceRemaining(temp_v0_2, M2C_FIELD(arg0, s32 *, 0x1C)));
-                }
-            } else {
-                temp_s1 = temp_s0 & 0xFF;
-                if (temp_s1 != 0) {
-                    if ((M2C_FIELD(arg0, s32 *, 0x2C) == 1) && (temp_s2 = temp_s6 & 0xFF, temp_s0_3 = temp_s4 & 0xFF, temp_v0_3 = findRangeEntry(arg0, temp_s2, temp_s1, temp_s0_3), (temp_v0_3 != NULL)) && (temp_s2_2 = temp_s0_3 * 0x10, sp32 = 0, sp34 = 0, sp30 = (s16) M2C_FIELD((temp_s2_2 + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 8), temp_v0_4 = __mapVoice(arg0, temp_s2, temp_s1, temp_s0_3), temp_s7 = temp_v0_4 + 4, (temp_v0_4 != NULL))) {
-                        synAllocVoice(M2C_FIELD(arg0, s8 **, 0x14), temp_s7, &sp30);
-                        M2C_FIELD(temp_v0_4, M2C_UNK **, 0x20) = temp_v0_3;
-                        M2C_FIELD(temp_v0_4, s8 *, 0x34) = 0;
-                        if ((u8) M2C_FIELD((temp_s2_2 + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 0xB) < 0x40U) {
-                            M2C_FIELD(temp_v0_4, s8 *, 0x35) = 0;
-                        } else {
-                            M2C_FIELD(temp_v0_4, s8 *, 0x35) = 2;
-                        }
-                        temp_v0_5 = M2C_FIELD(temp_v0_3, M2C_UNK **, 4);
-                        M2C_FIELD(temp_v0_4, f32 *, 0x28) = centsToPitchRatio((s32) (s16) ((s8) M2C_FIELD(temp_v0_5, u8 *, 5) + (((temp_s6 & 0xFF) - M2C_FIELD(temp_v0_5, u8 *, 4)) * 0x64)));
-                        M2C_FIELD(temp_v0_4, u8 *, 0x30) = (u8) M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 0), u8 *, 0xC);
-                        M2C_FIELD(temp_v0_4, u8 *, 0x37) = 0U;
-                        M2C_FIELD(temp_v0_4, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 0), s32 *, 0));
-                        temp_s0_4 = *(s32 *)((temp_s4 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60));
-                        sp3C = *(f32 *)0x13B5F8;
-                        if ((M2C_FIELD(temp_s0_4, u8 *, 4) != 0) && (M2C_FIELD(arg0, s32 (**)(s32 *, f32 *, u8, u8, s32, s32), 0x70) != NULL)) {
-                            temp_v0_6 = M2C_FIELD(arg0, s32 (**)(s32 *, f32 *, u8, u8, s32, s32), 0x70)(&sp38, &sp3C, M2C_FIELD(temp_s0_4, u8 *, 4), M2C_FIELD(temp_s0_4, u8 *, 5), (s32) M2C_FIELD(temp_s0_4, u8 *, 6), (s32) M2C_FIELD(temp_s0_4, u8 *, 7));
-                            if (temp_v0_6 != 0) {
-                                sp20 = 0x16;
-                                sp24 = temp_v0_4;
-                                sp28 = sp38;
-                                alEvtqPostEvent((s32 *) (arg0 + 0x48), (s32) &sp20, temp_v0_6);
-                                M2C_FIELD(temp_v0_4, u8 *, 0x37) = (u8) (M2C_FIELD(temp_v0_4, u8 *, 0x37) | 1);
-                            }
-                        }
-                        temp_fv1 = *(f32 *)0x13B5FC;
-                        if (!(temp_fv1 <= sp3C)) {
-                            var_v1 = (s32) sp3C;
-                        } else {
-                            var_v1 = (s32) (sp3C - temp_fv1) | 0x80000000;
-                        }
-                        M2C_FIELD(temp_v0_4, s8 *, 0x36) = (s8) var_v1;
-                        sp3C = *(f32 *)0x13B600;
-                        if ((M2C_FIELD(temp_s0_4, u8 *, 8) != 0) && (M2C_FIELD(arg0, s32 (**)(s32 *, f32 *, u8, u8, s32, s32), 0x70) != NULL)) {
-                            temp_v0_7 = M2C_FIELD(arg0, s32 (**)(s32 *, f32 *, u8, u8, s32, s32), 0x70)(&sp38, &sp3C, M2C_FIELD(temp_s0_4, u8 *, 8), M2C_FIELD(temp_s0_4, u8 *, 9), (s32) M2C_FIELD(temp_s0_4, u8 *, 0xA), (s32) M2C_FIELD(temp_s0_4, u8 *, 0xB));
-                            if (temp_v0_7 != 0) {
-                                sp20 = 0x17;
-                                sp24 = temp_v0_4;
-                                sp2C = temp_s4;
-                                sp28 = sp38;
-                                alEvtqPostEvent((s32 *) (arg0 + 0x48), (s32) &sp20, temp_v0_7);
-                                M2C_FIELD(temp_v0_4, u8 *, 0x37) = (u8) (M2C_FIELD(temp_v0_4, u8 *, 0x37) | 2);
-                            }
-                        }
-                        M2C_FIELD(temp_v0_4, f32 *, 0x2C) = sp3C;
-                        temp_v0_8 = (temp_s4 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60);
-                        temp_s0_5 = M2C_FIELD(temp_v0_8, u8 *, 0xA);
-                        temp_fs0 = M2C_FIELD(temp_v0_4, f32 *, 0x28) * M2C_FIELD(temp_v0_8, f32 *, 0xC) * sp3C;
-                        temp_s1_2 = sndCalcClampedLevel(temp_v0_4, arg0);
-                        temp_s2_3 = M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 0), s32 *, 0);
-                        queueVoiceUpdate(M2C_FIELD(arg0, s8 **, 0x14), temp_s7, M2C_FIELD(temp_v0_3, s32 *, 8), temp_fs0, (s32) func_8012AC38(temp_v0_4, arg0), temp_s1_2 & 0xFF, temp_s0_5 & 0xFF, temp_s2_3);
-                        sp20 = 6;
-                        sp24 = temp_s7;
-                        temp_s0_6 = arg0 + 0x48;
-                        sp2C = M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 0), u8 *, 0xD);
-                        sp28 = M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 0), s32 *, 4);
-                        alEvtqPostEvent((s32 *) temp_s0_6, (s32) &sp20, temp_s2_3);
-                        if (M2C_FIELD(temp_fp, s32 *, 8) != 0) {
-                            sp20 = 0x15;
-                            sp28 = temp_s4 | 0x80;
-                            unksp29 = temp_s6;
-                            unksp2A = 0;
-                            alEvtqPostEvent((s32 *) temp_s0_6, (s32) &sp20, M2C_FIELD(arg0, s32 *, 0x24) * M2C_FIELD(temp_fp, s32 *, 8));
-                        }
-                    }
-                } else {
-block_36:
-                    temp_v0_9 = eventQueueFindActive(arg0, temp_s6 & 0xFF, temp_s4);
-                    if (temp_v0_9 != NULL) {
-                        if (M2C_FIELD(temp_v0_9, u8 *, 0x35) == 2) {
-                            M2C_FIELD(temp_v0_9, u8 *, 0x35) = 4U;
-                            return;
-                        }
-                        M2C_FIELD(temp_v0_9, u8 *, 0x35) = 3U;
-                        synReleaseVoice(arg0, temp_v0_9 + 4, M2C_FIELD(*M2C_FIELD(temp_v0_9, void ***, 0x20), s32 *, 8));
-                    }
+/* its saved C fitted to the target by autopilot */
+/* fitted from the matched look-alike cspHandleMidiEvent in PENNY RACERS (91% similar) by autopilot */
+f32 centsToPitchRatio(s32 cents);
+typedef struct { s32 attackTime; s32 decayTime; s32 releaseTime; u8 attackVolume; u8 decayVolume; } Env;
+typedef struct { u8 vmin; u8 vmax; u8 kmin; u8 kmax; u8 keyBase; s8 detune; } Key;
+typedef struct {
+  Env *envelope;
+  Key *keyMap;
+  char pad_8[0xC];
+  void *wavetable;
+  char pad_18[0x2];
+  u8 flags;
+} Sound;
+typedef struct { u8 volume; u8 pan; u8 priority; u8 flags; u8 tremType; u8 tremRate; u8 tremDepth; u8 tremDelay; u8 vibType; u8 vibRate; u8 vibDepth; u8 vibDelay; s16 bendRange; s16 soundCount; Sound *soundArray[1]; } Inst;
+typedef struct { s16 instCount; u8 flags; u8 pad; s32 sampleRate; Inst *percussion; Inst *instArray[1]; } Bank;
+typedef struct { Inst *instrument; s16 bendRange; u8 fxId; u8 pan; u8 priority; u8 vol; u8 fxmix; u8 sustain; f32 pitchBend; } Chan;
+typedef struct VS { struct VS *next; u8 voice[28]; Sound *sound; s32 envEndTime; f32 pitch; f32 vibrato; u8 envGain; u8 channel; u8 key; u8 velocity; u8 envPhase; u8 phase; u8 tremelo; u8 flags; } VS;
+typedef struct { s32 ticks; u8 status; u8 byte1; u8 byte2; u32 duration; } Midi;
+typedef struct { s16 type,pad; union { Midi midi; struct { VS *vs; void *state; u8 chan; } osc; struct { void *voice; s32 delta; u8 vol; } vol; } msg; } Event;
+typedef struct { s16 priority; s16 fxBus; u8 unityPitch; } Config;
+typedef struct { u8 pad0[0x1c]; s32 curTime; Bank *bank; s32 uspt; s32 nextDelta; s32 state; u16 mask; s16 vol; u8 maxChannels; u8 debugFlags; u8 pad1[0x2a]; Chan *chanState; VS *vAllocHead,*vAllocTail,*vFreeList; s32 (*initOsc)(void **,f32 *,u8,u8,u8,u8); } Player;
+void *eventQueueFindActive(void *, u8, u8);
+void *__mapVoice(void *, u8, u8, u8);
+void synReleaseVoice(void *, void *, s32);
+void __setInstChanState(void *, void *, u8);
+s32 sndCalcClampedLevel(void *, void *);
+s16 func_8012AC38(void *, void *);
+void alEvtqPostEvent(void *, void *, s32);
+s32 synAllocVoice(void *, Config *);
+void synSetVoiceParam(void *, s32);
+void queueSoundPlay(void *, void *, f32, s16, s32, s32, s32);
+Sound *findRangeEntry(void *, u8, u8, u8);
+s32 soundVoiceRemaining(void *, s32);
+void debugAssertNoOp(const char *, const char *, s32);
+void synSetVoicePan(void *, s32);
+void sendParamMessage(void *, f32);
+void synSetVoiceVolume(void *, s16, s32);
+extern u8 D_8021F02A;
+extern const char D_0013B530[], D_0013B534[];
+void func_80128DBC(Player *seqp, Event *event) {
+    void *voice;
+    VS *vs;
+    s32 status;
+    u8 chan,key,vel,byte1,byte2;
+    Midi *midi = &event->msg.midi;
+    s16 vol;
+    Event evt;
+    s32 deltaTime;
+    VS *vstate;
+    u8 pan;
+    status = midi->status & 0xf0;
+    chan = midi->status & 0x0f;
+    byte1 = key = midi->byte1;
+    byte2 = vel = midi->byte2;
+    switch (status) {
+    case 0x90:
+        if (vel != 0) {
+            Config config;
+            Sound *sound;
+            s16 cents;
+            f32 pitch, oscValue;
+            u8 fxmix;
+            void *oscState;
+            Inst *inst;
+            if (seqp->state != 1) break;
+            sound = findRangeEntry(seqp,key,vel,chan);
+            if (!sound) break;
+            config.priority = seqp->chanState[chan].priority;
+            config.fxBus = 0;
+            config.unityPitch = 0;
+            vstate = __mapVoice(seqp,key,vel,chan);
+            if (!vstate) break;
+            do {
+ voice = &vstate->voice;
+ } while (0);
+            synAllocVoice(voice,&config);
+            vstate->sound = sound;
+            vstate->envPhase = 0;
+            if (seqp->chanState[chan].sustain > 63) vstate->phase = 2;
+            else vstate->phase = 0;
+            cents = (key - sound->keyMap->keyBase)*100 + sound->keyMap->detune;
+            vstate->pitch = centsToPitchRatio(cents);
+            vstate->envGain = sound->envelope->attackVolume;
+            vstate->envEndTime = seqp->curTime + sound->envelope->attackTime;
+            vstate->flags = 0;
+            inst = seqp->chanState[chan].instrument;
+            oscValue = 127.0f;
+            if (inst->tremType && seqp->initOsc) {
+                deltaTime = seqp->initOsc(&oscState,&oscValue,inst->tremType,inst->tremRate,inst->tremDepth,inst->tremDelay);
+                if (deltaTime) {
+                    evt.type = 0x16;
+ evt.msg.osc.vs = vstate;
+ evt.msg.osc.state = oscState;
+                    alEvtqPostEvent((u8 *)seqp+0x48,&evt,deltaTime);
+ vstate->flags |= 1;
                 }
             }
-        } else if (temp_v1 != 0xD0) {
-            if (temp_v1 < 0xD1) {
-                if (temp_v1 != 0xC0) {
-                    return;
-                }
-                if (M2C_FIELD(arg0, s16 **, 0x20) == NULL) {
-                    debugAssertNoOp(&D_13B530, &D_13B534, 0x2C7);
-                }
-                temp_a1 = M2C_FIELD(arg0, s16 **, 0x20);
-                temp_v1_2 = temp_s6 & 0xFF;
-                if (temp_v1_2 < *temp_a1) {
-                    __setInstChanState(arg0, M2C_FIELD((temp_a1 + (temp_v1_2 * 4)), s32 *, 0xC), temp_s4);
-                }
-            } else {
-                if (temp_v1 != 0xE0) {
-                    return;
-                }
-                temp_s2_4 = temp_s4 & 0xFF;
-                temp_s0_7 = temp_s2_4 * 0x10;
-                var_v0 = M2C_FIELD((temp_s0_7 + M2C_FIELD(arg0, s32 *, 0x60)), s16 *, 4) * ((((temp_s0 & 0xFF) << 7) + (temp_s6 & 0xFF)) - 0x2000);
-                if (var_v0 < 0) {
-                    var_v0 += 0x1FFF;
-                }
-                temp_fv0 = centsToPitchRatio(var_v0 >> 0xD);
-                M2C_FIELD((temp_s0_7 + M2C_FIELD(arg0, s32 *, 0x60)), f32 *, 0xC) = temp_fv0;
-                var_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x64);
-                if (var_s1 != NULL) {
-                    do {
-                        if (M2C_FIELD(var_s1, u8 *, 0x31) == temp_s2_4) {
-                            sendParamMessage(M2C_FIELD(arg0, s8 **, 0x14), var_s1 + 4, M2C_FIELD(var_s1, f32 *, 0x28) * temp_fv0 * M2C_FIELD(var_s1, f32 *, 0x2C));
-                        }
-                        var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-                    } while (var_s1 != NULL);
+            vstate->tremelo = (u8)oscValue;
+            oscValue = 1.0f;
+            if (inst->vibType && seqp->initOsc) {
+                deltaTime = seqp->initOsc(&oscState,&oscValue,inst->vibType,inst->vibRate,inst->vibDepth,inst->vibDelay);
+                if (deltaTime) {
+                    evt.type = 0x17;
+ evt.msg.osc.vs = vstate;
+ evt.msg.osc.state = oscState;
+ evt.msg.osc.chan = chan;
+                    alEvtqPostEvent((u8 *)seqp+0x48,&evt,deltaTime);
+ vstate->flags |= 2;
                 }
             }
-        } else {
-            var_s1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x64);
-            if (var_s1_2 != NULL) {
-loop_43:
-                if (M2C_FIELD(var_s1_2, u8 *, 0x31) == (temp_s4 & 0xFF)) {
-                    M2C_FIELD(var_s1_2, u8 *, 0x33) = temp_s6;
-                    temp_s0_8 = func_8012AC38(var_s1_2, arg0);
-                    synSetVoiceVolume(M2C_FIELD(arg0, s8 **, 0x14), var_s1_2 + 4, temp_s0_8, soundVoiceRemaining(var_s1_2, M2C_FIELD(arg0, s32 *, 0x1C)));
-                }
-                var_s1_2 = M2C_FIELD(var_s1_2, M2C_UNK **, 0);
-                if (var_s1_2 != NULL) {
-                    goto loop_43;
-                }
+            vstate->vibrato = oscValue;
+            pitch = vstate->pitch * seqp->chanState[chan].pitchBend * vstate->vibrato;
+            fxmix = seqp->chanState[chan].fxmix;
+            pan = sndCalcClampedLevel(vstate,seqp);
+            vol = func_8012AC38(vstate,seqp);
+            deltaTime = sound->envelope->attackTime;
+            if (D_8021F02A == 0) {
+ queueSoundPlay(voice,sound->wavetable,pitch,vol,pan,fxmix,deltaTime);
+ }
+ else {
+ pan = 0x40;
+ queueSoundPlay(voice,sound->wavetable,pitch,vol,pan,fxmix,deltaTime);
+ }
+            evt.type = 6;
+
+ evt.msg.vol.vol = sound->envelope->decayVolume;
+ evt.msg.vol.delta = sound->envelope->decayTime;
+            alEvtqPostEvent((u8 *)seqp+0x48,&evt,deltaTime);
+            if (midi->duration) {
+                evt.type = 0x15;
+ evt.msg.midi.status = chan | 0x80;
+ evt.msg.midi.byte1 = key;
+ evt.msg.midi.byte2 = 0;
+                deltaTime = seqp->uspt * midi->duration;
+                alEvtqPostEvent((u8 *)seqp+0x48,&evt,deltaTime);
             }
+            break;
         }
-    } else {
-        temp_v1_3 = temp_s6 & 0xFF;
-        if (temp_v1_3 != 0x10) {
-            if (temp_v1_3 < 0x11) {
-                if (temp_v1_3 != 7) {
-                    temp_a2 = temp_s4 & 0xFF;
-                    if (temp_v1_3 != 0xA) {
-                        return;
-                    }
-                    M2C_FIELD(((temp_a2 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 7) = temp_s0;
-                    var_s1_3 = M2C_FIELD(arg0, M2C_UNK **, 0x64);
-                    if (var_s1_3 != NULL) {
-loop_56:
-                        if (M2C_FIELD(var_s1_3, u8 *, 0x31) == temp_a2) {
-                            synSetVoicePan(M2C_FIELD(arg0, s8 **, 0x14), var_s1_3 + 4, sndCalcClampedLevel(var_s1_3, arg0) & 0xFF);
-                        }
-                        var_s1_3 = M2C_FIELD(var_s1_3, M2C_UNK **, 0);
-                        if (var_s1_3 != NULL) {
-                            goto loop_56;
-                        }
-                    }
-                } else {
-                    temp_a2_2 = temp_s4 & 0xFF;
-                    M2C_FIELD(((temp_a2_2 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 9) = temp_s0;
-                    var_s1_4 = M2C_FIELD(arg0, M2C_UNK **, 0x64);
-                    if (var_s1_4 != NULL) {
-loop_62:
-                        if ((M2C_FIELD(var_s1_4, u8 *, 0x31) == temp_a2_2) && (M2C_FIELD(var_s1_4, u8 *, 0x34) != 3)) {
-                            temp_s0_9 = func_8012AC38(var_s1_4, arg0);
-                            synSetVoiceVolume(M2C_FIELD(arg0, s8 **, 0x14), var_s1_4 + 4, temp_s0_9, soundVoiceRemaining(var_s1_4, M2C_FIELD(arg0, s32 *, 0x1C)));
-                        }
-                        var_s1_4 = M2C_FIELD(var_s1_4, M2C_UNK **, 0);
-                        if (var_s1_4 != NULL) {
-                            goto loop_62;
-                        }
-                    }
-                }
-            } else if (temp_v1_3 != 0x40) {
-                temp_a2_3 = temp_s4 & 0xFF;
-                if (temp_v1_3 != 0x5B) {
-                    return;
-                }
-                M2C_FIELD(((temp_a2_3 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 0xA) = temp_s0;
-                var_s1_5 = M2C_FIELD(arg0, M2C_UNK **, 0x64);
-                if (var_s1_5 != NULL) {
-loop_84:
-                    if (M2C_FIELD(var_s1_5, u8 *, 0x31) == temp_a2_3) {
-                        synSetVoiceParam(M2C_FIELD(arg0, s8 **, 0x14), var_s1_5 + 4, temp_s0 & 0xFF);
-                    }
-                    var_s1_5 = M2C_FIELD(var_s1_5, M2C_UNK **, 0);
-                    if (var_s1_5 != NULL) {
-                        goto loop_84;
-                    }
-                }
-            } else {
-                temp_a2_4 = temp_s4 & 0xFF;
-                M2C_FIELD(((temp_a2_4 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 0xB) = temp_s0;
-                var_s1_6 = M2C_FIELD(arg0, M2C_UNK **, 0x64);
-                if (var_s1_6 != NULL) {
-loop_70:
-                    if (M2C_FIELD(var_s1_6, u8 *, 0x31) == temp_a2_4) {
-                        temp_v0_10 = M2C_FIELD(var_s1_6, u8 *, 0x35);
-                        if (temp_v0_10 != 3) {
-                            if ((u32) (temp_s0 & 0xFF) >= 0x40U) {
-                                if (temp_v0_10 == 0) {
-                                    M2C_FIELD(var_s1_6, u8 *, 0x35) = 2U;
-                                }
-                            } else if (temp_v0_10 == 2) {
-                                M2C_FIELD(var_s1_6, u8 *, 0x35) = 0U;
-                            } else if (temp_v0_10 == 4) {
-                                M2C_FIELD(var_s1_6, u8 *, 0x35) = 3U;
-                                synReleaseVoice(arg0, var_s1_6 + 4, M2C_FIELD(*M2C_FIELD(var_s1_6, void ***, 0x20), s32 *, 8));
-                            }
-                        }
-                    }
-                    var_s1_6 = M2C_FIELD(var_s1_6, M2C_UNK **, 0);
-                    if (var_s1_6 != NULL) {
-                        goto loop_70;
-                    }
-                }
-            }
-        } else {
-            M2C_FIELD(((temp_s4 * 0x10) + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 8) = temp_s0;
+    case 0x80:
+        vstate = eventQueueFindActive(seqp,key,chan);
+        if (!vstate) break;
+        if (vstate->phase == 2) vstate->phase = 4;
+        else {
+ vstate->phase = 3;
+ synReleaseVoice(seqp,&vstate->voice,vstate->sound->envelope->releaseTime);
+ }
+        break;
+    case 0xa0:
+        vstate = eventQueueFindActive(seqp,key,chan);
+        if (!vstate) break;
+        vstate->velocity = byte2;
+        synSetVoiceVolume(&vstate->voice,func_8012AC38(vstate,seqp),soundVoiceRemaining(vstate,seqp->curTime));
+        break;
+    case 0xd0:
+        for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel == chan) {
+            vs->velocity = byte1;
+ synSetVoiceVolume(&vs->voice,func_8012AC38(vs,seqp),soundVoiceRemaining(vs,seqp->curTime));
         }
+        break;
+    case 0xb0:
+        switch (byte1) {
+        case 10:
+            seqp->chanState[chan].pan=byte2;
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan) {
+ pan=sndCalcClampedLevel(vs,seqp);
+ synSetVoicePan(&vs->voice,pan);
+ }
+            break;
+        case 7:
+            seqp->chanState[chan].vol=byte2;
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan && vs->envPhase!=3) {
+ vol=func_8012AC38(vs,seqp);
+ synSetVoiceVolume(&vs->voice,vol,soundVoiceRemaining(vs,seqp->curTime));
+ }
+            break;
+        case 16: seqp->chanState[chan].priority=byte2;
+ break;
+        case 64:
+            seqp->chanState[chan].sustain=byte2;
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan && vs->phase!=3) {
+                if (byte2>63) {
+ if (vs->phase==0) vs->phase=2;
+ }
+                else if (vs->phase==2) vs->phase=0;
+                else if (vs->phase==4) {
+ vs->phase=3;
+ synReleaseVoice(seqp,&vs->voice,vs->sound->envelope->releaseTime);
+ }
+            }
+            break;
+        case 91:
+            seqp->chanState[chan].fxmix=byte2;
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan) synSetVoiceParam(&vs->voice,byte2);
+            break;
+        }
+        break;
+    case 0xc0:
+        if (!seqp->bank) debugAssertNoOp(D_0013B530,D_0013B534,0x2C7);
+        if (key < seqp->bank->instCount) __setInstChanState(seqp,seqp->bank->instArray[key],chan);
+        break;
+    case 0xe0: {
+        s32 bendVal;
+        s32 cents;
+        f32 bendRatio;
+        bendVal = ((byte2 << 7)+byte1)-8192;
+        cents = (seqp->chanState[chan].bendRange*bendVal)/8192;
+        bendRatio = centsToPitchRatio(cents);
+        seqp->chanState[chan].pitchBend=bendRatio;
+        for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan) sendParamMessage(&vs->voice,vs->pitch*bendRatio*vs->vibrato);
+        break;
+    }
     }
 }

@@ -36,8 +36,10 @@ s32 func_8011CC48(s32 arg0) {
             D_800CCEC8[sp20[1]] = ((Blk *)arg0)->a18[sp20[1]];
             sp20[1]++;
         }
+        {
         while (sp18->f0 != 0) {
             sp18++;
+        }
         }
     } else {
         if ((sp1c = func_8011C690((void *)sp18, arg0 + 0x18, 0x10, sp20, arg0)) != 0x10) {

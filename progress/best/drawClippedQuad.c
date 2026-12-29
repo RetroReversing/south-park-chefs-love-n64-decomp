@@ -16,27 +16,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void getClipBox(s32 *, s32 *, s32 *, s32 *); /* matched callee */
-void setRenderMode(s32); /* matched callee */
-void setRdpColor(u32); /* matched callee */
 void drawSpriteQuad(f32, f32, f32, f32, f32, s32, s32, s32, s32); /* matched callee */
+void drawTextureRect(s32, s32, s32, s32, f32, f32, f32, f32); /* matched callee */
+void getClipBox(s32 *, s32 *, s32 *, s32 *); /* matched callee */
+void setCombineMode(s32); /* matched callee */
 void setDisplayMatrix(void *); /* matched callee */
+void setRdpColor(u32); /* matched callee */
+void setRenderMode(s32); /* matched callee */
 M2C_UNK func_8012FB24(f32, f32, s32 *, M2C_UNK, f32, f32, f32, f32, f32, f32, f32, u32, u32, u32, u32); /* extern */
-M2C_UNK setCombineMode();              /* extern */
 M2C_UNK func_80134448(s32, s32, s32, s32, f32, f32, f32, f32); /* extern */
-M2C_UNK drawTextureRect(s32, s32, s32, s32, f32, f32, f32, f32); /* extern */
 extern s32 D_800C4FC0;
 extern s32 D_800C4FCC;
 extern s32 D_800C4FD0;
+extern s32 D_800C4FF8;
+extern M2C_UNK D_800D6130;
 extern s32 curCombineState;
 extern s32 curRenderMode;
-extern s32 vertexBatchMode;
 extern s32 curTextureState;
 extern s32 gDisplayMatrixState;
-extern s32 D_800C4FF8;
-extern s32 pipeSyncEmitted;
 extern s32 *gfxDlCursor;
-extern M2C_UNK D_800D6130;
+extern s32 pipeSyncEmitted;
+extern s32 vertexBatchMode;
 
 typedef struct {
     s32 m0;
@@ -44,100 +44,98 @@ typedef struct {
     s32 m8;
     s32 mC;
     s32 m10;
-} Rec_func_80133940_D_800D60D0;
-extern Rec_func_80133940_D_800D60D0 renderModeFlags;
+} Rec_drawClippedQuad_renderModeFlags;
+extern Rec_drawClippedQuad_renderModeFlags renderModeFlags;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1;
+} Rec_drawClippedQuad_temp_v1;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_2;
+} Rec_drawClippedQuad_temp_v1_2;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_a0;
+} Rec_drawClippedQuad_temp_a0;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_3;
+} Rec_drawClippedQuad_temp_v1_3;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_a0_2;
+} Rec_drawClippedQuad_temp_a0_2;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_4;
+} Rec_drawClippedQuad_temp_v1_4;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_5;
+} Rec_drawClippedQuad_temp_v1_5;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_6;
+} Rec_drawClippedQuad_temp_v1_6;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_7;
+} Rec_drawClippedQuad_temp_v1_7;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_var_a0_2;
+} Rec_drawClippedQuad_var_a0_2;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_8;
+} Rec_drawClippedQuad_temp_v1_8;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_9;
+} Rec_drawClippedQuad_temp_v1_9;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_a0_3;
+} Rec_drawClippedQuad_temp_a0_3;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_10;
+} Rec_drawClippedQuad_temp_v1_10;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_11;
+} Rec_drawClippedQuad_temp_v1_11;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_12;
+} Rec_drawClippedQuad_temp_v1_12;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_13;
+} Rec_drawClippedQuad_temp_v1_13;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_14;
+} Rec_drawClippedQuad_temp_v1_14;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_15;
+} Rec_drawClippedQuad_temp_v1_15;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_a0_4;
+} Rec_drawClippedQuad_temp_a0_4;
 typedef struct {
     s32 m0;
     s32 m4;
-} Rec_func_80133940_temp_v1_16;
+} Rec_drawClippedQuad_temp_v1_16;
 
 void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, u32 arg9) {
     s32 sp78;
     s32 sp7C;
     s32 sp80;
     s32 sp84;
-    M2C_UNK var_a0;
-    M2C_UNK var_a0_3;
     M2C_UNK var_a1_2;
     f32 temp_ft0;
     f32 temp_fv0;
@@ -172,10 +170,11 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     s32 *temp_v1_8;
     s32 *temp_v1_9;
     s32 *var_a0_2;
-    s32 *var_a1_4;
     s32 temp_s3;
     s32 temp_v0;
     s32 temp_v0_2;
+    s32 var_a0;
+    s32 var_a0_3;
     s32 var_a1;
     s32 var_a1_3;
     s32 var_a2;
@@ -212,20 +211,20 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                 if (pipeSyncEmitted == 0) {
                     pipeSyncEmitted = 1;
                     temp_v1 = gfxDlCursor;
-                    gfxDlCursor += 8;
-                    (((Rec_func_80133940_temp_v1 *) temp_v1)->m0) = 0xE7000000;
-                    (((Rec_func_80133940_temp_v1 *) temp_v1)->m4) = 0;
+                    gfxDlCursor += 2;
+                    (((Rec_drawClippedQuad_temp_v1 *) temp_v1)->m0) = 0xE7000000;
+                    (((Rec_drawClippedQuad_temp_v1 *) temp_v1)->m4) = 0;
                 }
                 if (var_a1 == 0xE) {
                     temp_v1_2 = gfxDlCursor;
-                    gfxDlCursor += 8;
-                    (((Rec_func_80133940_temp_v1_2 *) temp_v1_2)->m0) = 0xD7000002;
-                    (((Rec_func_80133940_temp_v1_2 *) temp_v1_2)->m4) = 0x80008000;
+                    gfxDlCursor += 2;
+                    (((Rec_drawClippedQuad_temp_v1_2 *) temp_v1_2)->m0) = 0xD7000002;
+                    (((Rec_drawClippedQuad_temp_v1_2 *) temp_v1_2)->m4) = 0x80008000;
                 } else if (var_a1 == 0xF) {
                     temp_a0 = gfxDlCursor;
-                    gfxDlCursor += 8;
-                    (((Rec_func_80133940_temp_a0 *) temp_a0)->m0) = 0xD7000000;
-                    (((Rec_func_80133940_temp_a0 *) temp_a0)->m4) = 0x80008000;
+                    gfxDlCursor += 2;
+                    (((Rec_drawClippedQuad_temp_a0 *) temp_a0)->m0) = 0xD7000000;
+                    (((Rec_drawClippedQuad_temp_a0 *) temp_a0)->m4) = 0x80008000;
                 }
             }
             if (vertexBatchMode != 9) {
@@ -245,14 +244,14 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                 if (pipeSyncEmitted == 0) {
                     pipeSyncEmitted = 1;
                     temp_v1_3 = gfxDlCursor;
-                    gfxDlCursor += 8;
-                    (((Rec_func_80133940_temp_v1_3 *) temp_v1_3)->m0) = 0xE7000000;
-                    (((Rec_func_80133940_temp_v1_3 *) temp_v1_3)->m4) = 0;
+                    gfxDlCursor += 2;
+                    (((Rec_drawClippedQuad_temp_v1_3 *) temp_v1_3)->m0) = 0xE7000000;
+                    (((Rec_drawClippedQuad_temp_v1_3 *) temp_v1_3)->m4) = 0;
                 }
                 temp_a0_2 = gfxDlCursor;
-                gfxDlCursor += 8;
-                (((Rec_func_80133940_temp_a0_2 *) temp_a0_2)->m0) = 0xE3000C00;
-                (((Rec_func_80133940_temp_a0_2 *) temp_a0_2)->m4) = 0x80000;
+                gfxDlCursor += 2;
+                (((Rec_drawClippedQuad_temp_a0_2 *) temp_a0_2)->m0) = 0xE3000C00;
+                (((Rec_drawClippedQuad_temp_a0_2 *) temp_a0_2)->m4) = 0x80000;
             }
             var_a1_2 = 0x16;
             if (renderModeFlags.mC != 0) {
@@ -264,9 +263,9 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                         if (pipeSyncEmitted == 0) {
                             pipeSyncEmitted = 1;
                             temp_v1_4 = gfxDlCursor;
-                            gfxDlCursor += 8;
-                            (((Rec_func_80133940_temp_v1_4 *) temp_v1_4)->m0) = 0xE7000000;
-                            (((Rec_func_80133940_temp_v1_4 *) temp_v1_4)->m4) = 0;
+                            gfxDlCursor += 2;
+                            (((Rec_drawClippedQuad_temp_v1_4 *) temp_v1_4)->m0) = 0xE7000000;
+                            (((Rec_drawClippedQuad_temp_v1_4 *) temp_v1_4)->m4) = 0;
                         }
                         if (renderModeFlags.m10 != 0) {
                             var_a3 = 0x404A50;
@@ -286,9 +285,9 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                             if (pipeSyncEmitted == 0) {
                                 pipeSyncEmitted = 1;
                                 temp_v1_5 = gfxDlCursor;
-                                gfxDlCursor += 8;
-                                (((Rec_func_80133940_temp_v1_5 *) temp_v1_5)->m0) = 0xE7000000;
-                                (((Rec_func_80133940_temp_v1_5 *) temp_v1_5)->m4) = 0;
+                                gfxDlCursor += 2;
+                                (((Rec_drawClippedQuad_temp_v1_5 *) temp_v1_5)->m0) = 0xE7000000;
+                                (((Rec_drawClippedQuad_temp_v1_5 *) temp_v1_5)->m4) = 0;
                             }
                             if (renderModeFlags.m10 != 0) {
                                 var_a3 = 0x443078;
@@ -307,9 +306,9 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                             if (pipeSyncEmitted == 0) {
                                 pipeSyncEmitted = 1;
                                 temp_v1_6 = gfxDlCursor;
-                                gfxDlCursor += 8;
-                                (((Rec_func_80133940_temp_v1_6 *) temp_v1_6)->m0) = 0xE7000000;
-                                (((Rec_func_80133940_temp_v1_6 *) temp_v1_6)->m4) = 0;
+                                gfxDlCursor += 2;
+                                (((Rec_drawClippedQuad_temp_v1_6 *) temp_v1_6)->m0) = 0xE7000000;
+                                (((Rec_drawClippedQuad_temp_v1_6 *) temp_v1_6)->m4) = 0;
                             }
                             if (renderModeFlags.m10 == 0) {
                                 goto block_54;
@@ -326,9 +325,9 @@ void drawClippedQuad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                     if (pipeSyncEmitted == 0) {
                         pipeSyncEmitted = 1;
                         temp_v1_7 = gfxDlCursor;
-                        gfxDlCursor += 8;
-                        (((Rec_func_80133940_temp_v1_7 *) temp_v1_7)->m0) = 0xE7000000;
-                        (((Rec_func_80133940_temp_v1_7 *) temp_v1_7)->m4) = 0;
+                        gfxDlCursor += 2;
+                        (((Rec_drawClippedQuad_temp_v1_7 *) temp_v1_7)->m0) = 0xE7000000;
+                        (((Rec_drawClippedQuad_temp_v1_7 *) temp_v1_7)->m4) = 0;
                     }
                     if (renderModeFlags.m10 != 0) {
 block_52:
@@ -342,9 +341,9 @@ block_54:
 block_55:
                     var_a1_2 = 0xE200001C;
                     var_a0_2 = gfxDlCursor;
-                    gfxDlCursor += 8;
-                    (((Rec_func_80133940_var_a0_2 *) var_a0_2)->m0) = 0xE200001C;
-                    (((Rec_func_80133940_var_a0_2 *) var_a0_2)->m4) = (s32) (var_a3 | var_a2);
+                    gfxDlCursor += 2;
+                    (((Rec_drawClippedQuad_var_a0_2 *) var_a0_2)->m0) = 0xE200001C;
+                    (((Rec_drawClippedQuad_var_a0_2 *) var_a0_2)->m4) = (s32) (var_a3 | var_a2);
                 }
             }
             D_800C4FF8 = 0x13;
@@ -362,44 +361,42 @@ block_55:
             if (pipeSyncEmitted == 0) {
                 pipeSyncEmitted = 1;
                 temp_v1_8 = gfxDlCursor;
-                gfxDlCursor += 8;
-                (((Rec_func_80133940_temp_v1_8 *) temp_v1_8)->m0) = 0xE7000000;
-                (((Rec_func_80133940_temp_v1_8 *) temp_v1_8)->m4) = 0;
+                gfxDlCursor += 2;
+                (((Rec_drawClippedQuad_temp_v1_8 *) temp_v1_8)->m0) = 0xE7000000;
+                (((Rec_drawClippedQuad_temp_v1_8 *) temp_v1_8)->m4) = 0;
             }
             if (var_a1_3 == 0xE) {
                 temp_v1_9 = gfxDlCursor;
-                gfxDlCursor += 8;
-                (((Rec_func_80133940_temp_v1_9 *) temp_v1_9)->m0) = 0xD7000002;
-                (((Rec_func_80133940_temp_v1_9 *) temp_v1_9)->m4) = 0x80008000;
+                gfxDlCursor += 2;
+                (((Rec_drawClippedQuad_temp_v1_9 *) temp_v1_9)->m0) = 0xD7000002;
+                (((Rec_drawClippedQuad_temp_v1_9 *) temp_v1_9)->m4) = 0x80008000;
             } else if (var_a1_3 == 0xF) {
                 temp_a0_3 = gfxDlCursor;
-                gfxDlCursor += 8;
-                (((Rec_func_80133940_temp_a0_3 *) temp_a0_3)->m0) = 0xD7000000;
-                (((Rec_func_80133940_temp_a0_3 *) temp_a0_3)->m4) = 0x80008000;
+                gfxDlCursor += 2;
+                (((Rec_drawClippedQuad_temp_a0_3 *) temp_a0_3)->m0) = 0xD7000000;
+                (((Rec_drawClippedQuad_temp_a0_3 *) temp_a0_3)->m4) = 0x80008000;
             }
         }
         setRdpColor(arg9);
-        var_a1_4 = &pipeSyncEmitted;
         if (curRenderMode != 8) {
             curRenderMode = 8;
             if (pipeSyncEmitted == 0) {
                 pipeSyncEmitted = 1;
                 temp_v1_10 = gfxDlCursor;
-                gfxDlCursor += 8;
-                (((Rec_func_80133940_temp_v1_10 *) temp_v1_10)->m0) = 0xE7000000;
-                (((Rec_func_80133940_temp_v1_10 *) temp_v1_10)->m4) = 0;
+                gfxDlCursor += 2;
+                (((Rec_drawClippedQuad_temp_v1_10 *) temp_v1_10)->m0) = 0xE7000000;
+                (((Rec_drawClippedQuad_temp_v1_10 *) temp_v1_10)->m4) = 0;
             }
-            var_a1_4 = (s32 *)0xE3000C00;
             temp_v1_11 = gfxDlCursor;
-            gfxDlCursor += 8;
-            (((Rec_func_80133940_temp_v1_11 *) temp_v1_11)->m0) = 0xE3000C00;
-            (((Rec_func_80133940_temp_v1_11 *) temp_v1_11)->m4) = 0;
+            gfxDlCursor += 2;
+            (((Rec_drawClippedQuad_temp_v1_11 *) temp_v1_11)->m0) = 0xE3000C00;
+            (((Rec_drawClippedQuad_temp_v1_11 *) temp_v1_11)->m4) = 0;
         }
         var_a0_3 = 2;
         if (D_800C4FCC != 0) {
             var_a0_3 = 1;
         }
-        setCombineMode(var_a0_3, var_a1_4);
+        setCombineMode(var_a0_3);
         if (renderModeFlags.mC != 0) {
             if (temp_s3 != 0) {
                 if (curCombineState != 0x15) {
@@ -407,9 +404,9 @@ block_55:
                     if (pipeSyncEmitted == 0) {
                         pipeSyncEmitted = 1;
                         temp_v1_12 = gfxDlCursor;
-                        gfxDlCursor += 8;
-                        (((Rec_func_80133940_temp_v1_12 *) temp_v1_12)->m0) = 0xE7000000;
-                        (((Rec_func_80133940_temp_v1_12 *) temp_v1_12)->m4) = 0;
+                        gfxDlCursor += 2;
+                        (((Rec_drawClippedQuad_temp_v1_12 *) temp_v1_12)->m0) = 0xE7000000;
+                        (((Rec_drawClippedQuad_temp_v1_12 *) temp_v1_12)->m4) = 0;
                     }
                     if (renderModeFlags.m10 != 0) {
                         var_a3_2 = 0x404A50;
@@ -426,9 +423,9 @@ block_55:
                     if (pipeSyncEmitted == 0) {
                         pipeSyncEmitted = 1;
                         temp_v1_13 = gfxDlCursor;
-                        gfxDlCursor += 8;
-                        (((Rec_func_80133940_temp_v1_13 *) temp_v1_13)->m0) = 0xE7000000;
-                        (((Rec_func_80133940_temp_v1_13 *) temp_v1_13)->m4) = 0;
+                        gfxDlCursor += 2;
+                        (((Rec_drawClippedQuad_temp_v1_13 *) temp_v1_13)->m0) = 0xE7000000;
+                        (((Rec_drawClippedQuad_temp_v1_13 *) temp_v1_13)->m4) = 0;
                     }
                     if (renderModeFlags.m10 != 0) {
                         var_a3_2 = 0x443078;
@@ -444,9 +441,9 @@ block_55:
                 if (pipeSyncEmitted == 0) {
                     pipeSyncEmitted = 1;
                     temp_v1_14 = gfxDlCursor;
-                    gfxDlCursor += 8;
-                    (((Rec_func_80133940_temp_v1_14 *) temp_v1_14)->m0) = 0xE7000000;
-                    (((Rec_func_80133940_temp_v1_14 *) temp_v1_14)->m4) = 0;
+                    gfxDlCursor += 2;
+                    (((Rec_drawClippedQuad_temp_v1_14 *) temp_v1_14)->m0) = 0xE7000000;
+                    (((Rec_drawClippedQuad_temp_v1_14 *) temp_v1_14)->m4) = 0;
                 }
                 if (renderModeFlags.m10 == 0) {
                     goto block_98;
@@ -459,9 +456,9 @@ block_55:
             if (pipeSyncEmitted == 0) {
                 pipeSyncEmitted = 1;
                 temp_v1_15 = gfxDlCursor;
-                gfxDlCursor += 8;
-                (((Rec_func_80133940_temp_v1_15 *) temp_v1_15)->m0) = 0xE7000000;
-                (((Rec_func_80133940_temp_v1_15 *) temp_v1_15)->m4) = 0;
+                gfxDlCursor += 2;
+                (((Rec_drawClippedQuad_temp_v1_15 *) temp_v1_15)->m0) = 0xE7000000;
+                (((Rec_drawClippedQuad_temp_v1_15 *) temp_v1_15)->m4) = 0;
             }
             if (renderModeFlags.m10 != 0) {
 block_96:
@@ -474,17 +471,17 @@ block_98:
             }
 block_99:
             temp_a0_4 = gfxDlCursor;
-            gfxDlCursor += 8;
-            (((Rec_func_80133940_temp_a0_4 *) temp_a0_4)->m0) = 0xE200001C;
-            (((Rec_func_80133940_temp_a0_4 *) temp_a0_4)->m4) = (s32) (var_a3_2 | var_a2_2);
+            gfxDlCursor += 2;
+            (((Rec_drawClippedQuad_temp_a0_4 *) temp_a0_4)->m0) = 0xE200001C;
+            (((Rec_drawClippedQuad_temp_a0_4 *) temp_a0_4)->m4) = (s32) (var_a3_2 | var_a2_2);
         }
         D_800C4FF8 = 0x14;
         if (pipeSyncEmitted == 0) {
             pipeSyncEmitted = 1;
             temp_v1_16 = gfxDlCursor;
-            gfxDlCursor += 8;
-            (((Rec_func_80133940_temp_v1_16 *) temp_v1_16)->m0) = 0xE7000000;
-            (((Rec_func_80133940_temp_v1_16 *) temp_v1_16)->m4) = 0;
+            gfxDlCursor += 2;
+            (((Rec_drawClippedQuad_temp_v1_16 *) temp_v1_16)->m0) = 0xE7000000;
+            (((Rec_drawClippedQuad_temp_v1_16 *) temp_v1_16)->m4) = 0;
         }
         temp_ft0 = *(f32 *)0x13B96C;
         var_s0 = (s32) arg0;
@@ -536,18 +533,7 @@ block_99:
             }
         } else {
 block_122:
-            if (!(var_fs4 < var_fs0)) {
-                if (!(var_fs5 < var_fs1)) {
-                    if (D_800C4FC0 != 0) {
-                        goto block_125;
-                    }
-                    drawTextureRect(var_s0, var_s1, var_s2, var_s3, var_fs0, var_fs1, var_fs4, var_fs5);
-                } else {
-                    goto block_126;
-                }
-            } else {
-block_125:
-block_126:
+            if ((var_fs4 < var_fs0) || ((var_fs5 < var_fs1) || (D_800C4FC0 != 0))) {
                 func_80134448(var_s0, var_s1, var_s2, var_s3, var_fs0, var_fs1, var_fs4, var_fs5);
             }
         }

@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -146,13 +147,15 @@ block_10:
     var_a0_3 = 0;
     if (var_s5 == 6) {
         var_fs0 = *(f64 *)0x13AB60;
-    } else {
+    }
+ else {
         var_fv0 = *(f64 *)0x13AB68;
         var_v1 = var_s5;
         if (var_s5 == 0) {
             var_fs0 = *(f64 *)0x13AB70;
             var_a0_3 = 0;
-        } else {
+        }
+ else {
             if (var_s5 < 0) {
                 var_v1 = -var_s5;
                 var_fv0 = *(f64 *)0x13AB78;
@@ -185,10 +188,12 @@ loop_24:
             if ((*(f64 *)0x13AB90 <= var_fa0) && (var_fa0 < var_fs0)) {
                 goto block_37;
             }
-        } else {
+        }
+ else {
             goto block_38;
         }
-    } else {
+    }
+ else {
 block_37:
         var_a0_3 = 1;
         var_s6 = 0;
@@ -223,8 +228,8 @@ block_38:
 loop_50:
                     if (*var_v1_2 == 0x30) {
                         *var_v1_2 = 0;
-                        var_v1_2 -= 1;
-                        var_s4 -= 1;
+
+
                         if ((u32) var_v1_2 >= (u32) &sp10) {
                             goto loop_50;
                         }
@@ -238,7 +243,8 @@ loop_50:
                 *var_s3 = 0x30;
                 var_s6 = 1;
             }
-        } else if (sp120 <= *(f64 *)0x13ABA8) {
+        }
+ else if (sp120 <= *(f64 *)0x13ABA8) {
             var_a0_4 = (s32) sp120;
             if (var_a0_4 != 0) {
                 do {
@@ -249,7 +255,8 @@ loop_50:
                     *var_s3 = temp_v0;
                 } while (var_a0_4 != 0);
             }
-        } else {
+        }
+ else {
             temp_fv0_2 = *(f64 *)0x13ABB0;
             if (temp_fv0_2 < sp120) {
                 temp_fs0_2 = *(f64 *)0x13ABB8;
@@ -287,7 +294,8 @@ loop_78:
                                     *var_v1_4 = temp_v0_2;
                                     if ((u32) (temp_v0_2 & 0xFF) < 0x3AU) {
                                         var_a0_5 = 0;
-                                    } else {
+                                    }
+ else {
                                         *var_v1_4 = 0x30;
                                     }
                                     var_v1_4 -= 1;
@@ -296,7 +304,8 @@ loop_78:
                                     }
                                     goto loop_78;
                                 }
-                            } else {
+                            }
+ else {
 block_84:
                                 if (var_a0_5 != 0) {
                                     var_v1_5 = temp_s1 - 1;
@@ -307,7 +316,8 @@ loop_86:
                                             *var_v1_5 = temp_v0_3;
                                             if ((u32) (temp_v0_3 & 0xFF) < 0x3AU) {
                                                 var_a0_5 = 0;
-                                            } else {
+                                            }
+ else {
                                                 *var_v1_5 = 0x30;
                                             }
                                             var_v1_5 -= 1;
@@ -316,7 +326,8 @@ loop_86:
                                             }
                                             goto loop_86;
                                         }
-                                    } else {
+                                    }
+ else {
 block_92:
                                         if (var_a0_5 != 0) {
                                             var_s3 -= 1;
@@ -337,7 +348,8 @@ block_92:
                 }
             }
         }
-    } else {
+    }
+ else {
         temp_fv0_3 = *(f64 *)0x13ABC8;
         var_s1 = 0;
         if (temp_fv0_3 <= var_fa0) {
@@ -394,7 +406,7 @@ loop_101:
 loop_116:
                     if (*var_v1_6 == 0x30) {
                         *var_v1_6 = 0;
-                        var_v1_6 -= 1;
+
                         var_s4 -= 1;
                         if ((u32) var_v1_6 >= (u32) &sp10) {
                             goto loop_116;
@@ -428,7 +440,8 @@ loop_116:
         temp_s7 = var_s7 - 1;
         if (temp_a1 & 0xFF) {
             var_v0_5 = 0x2D;
-        } else {
+        }
+ else {
             var_v0_5 = 0x2B;
         }
         *temp_s7 = var_v0_5;

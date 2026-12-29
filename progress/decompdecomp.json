@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798577733.005371,
- "revision": 1462,
+ "saved_at": 1798577984.717931,
+ "revision": 1464,
  "title": "South Park: Chef's L",
  "platform": "n64",
  "game": {
@@ -4523,8 +4523,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "15612024:2149612616": {
    "vram": 2149612616,
@@ -4554,8 +4553,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "16911064:2148658904": {
    "vram": 2148658904,
@@ -4585,8 +4583,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16877308:2148625148": {
    "vram": 2148625148,
@@ -4909,8 +4906,7 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "16860356:2148608196": {
    "vram": 2148608196,
@@ -4925,8 +4921,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16939744:2148687584": {
    "function": "updateSlotStats",
@@ -4981,11 +4976,7 @@
     "-G0",
     "-mips3",
     "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp32"
+    "-mno-split-addresses"
    ]
   },
   "15597916:2149598508": {
@@ -5001,8 +4992,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "16962276:2148710116": {
    "function": "readBe16",
@@ -5176,8 +5166,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "15592684:2149593276": {
    "function": "loadOverlayChunks",
@@ -5327,8 +5316,7 @@
     "-mhard-float",
     "-mfp32",
     "-fno-strength-reduce"
-   ],
-   "timeout": 20
+   ]
   },
   "16908064:2148655904": {
    "vram": 2148655904,
@@ -5439,15 +5427,16 @@
   "16874444:2148622284": {
    "vram": 2148622284,
    "function": "func_80115FCC",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O1",
-    "-fschedule-insns",
-    "-fschedule-insns2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
    ]
   },
   "16862756:2148610596": {
@@ -5478,8 +5467,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "15604344:2149604936": {
    "function": "releaseOverlayRecords",
@@ -5526,13 +5514,17 @@
   "16869080:2148616920": {
    "vram": 2148616920,
    "function": "func_80114AD8",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
     "-mfp32",
-    "-O2"
+    "-mno-split-addresses"
    ]
   },
   "16969644:2148717484": {
@@ -5680,8 +5672,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16807824:2148555664": {
    "function": "rotateVec3Z",
@@ -5979,8 +5970,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16878180:2148626020": {
    "function": "boxContainsOrClip",
@@ -6025,8 +6015,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "15594952:2149595544": {
    "vram": 2149595544,
@@ -6041,8 +6030,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "16971612:2148719452": {
    "vram": 2148719452,
@@ -6074,8 +6062,7 @@
     "-mhard-float",
     "-mfp32",
     "-mno-split-addresses"
-   ],
-   "timeout": 20
+   ]
   },
   "17011864:2148759704": {
    "vram": 2148759704,
@@ -6118,8 +6105,7 @@
     "-meb",
     "-mcpu=VR4300",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "16893800:2148641640": {
    "vram": 2148641640,
@@ -6130,8 +6116,7 @@
     "-mips3",
     "-O2",
     "-mno-split-addresses"
-   ],
-   "timeout": 20
+   ]
   },
   "17012564:2148760404": {
    "vram": 2148760404,
@@ -6146,8 +6131,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "15587728:2149588320": {
    "function": "visitFlaggedNodes",
@@ -6197,13 +6181,16 @@
   "16880972:2148628812": {
    "vram": 2148628812,
    "function": "updateSoundRequests",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
    ]
   },
   "16789076:2148536916": {
@@ -6219,8 +6206,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "16962256:2148710096": {
    "vram": 2148710096,
@@ -6269,59 +6255,61 @@
   "16906996:2148654836": {
    "vram": 2148654836,
    "function": "func_8011DEF4",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O1",
-    "-fschedule-insns",
-    "-fschedule-insns2"
+    "-O0",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
    ]
   },
   "16962932:2148710772": {
    "vram": 2148710772,
    "function": "func_8012B974",
-   "toolchain": "ido-7.1",
+   "toolchain": "sn-n64-281",
    "flags": [
+    "-G0",
+    "-mips3",
     "-O2",
-    "-mips2",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul",
-    "-woff",
-    "649,838,712"
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32",
+    "-mno-split-addresses"
    ]
   },
   "16950080:2148697920": {
    "vram": 2148697920,
    "function": "func_80128740",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
+    "-O2",
+    "-mno-split-addresses",
     "-mfp32",
-    "-O1",
-    "-fschedule-insns",
-    "-fschedule-insns2"
+    "-mgp32"
    ]
   },
   "16954916:2148702756": {
    "vram": 2148702756,
    "function": "func_80129A24",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
     "-mfp32",
-    "-O1",
-    "-fschedule-insns",
-    "-fschedule-insns2"
+    "-mno-split-addresses"
    ]
   },
   "16788720:2148536560": {
@@ -6838,70 +6826,6 @@
     "-mfp32"
    ]
   },
-  "15595436:2149596028": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80203B7C",
-   "vram": 2149596028
-  },
-  "16815548:2148563388": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "heapAllocBestFit",
-   "vram": 2148563388
-  },
-  "16844836:2148592676": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8010EC24",
-   "vram": 2148592676
-  },
-  "16913740:2148661580": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8011F94C",
-   "vram": 2148661580
-  },
   "16898376:2148646216": {
    "vram": 2148646216,
    "function": "func_8011BD48",
@@ -6912,72 +6836,7 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ],
-   "timeout": 20
-  },
-  "16865120:2148612960": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80113B60",
-   "vram": 2148612960
-  },
-  "15610232:2149610824": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "resourceDispatch",
-   "vram": 2149610824
-  },
-  "16986424:2148734264": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "emitRenderMode",
-   "vram": 2148734264
-  },
-  "16938636:2148686476": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "bindPageToSlot",
-   "vram": 2148686476
+   ]
   },
   "16890244:2148638084": {
    "vram": 2148638084,
@@ -6989,40 +6848,7 @@
     "-O2",
     "-mfp32",
     "-mgp32"
-   ],
-   "timeout": 20
-  },
-  "16968424:2148716264": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8012CEE8",
-   "vram": 2148716264
-  },
-  "16985548:2148733388": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "setCombineMode",
-   "vram": 2148733388
+   ]
   },
   "16791424:2148539264": {
    "vram": 2148539264,
@@ -7037,8 +6863,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16912924:2148660764": {
    "vram": 2148660764,
@@ -7053,56 +6878,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
-  },
-  "17010528:2148758368": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "applyScreenGridVi",
-   "vram": 2148758368
-  },
-  "16934192:2148682032": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80124930",
-   "vram": 2148682032
-  },
-  "15605364:2149605956": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80206244",
-   "vram": 2149605956
+   ]
   },
   "16799532:2148547372": {
    "vram": 2148547372,
@@ -7117,8 +6893,110 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
+  },
+  "16903552:2148651392": {
+   "vram": 2148651392,
+   "function": "bitReversePermute",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O0",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ]
+  },
+  "16904380:2148652220": {
+   "vram": 2148652220,
+   "function": "func_8011D4BC",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O0",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ]
+  },
+  "15581432:2149582024": {
+   "vram": 2149582024,
+   "function": "func_802004C8",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ]
+  },
+  "16888680:2148636520": {
+   "vram": 2148636520,
+   "function": "func_80119768",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mno-split-addresses",
+    "-mfp32",
+    "-mgp32"
+   ]
+  },
+  "16902216:2148650056": {
+   "vram": 2148650056,
+   "function": "func_8011CC48",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O0",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ]
+  },
+  "15585848:2149586440": {
+   "vram": 2149586440,
+   "function": "calcNodeRect",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ]
+  },
+  "16899680:2148647520": {
+   "vram": 2148647520,
+   "function": "func_8011C260",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O0",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ]
   }
  },
  "instructions": "",
@@ -7135,6 +7013,8 @@
   "local_source_1073741824004": "common_local_source_1073741824004.h",
   "local_source_1073741824005": "common_local_source_1073741824005.h",
   "local_source_1073741824069": "common_local_source_1073741824069.h",
+  "local_source_1073741824070": "common_local_source_1073741824070.h",
+  "local_source_1073741824073": "common_local_source_1073741824073.h",
   "local_source_1073741824077": "common_local_source_1073741824077.h",
   "local_source_1073741824078": "common_local_source_1073741824078.h",
   "local_source_1073741824084": "common_local_source_1073741824084.h",
@@ -7143,6 +7023,9 @@
   "local_source_1073741824089": "common_local_source_1073741824089.h",
   "local_source_1073741824091": "common_local_source_1073741824091.h",
   "local_source_1073741824111": "common_local_source_1073741824111.h",
+  "local_source_1073741824112": "common_local_source_1073741824112.h",
+  "local_source_1073741824113": "common_local_source_1073741824113.h",
+  "local_source_1073741824116": "common_local_source_1073741824116.h",
   "local_source_1073741824129": "common_local_source_1073741824129.h",
   "local_source_1073741824130": "common_local_source_1073741824130.h",
   "local_source_1073741824134": "common_local_source_1073741824134.h",
@@ -7155,6 +7038,7 @@
   "local_source_1073741824150": "common_local_source_1073741824150.h",
   "local_source_1073741824152": "common_local_source_1073741824152.h",
   "local_source_1073741824153": "common_local_source_1073741824153.h",
+  "local_source_1073741824158": "common_local_source_1073741824158.h",
   "local_source_1073741824160": "common_local_source_1073741824160.h",
   "local_source_1073741824164": "common_local_source_1073741824164.h",
   "local_source_1073741824181": "common_local_source_1073741824181.h",
@@ -7176,12 +7060,17 @@
   "local_source_1073741824221": "common_local_source_1073741824221.h",
   "local_source_1073741824222": "common_local_source_1073741824222.h",
   "local_source_1073741824230": "common_local_source_1073741824230.h",
+  "local_source_1073741824239": "common_local_source_1073741824239.h",
   "local_source_1073741824241": "common_local_source_1073741824241.h",
   "local_source_1073741824259": "common_local_source_1073741824259.h",
   "local_source_1073741824269": "common_local_source_1073741824269.h",
   "local_source_1073741824271": "common_local_source_1073741824271.h",
+  "local_source_1073741824278": "common_local_source_1073741824278.h",
   "local_source_1073741824291": "common_local_source_1073741824291.h",
+  "local_source_1073741824292": "common_local_source_1073741824292.h",
+  "local_source_1073741824294": "common_local_source_1073741824294.h",
   "local_source_1073741824297": "common_local_source_1073741824297.h",
+  "local_source_1073741824298": "common_local_source_1073741824298.h",
   "local_source_1073741824306": "common_local_source_1073741824306.h",
   "local_source_1073741824309": "common_local_source_1073741824309.h",
   "local_source_1073741824311": "common_local_source_1073741824311.h",
@@ -7213,6 +7102,7 @@
   "local_source_1073741824544": "common_local_source_1073741824544.h",
   "local_source_1073741824564": "common_local_source_1073741824564.h",
   "local_source_1073741824565": "common_local_source_1073741824565.h",
+  "local_source_1073741824582": "common_local_source_1073741824582.h",
   "local_source_1073741824586": "common_local_source_1073741824586.h",
   "local_source_1073741824587": "common_local_source_1073741824587.h",
   "local_source_1073741824589": "common_local_source_1073741824589.h",
@@ -7230,6 +7120,9 @@
   "local_source_1073741824648": "common_local_source_1073741824648.h",
   "local_source_1073741824649": "common_local_source_1073741824649.h",
   "local_source_1073741824650": "common_local_source_1073741824650.h",
+  "local_source_1073741824652": "common_local_source_1073741824652.h",
+  "local_source_1073741824658": "common_local_source_1073741824658.h",
+  "local_source_1073741824660": "common_local_source_1073741824660.h",
   "local_source_1073741824664": "common_local_source_1073741824664.h",
   "local_source_1073741824669": "common_local_source_1073741824669.h",
   "local_source_1073741824671": "common_local_source_1073741824671.h",
@@ -7239,21 +7132,35 @@
   "local_source_1073741824687": "common_local_source_1073741824687.h",
   "local_source_1073741824688": "common_local_source_1073741824688.h",
   "local_source_1073741824689": "common_local_source_1073741824689.h",
+  "local_source_1073741824690": "common_local_source_1073741824690.h",
+  "local_source_1073741824691": "common_local_source_1073741824691.h",
   "local_source_1073741824694": "common_local_source_1073741824694.h",
   "local_source_1073741824731": "common_local_source_1073741824731.h",
+  "local_source_1073741824735": "common_local_source_1073741824735.h",
   "local_source_1073741824738": "common_local_source_1073741824738.h",
+  "local_source_1073741824746": "common_local_source_1073741824746.h",
   "local_source_1073741824747": "common_local_source_1073741824747.h",
+  "local_source_1073741824758": "common_local_source_1073741824758.h",
+  "local_source_1073741824771": "common_local_source_1073741824771.h",
+  "local_source_1073741824774": "common_local_source_1073741824774.h",
   "local_source_1073741824775": "common_local_source_1073741824775.h",
+  "local_source_1073741824777": "common_local_source_1073741824777.h",
+  "local_source_1073741824779": "common_local_source_1073741824779.h",
+  "local_source_1073741824780": "common_local_source_1073741824780.h",
   "local_source_1073741824781": "common_local_source_1073741824781.h",
+  "local_source_1073741824782": "common_local_source_1073741824782.h",
   "local_source_1073741824783": "common_local_source_1073741824783.h",
   "local_source_1073741824786": "common_local_source_1073741824786.h",
   "local_source_1073741824787": "common_local_source_1073741824787.h",
+  "local_source_1073741824788": "common_local_source_1073741824788.h",
+  "local_source_1073741824789": "common_local_source_1073741824789.h",
   "local_source_1073741824790": "common_local_source_1073741824790.h",
   "local_source_1073741824791": "common_local_source_1073741824791.h",
   "local_source_1073741824792": "common_local_source_1073741824792.h",
   "local_source_1073741824798": "common_local_source_1073741824798.h",
   "local_source_1073741824799": "common_local_source_1073741824799.h",
   "local_source_1073741824801": "common_local_source_1073741824801.h",
+  "local_source_1073741824806": "common_local_source_1073741824806.h",
   "local_source_1073741824809": "common_local_source_1073741824809.h",
   "local_source_1073741824828": "common_local_source_1073741824828.h",
   "local_source_1073741824859": "common_local_source_1073741824859.h",
@@ -7267,13 +7174,17 @@
   "local_source_1073741824955": "common_local_source_1073741824955.h",
   "local_source_1073741824957": "common_local_source_1073741824957.h",
   "local_source_1073741824968": "common_local_source_1073741824968.h",
+  "local_source_1073741824984": "common_local_source_1073741824984.h",
+  "local_source_1073741824992": "common_local_source_1073741824992.h",
   "local_source_1073741824999": "common_local_source_1073741824999.h",
   "local_source_1073741825008": "common_local_source_1073741825008.h",
   "local_source_1073741825016": "common_local_source_1073741825016.h",
   "local_source_1073741825025": "common_local_source_1073741825025.h",
+  "local_source_1073741825027": "common_local_source_1073741825027.h",
   "local_source_1073741825029": "common_local_source_1073741825029.h",
   "local_source_1073741825039": "common_local_source_1073741825039.h",
   "local_source_1073741825045": "common_local_source_1073741825045.h",
+  "local_source_1073741825061": "common_local_source_1073741825061.h",
   "local_source_1073741825070": "common_local_source_1073741825070.h",
   "local_source_1073741825072": "common_local_source_1073741825072.h",
   "local_source_1073741825078": "common_local_source_1073741825078.h",
@@ -7282,6 +7193,7 @@
   "local_source_1073741825120": "common_local_source_1073741825120.h",
   "local_source_1073741825122": "common_local_source_1073741825122.h",
   "local_source_1073741825123": "common_local_source_1073741825123.h",
+  "local_source_1073741825135": "common_local_source_1073741825135.h",
   "local_source_1073741825137": "common_local_source_1073741825137.h",
   "local_source_1073741825139": "common_local_source_1073741825139.h",
   "local_source_1073741825140": "common_local_source_1073741825140.h",
@@ -7291,42 +7203,13 @@
   "local_source_1073741825149": "common_local_source_1073741825149.h",
   "local_source_1073741825151": "common_local_source_1073741825151.h",
   "local_source_1073741825169": "common_local_source_1073741825169.h",
+  "local_source_1073741825175": "common_local_source_1073741825175.h",
   "local_source_1073741825178": "common_local_source_1073741825178.h",
   "local_source_1073741825186": "common_local_source_1073741825186.h",
   "local_source_1073741825221": "common_local_source_1073741825221.h",
+  "local_source_1073741825229": "common_local_source_1073741825229.h",
   "local_source_1073741825232": "common_local_source_1073741825232.h",
-  "local_source_1073741825235": "common_local_source_1073741825235.h",
-  "code_80200000": "common_code_80200000.h",
-  "local_source_1073741824112": "common_local_source_1073741824112.h",
-  "code_80100400_10095BC": "common_code_80100400_10095BC.h",
-  "local_source_1073741824690": "common_local_source_1073741824690.h",
-  "code_80100400_1010824": "common_code_80100400_1010824.h",
-  "local_source_1073741825061": "common_local_source_1073741825061.h",
-  "code_80100400_102DAF0_102154C": "common_code_80100400_102DAF0_102154C.h",
-  "local_source_1073741825175": "common_local_source_1073741825175.h",
-  "local_source_1073741824771": "common_local_source_1073741824771.h",
-  "code_80100400_1015760": "common_code_80100400_1015760.h",
-  "code_801311CC": "common_code_801311CC.h",
-  "local_source_1073741824292": "common_local_source_1073741824292.h",
-  "local_source_1073741824116": "common_local_source_1073741824116.h",
-  "local_source_1073741824789": "common_local_source_1073741824789.h",
-  "local_source_1073741824113": "common_local_source_1073741824113.h",
-  "local_source_1073741824158": "common_local_source_1073741824158.h",
-  "code_80100400_102DAF0_102768C": "common_code_80100400_102DAF0_102768C.h",
-  "local_source_1073741824746": "common_local_source_1073741824746.h",
-  "code_80100400_10144C4": "common_code_80100400_10144C4.h",
-  "code_80100400_102EAE8": "common_code_80100400_102EAE8.h",
-  "code_80100400_1016ACC": "common_code_80100400_1016ACC.h",
-  "local_source_1073741824239": "common_local_source_1073741824239.h",
-  "local_source_1073741824278": "common_local_source_1073741824278.h",
-  "local_source_1073741824806": "common_local_source_1073741824806.h",
-  "local_source_1073741824298": "common_local_source_1073741824298.h",
-  "code_80100400_1026530": "common_code_80100400_1026530.h",
-  "local_source_1073741824779": "common_local_source_1073741824779.h",
-  "local_source_1073741824294": "common_local_source_1073741824294.h",
-  "local_source_1073741824658": "common_local_source_1073741824658.h",
-  "local_source_1073741825135": "common_local_source_1073741825135.h",
-  "local_source_1073741824758": "common_local_source_1073741824758.h"
+  "local_source_1073741825235": "common_local_source_1073741825235.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -7686,8 +7569,8 @@
   },
   "func_801047D8": {
    "vram": 2148550616,
-   "best_score": 11570,
-   "best_by": "permuter"
+   "matched_by": "manual-e97423b17059458d",
+   "readable": false
   },
   "initSinTable": {
    "vram": 2148551544,
@@ -8886,7 +8769,7 @@
   },
   "func_80110540": {
    "vram": 2148599104,
-   "best_score": 16934,
+   "best_score": 16634,
    "best_by": "autopilot"
   },
   "debugFormatText": {
@@ -8916,8 +8799,8 @@
   },
   "func_80111F08": {
    "vram": 2148605704,
-   "best_score": 415,
-   "best_by": "manual-790b55d258454c28"
+   "matched_by": "manual-768c0300907a4ecc",
+   "readable": false
   },
   "audioAccountRead": {
    "vram": 2148606016,
@@ -9241,8 +9124,8 @@
   },
   "func_80114AD8": {
    "vram": 2148616920,
-   "best_score": 10997,
-   "best_by": "permuter"
+   "matched_by": "manual-f6ae903dbe814c65",
+   "readable": false
   },
   "func_80114ECC": {
    "vram": 2148617932,
@@ -9266,8 +9149,8 @@
   },
   "func_80115738": {
    "vram": 2148620088,
-   "best_score": 9449,
-   "best_by": "autopilot"
+   "matched_by": "manual-d0c548f83e224567",
+   "readable": false
   },
   "func_80115BA8": {
    "vram": 2148621224,
@@ -9281,8 +9164,8 @@
   },
   "func_80115FCC": {
    "vram": 2148622284,
-   "best_score": 8775,
-   "best_by": "claude-haiku-115"
+   "matched_by": "manual-4a4dd6012f5346cc",
+   "readable": false
   },
   "resetScreenGridRecord": {
    "vram": 2148623120,
@@ -9436,8 +9319,8 @@
   },
   "updateSoundRequests": {
    "vram": 2148628812,
-   "best_score": 12204,
-   "best_by": "autopilot"
+   "matched_by": "manual-55823dd557ad4d0b",
+   "readable": false
   },
   "setSwayParams": {
    "vram": 2148629412,
@@ -9606,8 +9489,8 @@
   },
   "func_80118F6C": {
    "vram": 2148634476,
-   "best_score": 10637,
-   "best_by": "permuter"
+   "matched_by": "manual-55823dd557ad4d0b",
+   "readable": false
   },
   "initSynthState": {
    "vram": 2148635504,
@@ -9656,8 +9539,8 @@
   },
   "func_80119768": {
    "vram": 2148636520,
-   "best_score": 26218,
-   "best_by": "autopilot"
+   "matched_by": "manual-1c8cb64f07754892",
+   "readable": false
   },
   "filterSetParam": {
    "vram": 2148637876,
@@ -9811,8 +9694,8 @@
   },
   "func_8011C260": {
    "vram": 2148647520,
-   "best_score": 25286,
-   "best_by": "permuter"
+   "matched_by": "manual-1c8cb64f07754892",
+   "readable": false
   },
   "copyElemValues": {
    "vram": 2148648432,
@@ -9821,13 +9704,13 @@
   },
   "func_8011C690": {
    "vram": 2148648592,
-   "best_score": 40910,
-   "best_by": "permuter"
+   "best_score": 40195,
+   "best_by": "autopilot"
   },
   "func_8011CC48": {
    "vram": 2148650056,
-   "best_score": 18606,
-   "best_by": "claude-haiku-115"
+   "matched_by": "manual-9c26179918a54153",
+   "readable": false
   },
   "tryLoadAudioBlock": {
    "vram": 2148650864,
@@ -9841,8 +9724,8 @@
   },
   "bitReversePermute": {
    "vram": 2148651392,
-   "best_score": 11545,
-   "best_by": "autopilot"
+   "matched_by": "manual-f6ae903dbe814c65",
+   "readable": false
   },
   "initFftContext": {
    "vram": 2148651904,
@@ -9851,8 +9734,8 @@
   },
   "func_8011D4BC": {
    "vram": 2148652220,
-   "best_score": 11561,
-   "best_by": "autopilot"
+   "matched_by": "manual-f6ae903dbe814c65",
+   "readable": false
   },
   "copyFloatPairTable": {
    "vram": 2148652688,
@@ -9866,8 +9749,8 @@
   },
   "func_8011D8DC": {
    "vram": 2148653276,
-   "best_score": 34295,
-   "best_by": "claude-haiku-114"
+   "best_score": 32105,
+   "best_by": "autopilot"
   },
   "fftTransform": {
    "vram": 2148654492,
@@ -9881,8 +9764,8 @@
   },
   "func_8011DEF4": {
    "vram": 2148654836,
-   "best_score": 14628,
-   "best_by": "permuter"
+   "matched_by": "manual-1f599a8b4825462d",
+   "readable": false
   },
   "func_8011E1C0": {
    "vram": 2148655552,
@@ -10561,8 +10444,8 @@
   },
   "updatePendingSounds": {
    "vram": 2148688876,
-   "best_score": 10,
-   "best_by": "manual-470c591057474b30"
+   "matched_by": "manual-f0ea83eac792431a",
+   "readable": false
   },
   "refreshSoundVoiceParams": {
    "vram": 2148689388,
@@ -10596,8 +10479,8 @@
   },
   "func_80126DD0": {
    "vram": 2148691408,
-   "best_score": 7997,
-   "best_by": "claude-haiku-114"
+   "matched_by": "manual-4a4dd6012f5346cc",
+   "readable": false
   },
   "musicUpdate": {
    "vram": 2148692652,
@@ -10796,8 +10679,8 @@
   },
   "func_80128740": {
    "vram": 2148697920,
-   "best_score": 31907,
-   "best_by": "autopilot"
+   "matched_by": "manual-1c8cb64f07754892",
+   "readable": false
   },
   "seqScheduleNextEvent": {
    "vram": 2148699248,
@@ -10811,7 +10694,7 @@
   },
   "func_80128DBC": {
    "vram": 2148699580,
-   "best_score": 27423,
+   "best_score": 5416,
    "best_by": "autopilot"
   },
   "seqApplyTempoEvent": {
@@ -10836,8 +10719,8 @@
   },
   "func_80129A24": {
    "vram": 2148702756,
-   "best_score": 32207,
-   "best_by": "autopilot"
+   "matched_by": "manual-8ab6124f7ed64fe3",
+   "readable": false
   },
   "seqpQueueNextEvent": {
    "vram": 2148704096,
@@ -10851,7 +10734,7 @@
   },
   "func_8012A104": {
    "vram": 2148704516,
-   "best_score": 27379,
+   "best_score": 3572,
    "best_by": "autopilot"
   },
   "seqpHandleTempoMeta": {
@@ -11006,8 +10889,8 @@
   },
   "func_8012B974": {
    "vram": 2148710772,
-   "best_score": 26415,
-   "best_by": "autopilot"
+   "matched_by": "manual-8ab6124f7ed64fe3",
+   "readable": false
   },
   "recycleEventsOfType": {
    "vram": 2148711872,
@@ -11091,8 +10974,8 @@
   },
   "func_8012C97C": {
    "vram": 2148714876,
-   "best_score": 9759,
-   "best_by": "claude-haiku-115"
+   "matched_by": "manual-d0c548f83e224567",
+   "readable": false
   },
   "applyWobble": {
    "vram": 2148715628,
@@ -11276,7 +11159,7 @@
   },
   "func_8012ED30": {
    "vram": 2148724016,
-   "best_score": 22675,
+   "best_score": 22280,
    "best_by": "autopilot"
   },
   "initFileSystem": {
@@ -11326,7 +11209,7 @@
   },
   "buildFileTree": {
    "vram": 2148725960,
-   "best_score": 8845,
+   "best_score": 7996,
    "best_by": "autopilot"
   },
   "freeAllFiles": {
@@ -11366,7 +11249,7 @@
   },
   "func_8012FB24": {
    "vram": 2148727588,
-   "best_score": 27052,
+   "best_score": 25471,
    "best_by": "autopilot"
   },
   "func_801301B0": {
@@ -11401,12 +11284,12 @@
   },
   "func_801319BC": {
    "vram": 2148735420,
-   "best_score": 16245,
-   "best_by": "autopilot"
+   "matched_by": "manual-9c26179918a54153",
+   "readable": false
   },
   "loadGlyphTexture": {
    "vram": 2148736668,
-   "best_score": 21785,
+   "best_score": 20813,
    "best_by": "autopilot"
   },
   "resetRenderState": {
@@ -11416,12 +11299,12 @@
   },
   "func_80132678": {
    "vram": 2148738680,
-   "best_score": 14451,
-   "best_by": "autopilot"
+   "matched_by": "manual-1f599a8b4825462d",
+   "readable": false
   },
   "func_80132CE0": {
    "vram": 2148740320,
-   "best_score": 22885,
+   "best_score": 21845,
    "best_by": "autopilot"
   },
   "drawSpriteQuad": {
@@ -11431,7 +11314,7 @@
   },
   "drawClippedQuad": {
    "vram": 2148743488,
-   "best_score": 15812,
+   "best_score": 13646,
    "best_by": "autopilot"
   },
   "func_80134448": {
@@ -11521,7 +11404,7 @@
   },
   "spriteEmitRenderState": {
    "vram": 2148752156,
-   "best_score": 17513,
+   "best_score": 17440,
    "best_by": "autopilot"
   },
   "spriteStep": {
@@ -11726,8 +11609,8 @@
   },
   "appendScreenScissorState": {
    "vram": 2148759704,
-   "best_score": 11946,
-   "best_by": "autopilot"
+   "matched_by": "manual-e97423b17059458d",
+   "readable": false
   },
   "gfxFillRect": {
    "vram": 2148760404,
@@ -11941,23 +11824,23 @@
   },
   "func_802004C8": {
    "vram": 2149582024,
-   "best_score": 12032,
-   "best_by": "permuter"
+   "matched_by": "manual-e97423b17059458d",
+   "readable": false
   },
   "func_802007F8": {
    "vram": 2149582840,
-   "best_score": 18229,
+   "best_score": 15541,
    "best_by": "autopilot"
   },
   "func_8020102C": {
    "vram": 2149584940,
-   "best_score": 23777,
+   "best_score": 23342,
    "best_by": "autopilot"
   },
   "calcNodeRect": {
    "vram": 2149586440,
-   "best_score": 13122,
-   "best_by": "permuter"
+   "matched_by": "manual-963d3eed23684967",
+   "readable": false
   },
   "updateFlaggedEntry": {
    "vram": 2149587936,
@@ -12176,8 +12059,8 @@
   },
   "func_80204754": {
    "vram": 2149599060,
-   "best_score": 13558,
-   "best_by": "permuter"
+   "best_score": 820,
+   "best_by": "manual-963d3eed23684967"
   },
   "loadOverlayImage": {
    "vram": 2149600248,
@@ -12386,8 +12269,8 @@
   },
   "func_80206720": {
    "vram": 2149607200,
-   "best_score": 21178,
-   "best_by": "permuter"
+   "matched_by": "manual-9c26179918a54153",
+   "readable": false
   },
   "func_80206B4C": {
    "vram": 2149608268,
@@ -12426,8 +12309,8 @@
   },
   "func_8020704C": {
    "vram": 2149609548,
-   "best_score": 31060,
-   "best_by": "claude-haiku-114"
+   "matched_by": "manual-8ab6124f7ed64fe3",
+   "readable": false
   },
   "resourceDispatch": {
    "vram": 2149610824,
@@ -12436,13 +12319,13 @@
   },
   "func_80207888": {
    "vram": 2149611656,
-   "best_score": 14044,
-   "best_by": "permuter"
+   "matched_by": "manual-963d3eed23684967",
+   "readable": false
   },
   "func_80207C48": {
    "vram": 2149612616,
-   "best_score": 5015,
-   "best_by": "autopilot"
+   "matched_by": "manual-f0ea83eac792431a",
+   "readable": false
   },
   "resetCurrentNode": {
    "vram": 2149613560,
@@ -12471,7 +12354,7 @@
   },
   "activateResourceId": {
    "vram": 2149614980,
-   "best_score": 13558,
+   "best_score": 12798,
    "best_by": "autopilot"
   },
   "resourcePopTop": {
@@ -12942,12 +12825,17 @@
  },
  "function_headers": {
   "initPoolTableDescriptor": "local_source_1073741824230",
+  "func_80101254": "local_source_1073741824239",
   "freeImageDesc": "local_source_1073741824241",
   "initImageDesc": "local_source_1073741824259",
   "flushPixelWrite": "local_source_1073741824269",
   "readPackedByte": "local_source_1073741824271",
+  "ldexpDouble": "local_source_1073741824278",
   "projectPointsToScreen": "local_source_1073741824291",
+  "func_80103604": "local_source_1073741824292",
+  "func_80103B2C": "local_source_1073741824294",
   "mtxMultiply": "local_source_1073741824297",
+  "func_80104270": "local_source_1073741824298",
   "wrapFloatPositive": "local_source_1073741824306",
   "modfFloor": "local_source_1073741824309",
   "intAbs": "local_source_1073741824311",
@@ -12979,6 +12867,7 @@
   "entryLockInit": "local_source_1073741824544",
   "debugFormatArgs": "local_source_1073741824564",
   "setHeapTables": "local_source_1073741824565",
+  "func_80111F08": "local_source_1073741824582",
   "initAudioBuffers": "local_source_1073741824586",
   "freeAudioBuffers": "local_source_1073741824587",
   "setAudioBufferSize": "local_source_1073741824589",
@@ -12996,6 +12885,9 @@
   "screenPointToCell": "local_source_1073741824648",
   "cellToScreenPoint": "local_source_1073741824649",
   "renormalizeObjAxes": "local_source_1073741824650",
+  "func_80114AD8": "local_source_1073741824652",
+  "func_80115BA8": "local_source_1073741824658",
+  "func_80115FCC": "local_source_1073741824660",
   "setClipRect": "local_source_1073741824664",
   "spanSlopeAngle": "local_source_1073741824669",
   "getObjectExtents": "local_source_1073741824671",
@@ -13005,21 +12897,36 @@
   "guPerspectiveF": "local_source_1073741824687",
   "func_80117500": "local_source_1073741824688",
   "sinFloat": "local_source_1073741824689",
+  "func_801177F0": "local_source_1073741824690",
+  "updateSoundRequests": "local_source_1073741824691",
   "startSwayGroup": "local_source_1073741824694",
   "scaleSynthTime": "local_source_1073741824731",
+  "func_80118F6C": "local_source_1073741824735",
   "alSynInit": "local_source_1073741824738",
+  "func_80119768": "local_source_1073741825229",
+  "func_80119D84": "local_source_1073741824746",
   "normalizeRatio": "local_source_1073741824747",
+  "func_8011AB68": "local_source_1073741824758",
+  "func_8011BD48": "local_source_1073741824771",
+  "func_8011C260": "local_source_1073741824774",
   "copyElemValues": "local_source_1073741824775",
+  "func_8011CC48": "local_source_1073741824777",
+  "func_8011CFC4": "local_source_1073741824779",
+  "bitReversePermute": "local_source_1073741824780",
   "initFftContext": "local_source_1073741824781",
+  "func_8011D4BC": "local_source_1073741824782",
   "copyFloatPairTable": "local_source_1073741824783",
   "fftTransform": "local_source_1073741824786",
   "roundClampToS16": "local_source_1073741824787",
+  "func_8011DEF4": "local_source_1073741824788",
+  "func_8011E1C0": "local_source_1073741824789",
   "acquireAudioBuffer": "local_source_1073741824790",
   "getAvailableBuffers": "local_source_1073741824791",
   "clearAvailableBuffers": "local_source_1073741824792",
   "updateControllerSlot": "local_source_1073741824798",
   "updateSaveSlots": "local_source_1073741824799",
   "validateSaveSlot": "local_source_1073741824801",
+  "func_8011F61C": "local_source_1073741824806",
   "soundRequestVolume": "local_source_1073741824809",
   "stopSoundThread": "local_source_1073741824828",
   "entryQueueInit": "local_source_1073741824859",
@@ -13034,14 +12941,18 @@
   "setVoiceVolumeByHandle": "local_source_1073741824957",
   "seqTicksToMicros": "local_source_1073741824968",
   "initSoundPlayer": "local_source_1073741825232",
+  "func_80128740": "local_source_1073741824984",
   "initSynthPlayer": "local_source_1073741825235",
+  "func_80129A24": "local_source_1073741824992",
   "eventQueueFindActive": "local_source_1073741824999",
   "resetInstChan": "local_source_1073741825008",
   "scaleTicksByTempo": "local_source_1073741825016",
   "initSeqPlayer": "local_source_1073741825025",
+  "func_8012B974": "local_source_1073741825027",
   "divToClampedInt": "local_source_1073741825029",
   "queueVoiceUpdate": "local_source_1073741825039",
   "centsToPitchRatio": "local_source_1073741825045",
+  "func_8012DE20": "local_source_1073741825061",
   "audioDmaFifoFull": "local_source_1073741825070",
   "semaphorePost": "local_source_1073741825072",
   "startWorkerThread": "local_source_1073741825078",
@@ -13050,6 +12961,7 @@
   "setGfxRecordParams": "local_source_1073741825120",
   "initDrawParams": "local_source_1073741825122",
   "resetRenderCache": "local_source_1073741825123",
+  "func_80136758": "local_source_1073741825135",
   "freeSlotBuffers": "local_source_1073741825137",
   "setFixedMatrixSlot": "local_source_1073741825139",
   "drawObjectParts": "local_source_1073741825140",
@@ -13059,10 +12971,13 @@
   "getEntryFlagBit": "local_source_1073741825149",
   "maskEntriesWithFlags": "local_source_1073741825151",
   "getTableEntryS16": "local_source_1073741825169",
+  "gfxFillRect": "local_source_1073741825175",
   "setGfxViModeBlanked": "local_source_1073741825178",
   "getGridBufferSize": "local_source_1073741825186",
   "bootThreadEntry": "local_source_1073741825221",
   "drawGlyphNode": "local_source_1073741824069",
+  "func_802004C8": "local_source_1073741824070",
+  "calcNodeRect": "local_source_1073741824073",
   "setNodeFlagBit8": "local_source_1073741824077",
   "setRecordFlagBit1": "local_source_1073741824078",
   "listHasFlagBit8": "local_source_1073741824084",
@@ -13071,6 +12986,9 @@
   "layerTreeFind": "local_source_1073741824089",
   "layerTreeReplaceNode": "local_source_1073741824091",
   "func_80203530": "local_source_1073741824111",
+  "func_80203688": "local_source_1073741824112",
+  "func_80203998": "local_source_1073741824113",
+  "func_8020452C": "local_source_1073741824116",
   "getTextureEntryHalf": "local_source_1073741824129",
   "getTextureEntryField0C": "local_source_1073741824130",
   "clearResourceRecord": "local_source_1073741824134",
@@ -13083,6 +13001,7 @@
   "initOverlayState": "local_source_1073741824150",
   "setPendingValue": "local_source_1073741824152",
   "getFontEntry": "local_source_1073741824153",
+  "func_80206588": "local_source_1073741824158",
   "func_80206B4C": "local_source_1073741824160",
   "initMsgState": "local_source_1073741824164",
   "setResourceCallback": "local_source_1073741824181",
@@ -28859,13 +28778,18 @@
    "source": "match"
   },
   {
+   "address": 2148271364,
+   "type": "u8 *[]",
+   "source": "match"
+  },
+  {
    "address": 2148271372,
-   "type": "Rec_func_801114F0_D_8003C354",
+   "type": "AudioStats",
    "source": "match"
   },
   {
    "address": 2148271384,
-   "type": "Rec_func_801114F0_D_8003C360",
+   "type": "AudioStats",
    "source": "match"
   },
   {
@@ -28955,7 +28879,7 @@
   },
   {
    "address": 2148271716,
-   "type": "s32",
+   "type": "u32 *",
    "source": "match"
   },
   {
@@ -28975,7 +28899,7 @@
   },
   {
    "address": 2148271780,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -28995,7 +28919,7 @@
   },
   {
    "address": 2148271800,
-   "type": "s32",
+   "type": "Drvr *",
    "source": "match"
   },
   {
@@ -29215,7 +29139,7 @@
   },
   {
    "address": 2148290624,
-   "type": "char[]",
+   "type": "Gfx_ *",
    "source": "match"
   },
   {
@@ -29360,7 +29284,7 @@
   },
   {
    "address": 2148295000,
-   "type": "u8[]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -29370,7 +29294,7 @@
   },
   {
    "address": 2148303208,
-   "type": "s32[]",
+   "type": "HeapLink[21]",
    "source": "match"
   },
   {
@@ -29530,7 +29454,7 @@
   },
   {
    "address": 2148322200,
-   "type": "char[]",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -29540,12 +29464,12 @@
   },
   {
    "address": 2148322268,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148322272,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -29565,7 +29489,7 @@
   },
   {
    "address": 2148322920,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -29640,7 +29564,7 @@
   },
   {
    "address": 2148330256,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -29670,7 +29594,7 @@
   },
   {
    "address": 2148330448,
-   "type": "SaveSlot[]",
+   "type": "SaveSlotRec_[]",
    "source": "match"
   },
   {
@@ -29765,7 +29689,7 @@
   },
   {
    "address": 2148341480,
-   "type": "char[]",
+   "type": "Block",
    "source": "match"
   },
   {
@@ -29775,7 +29699,7 @@
   },
   {
    "address": 2148343568,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -29795,7 +29719,7 @@
   },
   {
    "address": 2148348016,
-   "type": "Rec_func_80119308_D_80065688",
+   "type": "SwayGlobal",
    "source": "match"
   },
   {
@@ -29810,7 +29734,7 @@
   },
   {
    "address": 2148348276,
-   "type": "s32[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -29820,7 +29744,7 @@
   },
   {
    "address": 2148355248,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -29835,7 +29759,7 @@
   },
   {
    "address": 2148355312,
-   "type": "List",
+   "type": "Node",
    "source": "match"
   },
   {
@@ -29845,7 +29769,7 @@
   },
   {
    "address": 2148355464,
-   "type": "List",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -29875,7 +29799,7 @@
   },
   {
    "address": 2148360400,
-   "type": "s32[3]",
+   "type": "PolyFlags",
    "source": "match"
   },
   {
@@ -29900,7 +29824,7 @@
   },
   {
    "address": 2148360672,
-   "type": "s32[]",
+   "type": "Gbl_",
    "source": "match"
   },
   {
@@ -29990,7 +29914,7 @@
   },
   {
    "address": 2148373832,
-   "type": "s32",
+   "type": "Table *",
    "source": "match"
   },
   {

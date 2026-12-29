@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,7 +79,8 @@ s32 func_8012ED30(void *arg0, s32 arg1, s32 arg2) {
                 if ((s32) temp_v1_2 < 0x83) {
                     if ((s32) temp_v1_2 < 0x81) {
 
-                    } else {
+                    }
+ else {
                         temp_v0 = M2C_FIELD(arg0, s32 *, 8);
                         temp_v1_3 = M2C_FIELD(arg0, u16 *, 0x14);
                         var_s6_2 = temp_v0 / (s32) temp_v1_3;
@@ -105,7 +107,7 @@ s32 func_8012ED30(void *arg0, s32 arg1, s32 arg2) {
                                 do {
                                     var_v1 += 1;
                                     var_s3 += (*var_s2 + 1) & ~1;
-                                    var_s2 += 2;
+                                    var_s2 += 1;
                                 } while (var_v1 < var_s6_2);
                             }
                             if (var_s5 != 0) {
@@ -122,10 +124,12 @@ s32 func_8012ED30(void *arg0, s32 arg1, s32 arg2) {
                                             var_s7 += temp_a0_2;
                                             var_s5 -= temp_a0_2;
                                             M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + temp_a0_2);
-                                        } else {
+                                        }
+ else {
                                             goto block_57;
                                         }
-                                    } else {
+                                    }
+ else {
                                         var_v1_2 = temp_a3 - var_s4;
 block_57:
                                         var_s0_2 = var_s5;
@@ -136,22 +140,24 @@ block_57:
                                         copyChunk(var_s7, M2C_FIELD(arg0, s32 *, 0x20) + var_s4, var_s0_2);
                                         temp_v1_5 = (u32) M2C_FIELD(arg0, s32 *, 8) / (u16) M2C_FIELD(arg0, u16 *, 0x14);
                                         var_s7 += var_s0_2;
-                                        var_s5 -= var_s0_2;
+
                                         var_s4 = 0;
                                         M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + var_s0_2);
                                         M2C_FIELD(arg0, u32 *, 0x1C) = temp_v1_5;
                                     }
-                                    var_s2 += 2;
+                                    var_s2 += 1;
                                 } while (var_s5 != 0);
                             }
                             freeAllocation(temp_fp);
                         }
                     }
                 }
-            } else {
+            }
+ else {
                 copyChunk(var_s7, var_s6, var_s5);
             }
-        } else {
+        }
+ else {
             var_s4_2 = 0;
             if (temp_v1_2 != 0) {
                 if ((s32) temp_v1_2 >= 0) {
@@ -163,7 +169,8 @@ block_57:
                         M2C_FIELD(arg0, u32 *, 4) = (u32) M2C_FIELD(arg0, u32 *, 0x10);
                         bindPageRange(arg0, var_s2_2);
                         M2C_FIELD(arg0, u32 *, 4) = temp_s0_2;
-                    } else {
+                    }
+ else {
                         temp_s0_3 = (temp_a0_3 + 1) & ~1;
                         var_s2_2 = allocFromPool(temp_s0_3, &D_13B798, 0);
                         sendRequestAndWait(M2C_FIELD(arg0, s32 *, 0), var_s2_2, temp_s0_3);
@@ -172,10 +179,12 @@ block_57:
                     if (temp_a0_4 == var_s5) {
                         if (M2C_FIELD(arg0, s32 *, 8) == 0) {
                             unpackByMethod(var_s2_2, var_s7, (u16) M2C_FIELD(arg0, u32 *, 0x10), (u16) M2C_FIELD(arg0, u32 *, 4), (s32) M2C_FIELD(arg0, u8 *, 0x18));
-                        } else {
+                        }
+ else {
                             goto block_39;
                         }
-                    } else {
+                    }
+ else {
 block_39:
                         temp_v0_2 = allocFromPool((u16) temp_a0_4, &D_13B798, 0);
                         unpackByMethod(var_s2_2, temp_v0_2, (u16) M2C_FIELD(arg0, u32 *, 0x10), (u16) M2C_FIELD(arg0, u32 *, 4), (s32) M2C_FIELD(arg0, u8 *, 0x18));
@@ -184,11 +193,13 @@ block_39:
                     }
                     if (temp_s3 != 0) {
                         freePageAllocation(var_s2_2);
-                    } else {
+                    }
+ else {
                         freeAllocation(var_s2_2);
                     }
                 }
-            } else {
+            }
+ else {
                 var_s2_3 = var_s5;
                 var_s3_2 = 0;
                 if (var_s6 & 1) {
@@ -204,7 +215,8 @@ block_39:
                         if (!(var_s7 & 7) && (var_s3_2 == 0) && !(var_s0_3 & 1)) {
                             sendRequestAndWait(var_s6, var_s7, (u16) var_s0_3);
                             var_s6 += var_s0_3;
-                        } else {
+                        }
+ else {
                             if (var_s4_2 == 0) {
                                 var_s4_2 = allocFromPool(0x800U, &D_13B798, 0);
                             }

@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -61,7 +62,7 @@ void buildFileTree(s32 arg0, s32 arg1) {
     sp18 = temp_v0;
     sendRequestAndWait(arg0, temp_v0, temp_s1);
     var_s6 = 0;
-    sp14 = 0xC8;
+    sp14 = 0x1C20;
     temp_v0_2 = allocFromPool(0x1C20, &D_13B880, 0);
     sp20 = temp_v0_2;
     copyString(&D_800D60AC, &D_13B884);
@@ -70,11 +71,11 @@ void buildFileTree(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_s0, s32 *, 0x1C) = 0;
     M2C_FIELD(temp_s0, s32 *, 0x20) = 0xDEADBEEF;
     var_a2 = temp_v0_2;
-    var_s7 = (M2C_FIELD(sp18, u8 *, 0) << 0x18) | (M2C_FIELD(sp18, u8 *, 1) << 0x10) | (M2C_FIELD(sp18, u8 *, 2) << 8) | M2C_FIELD(sp18, u8 *, 3);
+    var_s7 = (M2C_FIELD(sp18, u8 *, 0) << 0x18) | (M2C_FIELD(sp18, u8 *, 0) << 0x10) | (M2C_FIELD(sp18, u8 *, 1) << 8) | M2C_FIELD(sp18, u8 *, 2);
     var_s3 = sp18 + 4;
     if (var_s7 != -1) {
         do {
-            var_s4 = &fileRootDir;
+
             if (var_s6 == sp14) {
                 temp_t0 = var_s6 + 0x64;
                 sp14 = temp_t0;
@@ -98,8 +99,9 @@ void buildFileTree(s32 arg0, s32 arg1) {
                             }
                             *var_a1 = var_v1_2;
                             var_a1 += 1;
-                        } else {
-                            var_s3 += 1;
+                        }
+ else {
+                            var_s3 += 4;
                             *var_a1 = 0;
                             var_s0 = M2C_FIELD(var_s4, M2C_UNK **, 0x1C);
                             if (var_s0 != NULL) {
@@ -114,7 +116,8 @@ loop_13:
                             }
                             if (var_s0 != NULL) {
                                 var_s4 = var_s0;
-                            } else {
+                            }
+ else {
                                 M2C_FIELD(var_s2, M2C_UNK **, 0) = (M2C_UNK *) M2C_FIELD(var_s4, M2C_UNK **, 0x1C);
                                 M2C_FIELD(var_s4, M2C_UNK **, 0x1C) = var_s2;
                                 var_s4 = var_s2;
@@ -144,9 +147,9 @@ loop_13:
             sp10 += var_s7;
             M2C_FIELD(var_s2, M2C_UNK **, 0) = (M2C_UNK *) M2C_FIELD(var_s4, M2C_UNK **, 0x1C);
             M2C_FIELD(var_s4, M2C_UNK **, 0x1C) = var_s2;
-            temp_s3_2 = temp_s3 + 1;
-            temp_s3_3 = temp_s3_2 + 1;
-            var_s7 = (M2C_FIELD(var_s3, u8 *, 1) << 0x18) | (M2C_FIELD(temp_s3, u8 *, 1) << 0x10) | (M2C_FIELD(temp_s3_2, u8 *, 1) << 8) | M2C_FIELD(temp_s3_3, u8 *, 1);
+            temp_s3_2 = temp_s3 + 0;
+            temp_s3_3 = temp_s3_2 + 0;
+            var_s7 = (M2C_FIELD(var_s3, u8 *, 0) << 0x18) | (M2C_FIELD(temp_s3, u8 *, 1) << 0x10) | (M2C_FIELD(temp_s3_2, u8 *, 1) << 8) | M2C_FIELD(temp_s3_3, u8 *, 1);
             var_s3 = temp_s3_3 + 1 + 1;
         } while (var_s7 != -1);
     }

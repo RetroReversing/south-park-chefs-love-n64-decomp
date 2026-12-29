@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -58,17 +59,15 @@ loop_1:
         D_800C0AEC = upd1 - 1;
         if (sp1C != 0) {
             sp1E = M2C_FIELD(((sp1A * 4) + sp28), u16 *, 2);
-        } else {
+        }
+ else {
             sp1E = *(s32 *)((sp1A * 4) + sp28);
         }
-        if (*(s32 *)(((s16) sp1E * 4) + sp28) != 0x800) {
-            sp1A = sp1E;
-            goto block_30;
-        }
-        sp2E = M2C_FIELD((((s16) sp1E * 4) + sp28), u16 *, 2);
+
+        sp2E = M2C_FIELD((((s16) sp1E * 4) + sp28), u16 *, 0);
         sp1A = 0;
-        if (((s16) (sp2E & 0xF00) != 0) && ((s16) (sp2E & 0xF00) != 0xF00)) {
-            if ((s16) sp2E == 0x900) {
+        if (((s16) (sp2E & 0xF00) != 0) && ((s16) (sp2E & 0xF00) != 0x800)) {
+            if ((s16) sp2E == 0xA00) {
                 sp2E = D_800C0AEA;
                 if (!(func_8011C260(&D_800C0AEA, M2C_FIELD(sp24, u16 *, 0xE), 1, 0, arg4) & 0xFFFF)) {
                     return -1;
@@ -123,7 +122,7 @@ block_30:
         return -1;
     }
     upd1 = D_800C0AEC;
-    D_800C0AEC = upd1 + 0x10;
+    D_800C0AEC = upd1 + 0x1;
 block_34:
     goto loop_1;
 }

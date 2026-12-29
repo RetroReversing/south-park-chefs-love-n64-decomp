@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -190,7 +191,8 @@ loop_4:
             goto loop_4;
         }
         var_v0 = 1;
-    } else {
+    }
+ else {
 block_6:
         var_v0 = 0;
     }
@@ -247,7 +249,8 @@ block_6:
                 } while (1);
                 (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m4) = temp_s3;
             }
-        } else {
+        }
+ else {
             temp_v1_2 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m4);
             var_s2 = M2C_FIELD(((unsigned char *)((((Rec_func_80208584_D_800D9548 *) gResourceTable)->mC)) + (temp_v1_2 * 0x1C)), s32 *, 0);
             var_s6 = 0;
@@ -255,7 +258,8 @@ block_6:
                 temp_v0_4 = M2C_FIELD(gResourceTable, s32 (**)(s32, s32, s32, s32), 0);
                 if ((temp_v0_4 != NULL) && (temp_s0_2 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = 0, temp_v0_4(0xE07, 0, 0, 0), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = temp_s0_2, ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) == 1))) {
                     var_s6 = 0;
-                } else {
+                }
+ else {
                     resourceDispatch(1, 0xE07, 0, 0, 0);
                     var_s6 = 0;
                 }
@@ -275,7 +279,7 @@ block_6:
         temp_a0_3 = (unsigned char *)((((Rec_func_80208584_D_800D9548 *) gResourceTable)->mC)) + ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m4) * 0x1C);
         (((Rec_func_80208584_temp_a0_3 *) temp_a0_3)->m0) = temp_v0_6;
         (((Rec_func_80208584_temp_a0_3 *) temp_a0_3)->m4) = arg0;
-        var_s2 = temp_v0_6;
+
         (((Rec_func_80208584_temp_a0_3 *) temp_a0_3)->m8) = (s32) (((Rec_func_80208584_temp_v0_6 *) temp_v0_6)->m44);
         D_800D9558 = (((Rec_func_80208584_var_s2 *) var_s2)->m44);
         freeAllocSlot((unsigned char *)(((unsigned char *)((((Rec_func_80208584_D_800D9548 *) gResourceTable)->mC)) + ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m4) * 0x1C))) + 0xC);
@@ -287,7 +291,8 @@ block_6:
             temp_v0_8 = M2C_FIELD(gResourceTable, s32 (**)(s32, s32, s32, s32), 0);
             if ((temp_v0_8 != NULL) && (temp_s0_3 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = 0, temp_v0_8(0xE06, 0, 0, 0), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = temp_s0_3, ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) == 1))) {
 
-            } else {
+            }
+ else {
                 resourceDispatch(1, 0xE06, 0, 0, 0);
             }
         }
@@ -295,7 +300,8 @@ block_6:
             temp_v0_9 = M2C_FIELD(gResourceTable, s32 (**)(s32, s32, s32, s32), 0);
             if ((temp_v0_9 != NULL) && (temp_s0_4 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = 0, temp_v0_9(0xE07, 0, 0, 0), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = temp_s0_4, ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) == 1))) {
 
-            } else {
+            }
+ else {
                 resourceDispatch(1, 0xE07, 0, 0, 0);
             }
         }
@@ -305,14 +311,16 @@ block_6:
         temp_v0_10 = M2C_FIELD(gResourceTable, s32 (**)(s32, s32, s32, s32), 0);
         if ((temp_v0_10 != NULL) && (temp_s0_5 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = 0, temp_v0_10(0xE01, 0, 0, 0), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = temp_s0_5, ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) == 1))) {
 
-        } else {
+        }
+ else {
             func_80207C48(0xE01, 0, 0, 0);
         }
         if ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m4) != -1) {
             temp_v0_11 = M2C_FIELD(gResourceTable, s32 (**)(s32, s32, s32, s32), 0);
             if ((temp_v0_11 != NULL) && (temp_s0_6 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = 0, temp_v0_11(0xE03, arg0, 0, 0), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = temp_s0_6, ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) == 1))) {
 
-            } else {
+            }
+ else {
                 func_80207C48(0xE03, arg0, 0, 0);
             }
         }
@@ -357,7 +365,8 @@ block_6:
         temp_v0_13 = M2C_FIELD(gResourceTable, s32 (**)(s32, s32, s32, s32), 0);
         if ((temp_v0_13 != NULL) && (temp_s0_7 = (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = 0, temp_v0_13(0xE06, 0, 0, 0), (((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) = temp_s0_7, ((((Rec_func_80208584_D_800D9548 *) gResourceTable)->m520) == 1))) {
 
-        } else {
+        }
+ else {
             resourceDispatch(1, 0xE06, 0, 0, 0);
         }
     }

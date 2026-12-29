@@ -58,9 +58,8 @@ void updatePendingSounds(void) {
     char *lock;
 
     if (musicSysReady != 0) {
-        player = sndPlayer;
-        lock = soundSysState;
-        semaphoreWait(lock, 1);
+        semaphoreWait(soundSysState, 1);
+        player = (char *)SND + 0x84;
         node = pendingSoundList.m4;
         tbl = *(s32 **)((char *)SND->m7C + 0xC);
         while (node != &pendingSoundList) {
@@ -102,7 +101,7 @@ void updatePendingSounds(void) {
             }
             node = next;
         }
-        lock = soundSysState;
-        semaphorePost(lock);
+        semaphorePost(soundSysState);
     }
 }
+

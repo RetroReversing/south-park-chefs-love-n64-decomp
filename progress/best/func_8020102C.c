@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setClipBox(s32, s32, s32, s32); /* matched callee */
-void getClipBox(s32 *, s32 *, s32 *, s32 *); /* matched callee */
 void beginEntryUpdate(void); /* matched callee */
 void endEntryUpdate(void); /* matched callee */
+void flushTextBatch(void); /* matched callee */
+void getClipBox(s32 *, s32 *, s32 *, s32 *); /* matched callee */
 s32 intersectRect(void *, void *); /* matched callee */
 s32 resourceTableFind(s32); /* matched callee */
-M2C_UNK flushTextBatch();                            /* extern */
+void setClipBox(s32, s32, s32, s32); /* matched callee */
+s32 calcNodeRect(M2C_UNK *, M2C_UNK *, void *, s32 *); /* extern */
+s32 dispatchToResourceHandler(void *, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK drawGlyphNode(void *, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802004C8(void *, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802007F8(void *, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32); /* extern */
-s32 calcNodeRect(M2C_UNK *, M2C_UNK *, void *, s32 *); /* extern */
 M2C_UNK visitFlaggedNodes(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 dispatchToResourceHandler(void *, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32); /* extern */
 extern s32 textRenderModeSet;
 
 void func_8020102C(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
@@ -83,8 +83,8 @@ void func_8020102C(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5,
             M2C_FIELD(var_v1, s32 *, 4) = (s32) M2C_FIELD(var_v0, s32 *, 4);
             M2C_FIELD(var_v1, s32 *, 8) = (s32) M2C_FIELD(var_v0, s32 *, 8);
             M2C_FIELD(var_v1, s32 *, 0xC) = (s32) M2C_FIELD(var_v0, s32 *, 0xC);
-            var_v0 += 0x10;
-            var_v1 += 0x10;
+            var_v0 += 4;
+            var_v1 += 4;
         } while (var_v0 != &arg9);
         M2C_FIELD(var_v1, s32 *, 0) = M2C_FIELD(var_v0, s32 *, 0);
         M2C_FIELD(var_v1, s32 *, 4) = (s32) M2C_FIELD(var_v0, s32 *, 4);
@@ -97,8 +97,8 @@ void func_8020102C(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5,
                 var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x2C);
             }
             if (var_a0 != NULL) {
-                sp34[0] -= (s32) ((f32) M2C_FIELD(var_a0, s16 *, 0x14) * sp34[3]);
-                sp34[1] -= (s32) ((f32) M2C_FIELD(var_a0, s16 *, 0x16) * sp34[4]);
+                sp34[0] -= (s32) ((f32) (s32) M2C_FIELD(var_a0, s16 *, 0x14) * sp34[3]);
+                sp34[1] -= (s32) ((f32) (s32) M2C_FIELD(var_a0, s16 *, 0x16) * sp34[4]);
                 func_8020102C(var_a0, sp34[0], sp34[1], sp34[2], sp34[3], sp34[4], sp34[5], sp34[6], sp34[7], sp34[8], sp34[9]);
                 return;
             }
@@ -114,8 +114,8 @@ void func_8020102C(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5,
             M2C_FIELD(var_v1_2, s32 *, 4) = (s32) M2C_FIELD(var_v0_2, s32 *, 4);
             M2C_FIELD(var_v1_2, s32 *, 8) = (s32) M2C_FIELD(var_v0_2, s32 *, 8);
             M2C_FIELD(var_v1_2, s32 *, 0xC) = (s32) M2C_FIELD(var_v0_2, s32 *, 0xC);
-            var_v0_2 += 0x10;
-            var_v1_2 += 0x10;
+            var_v0_2 += 4;
+            var_v1_2 += 4;
         } while (var_v0_2 != &arg9);
         var_s0 = 0;
         M2C_FIELD(var_v1_2, s32 *, 0) = M2C_FIELD(var_v0_2, s32 *, 0);
@@ -151,8 +151,8 @@ block_21:
             M2C_FIELD(var_v1_3, s32 *, 4) = (s32) M2C_FIELD(var_v0_3, s32 *, 4);
             M2C_FIELD(var_v1_3, s32 *, 8) = (s32) M2C_FIELD(var_v0_3, s32 *, 8);
             M2C_FIELD(var_v1_3, s32 *, 0xC) = (s32) M2C_FIELD(var_v0_3, s32 *, 0xC);
-            var_v0_3 += 0x10;
-            var_v1_3 += 0x10;
+            var_v0_3 += 4;
+            var_v1_3 += 4;
         } while (var_v0_3 != &arg9);
         M2C_FIELD(var_v1_3, s32 *, 0) = M2C_FIELD(var_v0_3, s32 *, 0);
         M2C_FIELD(var_v1_3, s32 *, 4) = (s32) M2C_FIELD(var_v0_3, s32 *, 4);

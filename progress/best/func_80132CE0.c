@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -107,17 +108,19 @@ loop_2:
             if (var_t1 < arg1) {
                 goto loop_2;
             }
-        } else {
-            var_s1 = 1;
+        }
+ else {
+            var_s1 = 24;
         }
     }
     pipeSyncEmitted = 0;
     if (D_800D60D8 != 0) {
         setRenderMode(0xD);
-        var_a0 = 5;
+        var_a0 = 1;
         if (D_800C4FD0 != 0) {
 
-        } else {
+        }
+ else {
             var_a0 = 4;
         }
         setCombineMode(var_a0);
@@ -139,7 +142,8 @@ loop_2:
                 gfxDlCursor += 8;
                 M2C_FIELD(temp_v1_2, s32 *, 0) = 0xD7000002;
                 M2C_FIELD(temp_v1_2, s32 *, 4) = 0x80008000;
-            } else if (var_a1 == 0xF) {
+            }
+ else if (var_a1 == 0xF) {
                 temp_a0 = gfxDlCursor;
                 gfxDlCursor += 8;
                 M2C_FIELD(temp_a0, s32 *, 0) = 0xD7000000;
@@ -164,7 +168,8 @@ loop_2:
                     goto block_49;
                     goto block_57;
                 }
-            } else if (D_800C4FCC != 0) {
+            }
+ else if (D_800C4FCC != 0) {
                 if (curCombineState != 0x17) {
                     curCombineState = 0x17;
                     if (pipeSyncEmitted == 0) {
@@ -177,19 +182,23 @@ loop_2:
                     if (M2C_FIELD(&renderModeFlags, s32 *, 0x10) != 0) {
                         var_a3 = 0x443078;
                         var_a2 = 0x113078;
-                    } else {
+                    }
+ else {
                         var_a3 = 0x443048;
                         var_a2 = 0x113048;
                     }
                     goto block_57;
                 }
-            } else {
+            }
+ else {
                 goto block_33;
             }
-        } else {
+        }
+ else {
             goto block_34;
         }
-    } else {
+    }
+ else {
         setRenderMode(0xD);
         setCombineMode(6);
         if (curTextureState != 0xF) {
@@ -206,7 +215,7 @@ loop_2:
             M2C_FIELD(temp_a0_2, s32 *, 0) = 0xD7000000;
             M2C_FIELD(temp_a0_2, s32 *, 4) = 0x80008000;
         }
-        var_v1_2 = &renderModeFlags;
+
         if (M2C_FIELD(&renderModeFlags, s32 *, 0xC) != 0) {
             if (var_s1 != 0) {
                 if (curCombineState != 0x15) {
@@ -222,14 +231,16 @@ loop_2:
 block_49:
                         var_a3 = 0x404240;
                         var_a2 = 0x104240;
-                    } else {
+                    }
+ else {
 block_25:
                         var_a3 = 0x404A50;
                         var_a2 = 0x104A50;
                     }
                     goto block_57;
                 }
-            } else {
+            }
+ else {
 block_33:
 block_34:
                 if (curCombineState != 0x16) {
@@ -248,7 +259,8 @@ block_34:
                     goto block_57;
                 }
             }
-        } else if (curCombineState != 0x16) {
+        }
+ else if (curCombineState != 0x16) {
             curCombineState = 0x16;
             if (pipeSyncEmitted == 0) {
                 pipeSyncEmitted = 1;
@@ -261,7 +273,8 @@ block_34:
 block_54:
                 var_a3 = 0x442230;
                 var_a2 = 0x112230;
-            } else {
+            }
+ else {
 block_56:
                 var_a3 = 0x0C084000;
                 var_a2 = 0x03024000;
@@ -321,7 +334,8 @@ if (var_t1_2 < arg1) goto __repair_rows;
         gfxDlCursor += 8;
         M2C_FIELD(temp_a1, s32 *, 0) = (s32) (((arg1 & 0xFF) << 0xC) | (((arg1 & 0x7F) * 2) | 0x01000000));
         M2C_FIELD(temp_a1, M2C_UNK **, 4) = temp_a2;
-    } else {
+    }
+ else {
         if (curRenderMode != 8) {
             curRenderMode = 8;
             if (pipeSyncEmitted == 0) {
