@@ -70863,6 +70863,110 @@
    "vram": 2148661580,
    "unit": "code_80100400_102DAF0_102154C",
    "mode": "rom"
+  },
+  "gfxFillRect": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "0344b569e8410a860cd54165bc33130e80760896"
+   },
+   "symbols_sha256": "5f4388d02b737215e09ec782a8ec79e3788387e24a893c6041ceb3fc7f8c45ac",
+   "recorded_at": 1798569365.5826151,
+   "attempt_id": 1073741840821,
+   "source_sha256": "b0d6c67fff96839ea2c12e5f753806e358eb182db094b2483e223b3d332aa5fe",
+   "header_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c",
+   "context_version": 181,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "da89a208474416a51658568ae87426d0b5d3755466362bb21f0e19649a9e0568",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "0344b569e8410a860cd54165bc33130e80760896",
+     "game_code": "NCYE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--native-cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1073741825175",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c"
+   },
+   "target_sha256": "2da258d1c2795e67bf689b8860c2f212623f5ed82340cdecb07d8e504e53451e",
+   "relocations_sha256": "4b556852186def74def99a7080f80aed664d71be65f5491921c6d98eb9810bb2",
+   "vram": 2148760404,
+   "unit": "local_source_1073741825175",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -71817,7 +71921,8 @@
   "e54663aed00be68ffc1537600d95709dedffa0fa6e6353ec2a3ee9fe3af3a0d9": "typedef struct { s32 stride; u32 count; } TrackList;\ntypedef struct { u8 pad[6]; u16 flags; } Track;\ntypedef struct { s32 header[2]; TrackList *list[4]; } Sp;\n#define FIELD(p, T, o) (*(T *)((s8 *)(p) + (o)))\nvoid initSwayTrackList(void *, s32, s32);\nvoid setSwayHeader(void *, s32, s32);\ns32 stopSoundsById(s32);\ns32 func_8012C97C(Track *, s32, f32, s16, s32, s32);\ns32 semaphoreWait(void *, s32);\nvoid semaphorePost(void *);\ns32 swayEntryOffset(s32 *, s32, s16);\nextern s32 musicSysReady;\nextern u8 swayState[];\n\ns32 func_801177F0(s32 arg0, f32 arg1) {\n    Sp params;\n    u32 count;\n    u32 i;\n    s32 id;\n    u8 *ctx;\n    void *sem;\n    Track *track;\n    s32 pan;\n\n    if (musicSysReady == 0) {\n        return 0;\n    }\n    ctx = swayState;\n    setSwayHeader(params.header, FIELD(ctx, s32, 0x1C60), 0);\n    initSwayTrackList(params.list, swayEntryOffset(params.header, params.header[0], arg0), 0);\n    sem = swayState + 0x1C40;\n    count = params.list[0]->count;\n    semaphoreWait(sem, 1);\n    FIELD(ctx, s32, 0x1C3C) = FIELD(ctx, s32, 0x1C3C) + 1;\n    id = FIELD(ctx, s32, 0x1C3C);\n    semaphorePost(sem);\n    for (i = 0; i < count; i++) {\n        track = (Track *)((u8 *)params.list[0] + (i * params.list[0]->stride + 8));\n        if (track->flags & 1) {\n            pan = (i & 1) ? 2 : 1;\n        } else {\n            pan = 0;\n        }\n        if (func_8012C97C(track, 0, arg1, arg0, id, pan) == -1) {\n            stopSoundsById(id);\n            return -1;\n        }\n    }\n    return id;\n}\n",
   "00793d49da920b2bc05cc1e4e20c301bf330a8d1befa716d319119c35285a24e": "typedef int (*Compare)(char *, char *);\nextern int gSortElemSize;\nextern int gSortStride4;\nextern int gSortStride6;\nextern Compare gSortCompare;\n\nvoid func_8010EC24(char *base, char *max) {\n    register char c, *i, *j, *jj;\n    register int ii;\n    char *mid, *tmp;\n    int lo, hi;\n\n    lo = max - base;\n    do {\n        mid = i = base + gSortElemSize * ((unsigned)(lo / gSortElemSize) >> 1);\n        if (lo >= gSortStride6) {\n            j = (*gSortCompare)((jj = base), i) > 0 ? jj : i;\n            if ((*gSortCompare)(j, (tmp = max - gSortElemSize)) > 0) {\n                j = (j == jj ? i : jj);\n                if ((*gSortCompare)(j, tmp) < 0)\n                    j = tmp;\n            }\n            if (j != i) {\n                ii = gSortElemSize;\n                do {\n                    c = *i;\n                    *i++ = *j;\n                    *j++ = c;\n                } while (--ii);\n            }\n        }\n        for (i = base, j = max - gSortElemSize; ; ) {\n            while (i < mid && (*gSortCompare)(i, mid) <= 0)\n                i += gSortElemSize;\n            while (j > mid) {\n                if ((*gSortCompare)(mid, j) <= 0) {\n                    j -= gSortElemSize;\n                    continue;\n                }\n                tmp = i + gSortElemSize;\n                if (i == mid) {\n                    mid = jj = j;\n                } else {\n                    jj = j;\n                    j -= gSortElemSize;\n                }\n                goto swap;\n            }\n            if (i == mid) {\n                break;\n            } else {\n                jj = mid;\n                tmp = mid = i;\n                j -= gSortElemSize;\n            }\n        swap:\n            ii = gSortElemSize;\n            do {\n                c = *i;\n                *i++ = *jj;\n                *jj++ = c;\n            } while (--ii);\n            i = tmp;\n        }\n        i = (j = mid) + gSortElemSize;\n        if ((lo = j - base) <= (hi = max - i)) {\n            if (lo >= gSortStride4)\n                func_8010EC24(base, j);\n            base = i;\n            lo = hi;\n        } else {\n            if (hi >= gSortStride4)\n                func_8010EC24(i, max);\n            max = j;\n        }\n    } while (lo >= gSortStride4);\n}\n",
   "938496c776b5255dbd8be076437b7471441d9871605a0ad40b49ee90810381ca": "typedef struct {\n    void *next;\n    void *msgQ;\n} ScClient;\n\ntypedef struct {\n    char pad0[0xC];\n    void *info[12];\n} AudioMgr;\n\nextern s32 musicSysReady;\nextern u32 dmaFrameCount;\nextern s32 D_800C4F8C;\nextern u32 D_800C4F90;\nextern u32 D_800D4F28;\nextern char D_800D5A88[];\nextern u64 D_800D5AA0;\nextern AudioMgr D_800D5AB0;\nextern char D_800D5AEC[];\n\nvoid gfxTaskQueuePush(void *client, void *msgQ);\ns32 osRecvMesg(void *mq, void *msg, s32 flags);\nu64 osGetTime(void);\ns32 getAiStatus(void);\nvoid *audioFrameUpdate(void *frame, void *msgIn);\nvoid shutdownSynthDriver(void *arg);\n\nvoid func_8012DE20(void) {\n    ScClient client;\n    s16 *msg;\n    s32 done = 0;\n    void *info = NULL;\n    u32 count = 0;\n\n    gfxTaskQueuePush(&client, D_800D5A88);\n    while (!done) {\n        osRecvMesg(D_800D5A88, &msg, 1);\n        if (musicSysReady) {\n            switch (*msg) {\n            case 1:\n                count++;\n                if (count <= 20)\n                    break;\n                count = 0;\n            case 0xBE:\n                D_800C4F8C++;\n                D_800D5AA0 = osGetTime();\n                while (!(getAiStatus() & 0x80000000)) {\n                    info = audioFrameUpdate(D_800D5AB0.info[dmaFrameCount % 12], info);\n                    if (info == NULL)\n                        break;\n                }\n                D_800D4F28 = (osGetTime() - D_800D5AA0) * 64 / 3000;\n                if (D_800C4F90 < D_800D4F28)\n                    D_800C4F90 = D_800D4F28;\n                break;\n            case 4:\n                break;\n            }\n        }\n    }\n    shutdownSynthDriver(D_800D5AEC);\n}\n",
-  "578124fcdb9896c2bb200cbaad752f87e172ff3917885dfb5c21ebd2383960e8": "typedef struct { s32 enabled; s32 state; u8 pfs[0x68]; s32 f70; s32 f74; s32 f78; s32 f7C; s32 f80; s32 f84; s32 f88; u8 rest[8]; } SaveSlotRec;\ntypedef struct { u16 type; u8 status; u8 err; } PadRec;\ntypedef struct { s16 fields[4]; s32 value; s16 tail[4]; } SaveEvent;\ntypedef struct { s32 w[2]; } QueueNode;\nextern SaveSlotRec saveSlots[];\nextern PadRec contPadRecs[];\nextern u8 D_800CEBB0[][6];\nextern char contMsgQueue[];\nextern char D_800CEB68[];\nextern char soundThreadMsgQueue[];\nextern s32 D_800C03BC;\nextern s32 D_800C4238;\nvoid initMesgQueue(void *, void *, s32);\nvoid osSetEventMesg(s32, void *, s32);\nvoid osContInit(void *, u8 *, void *);\nvoid memsetBytes(void *, s32, s32);\nvoid enqueueEventSorted(void *);\nvoid updateSaveSlotState(s32);\nvoid queueSaveSlotEvent(s32, s32);\nvoid gfxTaskQueuePush(void *, void *);\nvoid osRecvMesg(void *, void *, s32);\nvoid pollControllers(void);\nvoid func_8011F61C(void *);\nvoid removeQueuedEntry(void *);\nvoid readControllerPakBlock(void *);\nvoid osSetThreadPri(void *, s32);\n\nstatic inline void sendEvent(s32 slot) {\n    SaveEvent e;\n    e.fields[0] = 4;\n    e.fields[1] = slot;\n    e.fields[2] = 0;\n    e.fields[3] = saveSlots[slot].enabled ? 0x148 : 0x147;\n    e.tail[0] = 0;\n    e.tail[1] = 0;\n    e.tail[2] = 0;\n    e.tail[3] = 0;\n    e.value = D_800C4238;\n    enqueueEventSorted(&e);\n}\n\nvoid func_8011F94C(void) {\n    QueueNode node;\n    u8 pattern;\n    s16 *msg;\n    s32 quit = 0;\n    s32 i;\n\n    initMesgQueue(contMsgQueue, D_800CEB68, 2);\n    osSetEventMesg(5, contMsgQueue, 1);\n    if (D_800C03BC != 0) {\n        while (1) {\n        }\n    }\n    osContInit(contMsgQueue, &pattern, contPadRecs);\n    for (i = 0; i < 4; i++) {\n        memsetBytes(D_800CEBB0[i], 0, 6);\n        saveSlots[i].enabled = 0;\n        saveSlots[i].state = 0;\n        saveSlots[i].f70 = 0;\n        saveSlots[i].f84 = 0;\n        saveSlots[i].f74 = 0;\n        saveSlots[i].f78 = 0;\n        saveSlots[i].f80 = 0;\n        saveSlots[i].f7C = 0;\n        saveSlots[i].f88 = -3;\n        saveSlots[i].enabled = contPadRecs[i].err != 8;\n        sendEvent(i);\n        if (saveSlots[i].enabled != 0 && contPadRecs[i].status == 1) {\n            updateSaveSlotState(i);\n            queueSaveSlotEvent(i, 0);\n        }\n    }\n    gfxTaskQueuePush(&node, soundThreadMsgQueue);\n    while (!quit) {\n        osRecvMesg(soundThreadMsgQueue, &msg, 1);\n        if (msg[0] == 4 || (s32) msg == 0xFF) {\n            quit = 1;\n        } else if (msg[0] == 1) {\n            pollControllers();\n        } else {\n            func_8011F61C(msg);\n        }\n    }\n    removeQueuedEntry(&node);\n    for (i = 0; i < 4; i++) {\n        if (saveSlots[i].f70 != 0) {\n            readControllerPakBlock(saveSlots[i].pfs);\n        }\n    }\n    osSetThreadPri(0, 0);\n    while (1) {\n    }\n}\n"
+  "578124fcdb9896c2bb200cbaad752f87e172ff3917885dfb5c21ebd2383960e8": "typedef struct { s32 enabled; s32 state; u8 pfs[0x68]; s32 f70; s32 f74; s32 f78; s32 f7C; s32 f80; s32 f84; s32 f88; u8 rest[8]; } SaveSlotRec;\ntypedef struct { u16 type; u8 status; u8 err; } PadRec;\ntypedef struct { s16 fields[4]; s32 value; s16 tail[4]; } SaveEvent;\ntypedef struct { s32 w[2]; } QueueNode;\nextern SaveSlotRec saveSlots[];\nextern PadRec contPadRecs[];\nextern u8 D_800CEBB0[][6];\nextern char contMsgQueue[];\nextern char D_800CEB68[];\nextern char soundThreadMsgQueue[];\nextern s32 D_800C03BC;\nextern s32 D_800C4238;\nvoid initMesgQueue(void *, void *, s32);\nvoid osSetEventMesg(s32, void *, s32);\nvoid osContInit(void *, u8 *, void *);\nvoid memsetBytes(void *, s32, s32);\nvoid enqueueEventSorted(void *);\nvoid updateSaveSlotState(s32);\nvoid queueSaveSlotEvent(s32, s32);\nvoid gfxTaskQueuePush(void *, void *);\nvoid osRecvMesg(void *, void *, s32);\nvoid pollControllers(void);\nvoid func_8011F61C(void *);\nvoid removeQueuedEntry(void *);\nvoid readControllerPakBlock(void *);\nvoid osSetThreadPri(void *, s32);\n\nstatic inline void sendEvent(s32 slot) {\n    SaveEvent e;\n    e.fields[0] = 4;\n    e.fields[1] = slot;\n    e.fields[2] = 0;\n    e.fields[3] = saveSlots[slot].enabled ? 0x148 : 0x147;\n    e.tail[0] = 0;\n    e.tail[1] = 0;\n    e.tail[2] = 0;\n    e.tail[3] = 0;\n    e.value = D_800C4238;\n    enqueueEventSorted(&e);\n}\n\nvoid func_8011F94C(void) {\n    QueueNode node;\n    u8 pattern;\n    s16 *msg;\n    s32 quit = 0;\n    s32 i;\n\n    initMesgQueue(contMsgQueue, D_800CEB68, 2);\n    osSetEventMesg(5, contMsgQueue, 1);\n    if (D_800C03BC != 0) {\n        while (1) {\n        }\n    }\n    osContInit(contMsgQueue, &pattern, contPadRecs);\n    for (i = 0; i < 4; i++) {\n        memsetBytes(D_800CEBB0[i], 0, 6);\n        saveSlots[i].enabled = 0;\n        saveSlots[i].state = 0;\n        saveSlots[i].f70 = 0;\n        saveSlots[i].f84 = 0;\n        saveSlots[i].f74 = 0;\n        saveSlots[i].f78 = 0;\n        saveSlots[i].f80 = 0;\n        saveSlots[i].f7C = 0;\n        saveSlots[i].f88 = -3;\n        saveSlots[i].enabled = contPadRecs[i].err != 8;\n        sendEvent(i);\n        if (saveSlots[i].enabled != 0 && contPadRecs[i].status == 1) {\n            updateSaveSlotState(i);\n            queueSaveSlotEvent(i, 0);\n        }\n    }\n    gfxTaskQueuePush(&node, soundThreadMsgQueue);\n    while (!quit) {\n        osRecvMesg(soundThreadMsgQueue, &msg, 1);\n        if (msg[0] == 4 || (s32) msg == 0xFF) {\n            quit = 1;\n        } else if (msg[0] == 1) {\n            pollControllers();\n        } else {\n            func_8011F61C(msg);\n        }\n    }\n    removeQueuedEntry(&node);\n    for (i = 0; i < 4; i++) {\n        if (saveSlots[i].f70 != 0) {\n            readControllerPakBlock(saveSlots[i].pfs);\n        }\n    }\n    osSetThreadPri(0, 0);\n    while (1) {\n    }\n}\n",
+  "b0d6c67fff96839ea2c12e5f753806e358eb182db094b2483e223b3d332aa5fe": "typedef struct { u32 w0; u32 w1; } Gfx_;\nextern Gfx_ *gfxDlCursor;\ntypedef struct {\n    char pad0[0x68];\n    u32 frameBuffer;\n    char pad6C[0xC];\n} Task_;\ntypedef struct {\n    s32 width;\n    char pad4[0x18];\n    s32 index;\n    char pad20[8];\n    Task_ t[2];\n} Gbl_;\nextern Gbl_ screenGrid;\n\n#define GFX(a, b) { Gfx_ *_g = gfxDlCursor++; _g->w0 = (a); _g->w1 = (b); }\n\nvoid gfxFillRect(s32 ulx, s32 uly, s32 lrx, s32 lry, u32 color) {\n    u32 fill = (((color >> 16) << 8) & 0xF800) | ((color & 0xF800) >> 5) | ((color & 0xF8) >> 2) | 1;\n    fill |= fill << 16;\n\n    GFX(0xE7000000, 0);\n    GFX(0xFF100000 | ((screenGrid.width - 1) & 0xFFF), screenGrid.t[screenGrid.index].frameBuffer);\n    GFX(0xE3000A01, 0x300000);\n    GFX(0xF7000000, fill);\n    GFX(0xF6000000 | ((lrx & 0x3FF) << 14) | ((lry & 0x3FF) << 2), ((ulx & 0x3FF) << 14) | ((uly & 0x3FF) << 2));\n    GFX(0xE7000000, 0);\n    GFX(0xE3000A01, 0);\n}\n"
  },
  "headers": {
   "6dae1afb6e768c6dd2b6130afce91a5fec90fdea8a790d79d413975ffc715ba8": "/* context.h for South Park: Chef's L: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Music sequencer states (musicState). */\n#define MUSIC_STATE_IDLE          0x10\n#define MUSIC_STATE_STOP_WAIT     0x20\n#define MUSIC_STATE_STOPPING      0x40\n#define MUSIC_STATE_LOAD          0x80\n#define MUSIC_STATE_FADE_WAIT     0x100\n#define MUSIC_STATE_CHANGE        0x200\n\ntypedef struct {\n    char pad0[0x1C10];\n    f32 baseX;          /* 0x1C10: rest position used by the wobble */\n    f32 baseY;\n    f32 baseZ;\n    f32 orbitPhase;     /* 0x1C1C: phase of the orbit wobble */\n} SwayState;\n\n/* Virtual page cache for the TLB fault handler (handleTlbFault). */\ntypedef struct PageSlot {\n    struct PageSlot *next;\n    struct PageSlot **prev;\n    u16 page;           /* 0x08: virtual page held here, 0xFFFF if none */\n    u8 index;           /* 0x0A: physical slot number */\n    u8 owner;           /* 0x0B: 0xFF when the slot is unbound */\n    u8 pad_0C[4];\n} PageSlot;\n\ntypedef struct PageEntry {\n    u8 pad0[4];\n    u16 firstPage;\n    u8 pad6[2];\n    s32 compressed;\n    u32 romBase;\n    u8 *slotIndex;      /* one byte per page: physical slot, 0xFF if not resident */\n    u32 pageOffsets[1]; /* compressed-data offsets, indexed from firstPage - 1 */\n} PageEntry;\n\ntypedef struct PageMsg {\n    s32 unk0;\n    u32 src;\n    s32 size;\n    s16 type;           /* 1 = compressed, 0 = raw */\n    s16 page;\n    PageSlot *slot;\n    struct FaultThread *thread;\n    u8 *entry;\n} PageMsg;\n\ntypedef struct FaultThread {\n    u8 pad0[0x12];\n    u16 flags;\n    u8 pad14[3];\n    u8 id;\n    u8 pad18[0x108];\n    u32 cause;\n    u32 badvaddr;\n} FaultThread;\n\ntypedef struct PageCache {\n    s32 unk0;\n    s32 faults;\n    s32 packed;\n    s32 raw;\n    u32 addr;\n    u8 pad14[0x828 - 0x14];\n    PageSlot slots[139];\n    u8 msgQueue[0x1E8];\n    u8 lru[8];          /* head/tail of the slot LRU list: head is reclaimed first */\n} PageCache;\n\nextern PageCache pageCache;\n",
