@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798576357.85007,
- "revision": 1452,
+ "saved_at": 1798576427.598517,
+ "revision": 1453,
  "title": "South Park: Chef's L",
  "platform": "n64",
  "game": {
@@ -7033,6 +7033,22 @@
     "-mfp32"
    ],
    "timeout": 20
+  },
+  "16912924:2148660764": {
+   "vram": 2148660764,
+   "function": "func_8011F61C",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -7232,7 +7248,8 @@
   "code_80100400_102EAE8": "common_code_80100400_102EAE8.h",
   "code_80100400_1016ACC": "common_code_80100400_1016ACC.h",
   "local_source_1073741824239": "common_local_source_1073741824239.h",
-  "local_source_1073741824278": "common_local_source_1073741824278.h"
+  "local_source_1073741824278": "common_local_source_1073741824278.h",
+  "local_source_1073741824806": "common_local_source_1073741824806.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -9877,8 +9894,8 @@
   },
   "func_8011F61C": {
    "vram": 2148660764,
-   "best_score": 6845,
-   "best_by": "autopilot"
+   "matched_by": "manual-7e14732c93054384",
+   "readable": false
   },
   "func_8011F94C": {
    "vram": 2148661580,

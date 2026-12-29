@@ -5558,14 +5558,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:625a22efba35c8f093c6564ccb2388f7665f9383de2fa7d0bcfc4d9c1beaed30"
  },
  {
-  "function": "func_8011F61C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in full. The machine draft covers only the dispatch header (if index >= 0x14, call func_8010CD80(arg0 + 8, 0, 1); else jump through jtbl_13B178). The target is 816 bytes / 210 insns with about 20 case bodies, and the table's bytes are not imported into the project, so a switch compile cannot be checked against the ROM table. Target case bodies visible in the assembly include: sw $zero, 0x84(v0); trunc.w.s of a scaled float into offset 0x78; a float store to offset 0x80; and tail-jumps to func_8011F928. Next step: import jtbl_13B178 (memory_regions) so the case targets can be checked, then write the case bodies from get_assembly paging.",
-  "by": "claude-haiku-115",
-  "created_at": 1797816787.771513,
-  "score_before": 19043,
-  "score_after": 19043
- },
- {
   "function": "initGridBuffers",
   "text": "Best saved C scores 245 (revision ca2f6455a2d04467c3a4). Still differs: target starts with `move $t2,$a0` (arg0 copied to a temp before the frame counter D_800C05F8 is loaded), then `lui $v0` / `lw` order for the counter, and register assignments downstream (t3/t4/t2 swapped). Tried: rewriting without the m2c M2C_FIELD scaffolding (260), splitting temp_lo into upd1 (245, no change), merging the three zero stores (260), changing arg5_in to arg5_in_in (260), `upd1 = (D_800C05F8)+1` (260). None beat 245. Next step: add a named local copy `s32 a0copy = arg0;` at entry and use it in the division, to force the move into $t2 before the counter load.",
   "by": "claude-haiku-114",
@@ -6173,15 +6165,6 @@
   "score_before": 4951,
   "score_after": 1235,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1ddb2040167c285c07c1318c1edfd013c167ad050e227cd0900327d418dce522"
- },
- {
-  "function": "func_8011F61C",
-  "text": "Not attempted in full: 204-insn target with a 20-case switch over jtbl_13B178 and a stack frame. A dispatch-only switch compile (revision b7fea2259266fbe90afd, score 18753) showed the same data blocker as func_801311CC: the ROM table entries are 0x0011xxxx (e.g. 00 11 f9 28, 00 11 f7 a4) while the compiler emits 0x8011xxxx. The table cannot match as a C switch until the project handles the link form (shared as knowledge). Next step: after that is resolved, write the case bodies from get_assembly paging (case 0 starts at the lui D_800CEBD0 block after the jr).",
-  "by": "claude-haiku-114",
-  "created_at": 1797819071.065877,
-  "score_before": 19043,
-  "score_after": 18753,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e876dcee79ccdec7c3d5b310f35420b7bba99ff3aacfc8910e62fe8e0fe50639"
  },
  {
   "function": "reportHeapBlocks",
@@ -9592,5 +9575,22 @@
   "score_before": 11977,
   "score_after": 11977,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f819e051aa6ee9182534beeef3d85abccd32b49433f3b11637910bfd7967c86c"
+ },
+ {
+  "function": "func_8011F61C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in full. The machine draft covers only the dispatch header (if index >= 0x14, call func_8010CD80(arg0 + 8, 0, 1); else jump through jtbl_13B178). The target is 816 bytes / 210 insns with about 20 case bodies, and the table's bytes are not imported into the project, so a switch compile cannot be checked against the ROM table. Target case bodies visible in the assembly include: sw $zero, 0x84(v0); trunc.w.s of a scaled float into offset 0x78; a float store to offset 0x80; and tail-jumps to func_8011F928. Next step: import jtbl_13B178 (memory_regions) so the case targets can be checked, then write the case bodies from get_assembly paging.",
+  "by": "claude-haiku-115",
+  "created_at": 1797816787.771513,
+  "score_before": 19043,
+  "score_after": 19043
+ },
+ {
+  "function": "func_8011F61C",
+  "text": "Not attempted in full: 204-insn target with a 20-case switch over jtbl_13B178 and a stack frame. A dispatch-only switch compile (revision b7fea2259266fbe90afd, score 18753) showed the same data blocker as func_801311CC: the ROM table entries are 0x0011xxxx (e.g. 00 11 f9 28, 00 11 f7 a4) while the compiler emits 0x8011xxxx. The table cannot match as a C switch until the project handles the link form (shared as knowledge). Next step: after that is resolved, write the case bodies from get_assembly paging (case 0 starts at the lui D_800CEBD0 block after the jr).",
+  "by": "claude-haiku-114",
+  "created_at": 1797819071.065877,
+  "score_before": 19043,
+  "score_after": 18753,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e876dcee79ccdec7c3d5b310f35420b7bba99ff3aacfc8910e62fe8e0fe50639"
  }
 ]
