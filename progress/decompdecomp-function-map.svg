@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">942 / 1,032 functions matched (91.3%)</title>
+<title id="title">945 / 1,032 functions matched (91.6%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">942 / 1,032 functions matched (91.3%)</text>
+<text x="20" y="59" font-size="16">945 / 1,032 functions matched (91.6%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="730.233" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="732.558" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 942</text>
+<text x="36" y="118" font-size="13">Matched: 945</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 89</text>
+<text x="236" y="118" font-size="13">Attempt: 86</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 1</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -197,8 +197,8 @@
 <g><title>atan2Approx: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801032C8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_801032C8: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>projectPointsToScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -1715,8 +1715,8 @@
 <g><title>updateSaveSlotState: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011E968: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8011E968: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateControllerSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -2894,8 +2894,8 @@
 <g><title>func_80138510: {&#x27;attempt&#x27;: 1}</title>
 <rect x="800.000" y="270" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80139110: {&#x27;attempt&#x27;: 1}</title>
-<rect x="810.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80139110: {&#x27;matched&#x27;: 1}</title>
+<rect x="810.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetImageDesc: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="280" width="8.000" height="8" fill="#238636"/>
