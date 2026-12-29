@@ -5479,15 +5479,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9e0c1dd36f12c651de6cf18c194a3dad48eac7e649b846bf98d321b3ec741be0"
  },
  {
-  "function": "func_8011F94C",
-  "text": "Not solved. The inherited saved best (4978) is closer than my simplified rewrite (abbc70df3caeb17f4820, 7750 / 46%): the rewrite dropped the per-controller loop body (4 iterations, 0x94-byte entries at D_800CEBD0 with the field writes at +0, +4, +0x70..+0x88, the sp18..sp2A record and the func_801220C8/func_8011E7F0/func_8011E6CC calls), so the frame (0x58 in the target vs 0x38) and the saved registers (s0-s5, ra) cannot line up. Next step: restore the saved draft (get_candidate base=saved_best), keep its loop, and fix the frame size by making the sp18..sp2A record one struct local. Note the m2c loop uses goto labels; rewrite them as for loops before compiling.\nsimplified rewrite without the per-controller body\n7750 (46%), worse than the saved best 4978",
-  "by": "claude-haiku-114",
-  "created_at": 1797815501.4905448,
-  "score_before": 4978,
-  "score_after": 4978,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:eb1ede49924fb15e3ed2b942de4e32028a49171d6302ce9391b841dda5a958df"
- },
- {
   "function": "updateSoundRequests",
   "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft covers only the entry and the early return. The switch body (600 bytes total) sits behind a jump table whose bytes are not in the project, so the draft cannot match yet. Next step: import the jump table data (memory_regions or read_data at its address), then redraft the switch cases.",
   "by": "claude-haiku-115",
@@ -9592,5 +9583,14 @@
   "score_before": 6949,
   "score_after": 6949,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d87ff623c6ac50918b8f49a1646dcf9144b0128163069287fbf78c97f7f887f9"
+ },
+ {
+  "function": "func_8011F94C",
+  "text": "Not solved. The inherited saved best (4978) is closer than my simplified rewrite (abbc70df3caeb17f4820, 7750 / 46%): the rewrite dropped the per-controller loop body (4 iterations, 0x94-byte entries at D_800CEBD0 with the field writes at +0, +4, +0x70..+0x88, the sp18..sp2A record and the func_801220C8/func_8011E7F0/func_8011E6CC calls), so the frame (0x58 in the target vs 0x38) and the saved registers (s0-s5, ra) cannot line up. Next step: restore the saved draft (get_candidate base=saved_best), keep its loop, and fix the frame size by making the sp18..sp2A record one struct local. Note the m2c loop uses goto labels; rewrite them as for loops before compiling.\nsimplified rewrite without the per-controller body\n7750 (46%), worse than the saved best 4978",
+  "by": "claude-haiku-114",
+  "created_at": 1797815501.4905448,
+  "score_before": 4978,
+  "score_after": 4978,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:eb1ede49924fb15e3ed2b942de4e32028a49171d6302ce9391b841dda5a958df"
  }
 ]
