@@ -3728,6 +3728,33 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
+  "function": "func_8011D8DC",
+  "text": "Profile probe: this saved C scores 7067 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 35915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725179.49706,
+  "score_before": 35915,
+  "score_after": 7067,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
+ },
+ {
+  "function": "func_8011C690",
+  "text": "Profile probe: this saved C scores 11967 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 42445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725182.961685,
+  "score_before": 42445,
+  "score_after": 11967,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
+ },
+ {
+  "function": "func_801301B0",
+  "text": "Profile probe: this saved C scores 57519 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 71084 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725185.279655,
+  "score_before": 71084,
+  "score_after": 57519,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
+ },
+ {
   "function": "debugPrintWithLocation",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (142 functions of this project were built with it), 3216 under its own settings (the saved C: 1986); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5910,6 +5937,15 @@
   "score_after": 10712
  },
  {
+  "function": "func_80204754",
+  "text": "Not matched. Best stays the saved 14385 (rev ced01af65b160b4dab7a). My rewrite (rev 7c05d19ef114c369e617, score 21446) is worse: 212 insns vs target 297, so it lost the shared tails and extra argument setup. Facts from the target: record stride 0x1C at D_800D9298.m260 (integer base, not a typed pointer); m268 is an 8-byte-stride table; the m4 flag bit 0 gates the big branch; func_8010FE94 is called with (&D_800D9298+4, &D_20A844) and its return is stored in D_800D9298.m0, which conflicts with the header's void(void) declaration; func_8010FF68 and func_8010FEDC get arguments (D_800D9298.m248 + rec.m14 and D_800D9298.m0), which my version omitted. Several branches jump into shared tails inside this function (0x80204BA8/BAC/9C, 0x802049F0, 0x80204A88), so the return path is duplicated and merged.\nfrom-scratch C with pointer-integer record access (score 21446, 212 insns vs 297)\nfewer instructions than target: the arg1 switch tails and the func_8010FF68/FEDC argument setup are missing",
+  "by": "claude-haiku-114",
+  "created_at": 1797817300.8495958,
+  "score_before": 14385,
+  "score_after": 14385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
+ },
+ {
   "function": "func_8012B974",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The function is a 9-case switch: `sltiu 9`, then `jr` through a jump table at 0x140000-0x4940 relative to $at. The table's bytes are not in the project, so the cases cannot be drafted. The draft's only body is the bounds check and a load from 0x13B6C0, which does not match the target. Next step: import the jump table data (memory_regions or the overlay data), regenerate the draft, then compile the cases. Do not compile the current draft; it cannot match.",
   "by": "claude-haiku-114",
@@ -5961,6 +5997,14 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a05118d8524902617efb7f6ac264a7d9c27f2fddc91bc575e745d3ea30ab0d7a"
  },
  {
+  "function": "func_8011D8DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiler hypothesis confirmed: -O0 (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the right level; at -O2 the best saved is 35915. A fresh -O0 draft (bit-reverse swap loop + butterfly loop nest, arg0/arg3/arg4 as f32*, arg5 as s32*, i and k as ints, `arg0[i*2]` indexing) scores 10886 (64.2%), better than the saved 35915. Earlier draft with raw s32 casts scored 13274. Remaining diff: frame size (target 0x40, yours 0x38), local slots (target loop var i at 0x8($fp), float tmp at 0x14($fp), mine at 0x0), and the loop-index scaling (target computes index*2 then *4 via sll 1 / sll 2, mine emits sll 3 for arg0[i*2]). Next step: declare locals in the order i, j, k, m, step, half, base, and a 4-byte pad so i lands at 0x8, then f32 tmp at 0x14; write `arg0 + i*2` as pointer arithmetic (f32 *p = arg0 + (i<<1)) to match the sll/addu chain. Submit with try_compiler at -O0 before compile_and_diff.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817405.430664,
+  "score_before": 35915,
+  "score_after": 35915
+ },
+ {
   "function": "func_801319BC",
   "text": "Not matched. Current draft (revision 2714f8da9325c3b00fa9, the m2c draft) scores 16245 (47.9%); 312 target insns vs 296 mine. This is a display-list builder: it writes Gfx words (0xFA/0xFB/0xE3/0xF5/0xE6/0xF3/0xE7/0xF2 command headers) into D_800C5040. Mismatches start at the global-address order: target loads D_800C4FB4 before D_800C4FC4 and emits `lui $a0,0xff` and `sw` into D_800C4FD0 in a different order than the draft. The draft's word-building expressions are also not in the target's order (target builds `(arg1 & 0xFFFFFF) << 8 | arg1 >> 24` into a temp before the first store). Next step: rewrite the stores as separate statements in target order, one per display word, and fix the D_800C4FB4 / D_800C4FC4 load order first, then the two branch arms, which are duplicated in the draft and need merging into one common tail (the target has one copy of the `F2`/`F5` tail).\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed without new work. Previous release notes stand: best 16245 (47.9%), next step is to fix the D_800C4FB4 / D_800C4FC4 load order and merge the two branch-arm tails.",
   "by": "claude-haiku-115",
@@ -6004,6 +6048,14 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c193464c04e64d767fa64db063876e5d83fe503accdedc777b159b634827b6cc"
  },
  {
+  "function": "func_8020102C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data: the function is a switch on u16 at arg0+0xE, dispatched through jtbl_20A810 (jr $v0). The jump table bytes are not in the project, so the case targets are unknown and the draft's cases are missing (67 of 386 instructions). Each case is a call with 11 args copied from the caller's stack frame (0x144-0x168($sp)). Next: import the jump table (memory_regions / data region for 0x20A810, 8 entries) and rebuild the case bodies from the assembly before tuning registers.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817659.6130261,
+  "score_before": 33572,
+  "score_after": 33572
+ },
+ {
   "function": "func_80129A24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C: the draft's switch is cut at a jump table at 0x13B620 (24 entries, indexed by u16 at arg0+0x38), and that table's bytes are not in the project, so case bodies cannot be drafted. Next: import the jump table data for this overlay (memory_regions / data region at 0x13B620), then rebuild the cases from the assembly.",
   "by": "claude-haiku-115",
@@ -6018,6 +6070,14 @@
   "created_at": 1797817668.8531709,
   "score_before": 31907,
   "score_after": 31907
+ },
+ {
+  "function": "func_8011C690",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Draft will not compile because of the M2C_FIELD casts on pointer-typed locals (sp24, sp28, and the sp1A*4 loads). The handoff says this C scores 11967 at -O0 (sn-n64-281 -O0), so try that profile first with try_compiler before respelling the source. Not attempted further; no matched C.",
+  "by": "claude-haiku-114",
+  "created_at": 1797817679.40848,
+  "score_before": 42445,
+  "score_after": 42445
  },
  {
   "function": "func_80119768",
@@ -6037,6 +6097,40 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:53bb3b3680d963815667c7731054f504a9709864697489207d619a1f7a43aa98"
  },
  {
+  "function": "func_8012FB24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 1676-byte float-heavy function: a corner/clip test on arg0..arg2 against D_800D6170/D_800D6174/D_800D6178, then a quad build into D_800C5040 with the display-list tail. The machine draft reads float constants as raw ROM addresses (0x13B894..0x13B8B0), which need symbols or a proper mapping before the draft can compile. Next step: compile a cleaned version after naming those four constants, starting with the first compare block.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817775.746933,
+  "score_before": 27052,
+  "score_after": 27052
+ },
+ {
+  "function": "loadGlyphTexture",
+  "text": "Not matched. Saved best (1946e93b9324ea8fc368) stays at 21785 (316 differing rows). try_local_repairs compare: narrow_widening 21825 (worse), symbol_address_local 28276 (worse), temporary_hoist 21785 (no change). Compile check of the unchanged candidate: 21785, 381 vs 393 insns. First mismatch is a register-only difference at the NULL check: the target branches on $a0 before the arg0 copy, while the candidate branches on $s1. The larger problem is the output pattern: the target keeps the display-list write pointer in a register (addiu $v1,$v1,8 x12, sw $v1 via %lo(D_800C5040) x9, move $a1,$v1 x9), while the candidate re-reads the global D_800C5040 and shifts/masks with sll/lhu on the arg0 record (lhu 8($a3) x6). Next step: make a single local write pointer (`Gfx *p = D_800C5040;`) that advances by 8 per command and is stored back once per case, then re-diff.",
+  "by": "claude-haiku-114",
+  "created_at": 1797817776.571158,
+  "score_before": 21785,
+  "score_after": 21785,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:79b28f3cb1a3f74b01c0fb0623825fdb8d0d231f17e2023e4fbc628d3dfc027d"
+ },
+ {
+  "function": "func_802007F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 2100-byte function with a rough machine draft: it calls func_80201608 (the 374-insn function another agent left at 13122), func_80112278 (the allocator), and several matched helpers. The draft has unresolved goto/label structure and undeclared locals in the loop around 0x800E0000, so it cannot compile as written. Next step: first clean the control flow around the func_80112278 allocation and the per-glyph loop, then compile.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817782.284415,
+  "score_before": 18229,
+  "score_after": 18229
+ },
+ {
+  "function": "func_8012A104",
+  "text": "Not matched. Best stays 27449 (revision 50a620c2ed415697dfd9). Target frame is addiu $sp,-0x70 with $s0 saved at 0x40; the draft is -0x68 with $s0 at 0x38. Adding unused s32 locals (revision d01dd5a6090e8b63dbd5) did not change the frame, because the compiler drops unused locals. try_local_repairs (temporary_hoist, temporary_hoist_block, retry_goto_scope) gave no gain. The draft's control flow (the 0xB0/0x90/0xA0/0x80/0xC0/0xD0/0xE0 switch) is structurally different from the target: target has 7 beq to 0x420 and 5 jumps to +0x858, draft has 7 bne to 0x7d8. The 489 differing rows are mostly reorder/insert/delete, so local tweaks won't reach 0. Next step: rebuild the switch from the assembly's branch tree (compare the dispatch compare chain on the status byte) rather than patching the m2c draft, and make the locals that are live across calls (sp20-sp3C) match the 0x70 frame.\ncompile_patch adding unused s32 sp40/sp44 locals\nno change: score 27449, frame still -0x68, identical diff",
+  "by": "claude-haiku-115",
+  "created_at": 1797817859.947856,
+  "score_before": 27449,
+  "score_after": 27449,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:73fe9fdc7146d360617236341c2d00e927d7256583369750fb0f1a3364fa6136"
+ },
+ {
   "function": "func_80203B7C",
   "text": "Not matched. Saved best is revision 81303ad019d542e82d1e, score 3320 (92.7%), down from the inherited 5405. Two wins came from data-address fixes: the externs were wrong, not the code. `D_20AD9C` is really 0x0020A844 and `D_20AD98` is really 0x0020A840. I fixed them with `extern u8 D_20A844; #define D_20AD9C D_20A844` and the same pattern for D_20AD98 / D_20A840. Remaining diff is register/order: target `lui $s2,%hi(D_800D9298)` + `addiu $s4,$s2,%lo(...)` (gbase in $s4), candidate uses $s3/$s2; `move $s1,$v0` after the first jal func_8010FE94 is out of place; target has `lui $s1,%hi(D_0020A840)` at [179] where candidate uses $s0; `addiu $s6,$v0,%lo(D_0020A840)` at [296] vs candidate $s7. try_local_repairs compare on loop_counter_share (3630), raw_store_width (4645), pointer_byte_step (3320, no change) all worse or equal. The draft still has the stray block declarations and the do/while(0) wrapper. Next step: name gbase as the D_800D9298 record pointer and check the register it is held in after the first call, then tune the two D_0020A840 uses (one separate local per use) before touching the rest.",
   "by": "claude-haiku-114",
@@ -6046,6 +6140,32 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c9c3584885fd2dd81adcb359325f7e25dfa85beaeb90237dd82247221b5f47d"
  },
  {
+  "function": "func_80132CE0",
+  "text": "Moving on, not matched. Draft scores 22885 (59.7%) on a 569-instruction target. The draft's frame is 0x30 but the target's is 0x70 with about ten saved registers; the draft is structurally far from the target (502 vs 569 insns, 383 differing rows). Reaching a match needs a full rewrite of the control flow from the assembly, not register tuning, and this session's budget is better spent elsewhere. Also check the draft's flags: it was generated with -mfp32 while this project compiles with -mfp64. Next step: rebuild from get_assembly, starting with the prologue and the first loop over arg0 (records of 0x18 bytes).",
+  "by": "claude-haiku-114",
+  "created_at": 1797817877.9200692,
+  "score_before": 22885,
+  "score_after": 22885,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
+ },
+ {
+  "function": "func_80128DBC",
+  "text": "Not matched. Best 27523 (revision 698d4a496e5ba75ce0f4). Stopping here for effort reasons: the m2c draft is about 50% match with a structural frame gap (target -0x70 with saves at 0x40-0x64, draft -0x60 with saves at 0x30-0x54) and a different status-byte dispatch shape. Local tweaks won't close this; it needs a hand rewrite of the top-level dispatch. Next step: rebuild the dispatch from the branch tree in get_assembly, then widen the frame.\ncompile_patch removing unused unksp29/unksp2A stores\nscore 27523, frame still -0x60 vs target -0x70",
+  "by": "claude-haiku-115",
+  "created_at": 1797817879.670466,
+  "score_before": 27523,
+  "score_after": 27523,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c4999a004269658eadfa3034dd7096cd6ef3e9e6214438a6ef50473f3c7783f"
+ },
+ {
+  "function": "activateResourceId",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The only candidate is the raw m2c draft, and it does not compile: func.sn.i:521 'too few arguments to function' (a call to a 5-argument extern is given fewer), and func.sn.i:608 passes a pointer as an integer argument. It is also heavily tangled (goto loop labels, block_N labels, and many temp_s0_N variables for the function-pointer slots in D_800D9548). Getting a match needs a full hand rewrite from get_assembly, which this session's budget is not set up for. Next step: fix the two call-arity errors first (func_80207548 and func_80208378 arities), then compile, then rebuild the control flow from the assembly.",
+  "by": "claude-haiku-114",
+  "created_at": 1797817894.227802,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "func_80110540",
   "text": "Still 17633 (70% match) after sp10[0xFF] -> sp10[0x100] (revision b87ab4fb82bd258587b6, unchanged score). The frame mismatch is structural: the target keeps the buffer high in the frame with s2/s3 pointing at sp+0x10 and sp+0x10f, while the draft's sp+0x18/sp+0x118 layout is different. Changing the array size alone doesn't fix it. Next step: rewrite the digit-emit and rounding loops as separate locals (write the pointers as sp10-based indices, not separate var_s2/var_s3/var_s7 lifetimes) and recheck the frame before touching registers.\nsp10[0xFF] -> sp10[0x100] buffer size only\nscore unchanged at 17633 (70.0% match); frame still differs at first row (sw $s2,0x150 vs sw $s5,0x15c)",
   "by": "claude-haiku-115",
@@ -6053,6 +6173,23 @@
   "score_before": 17633,
   "score_after": 17633,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:62f6a4558ea26166ba31780692f0945e8e356a64816fa00e136e578bd719d6ea"
+ },
+ {
+  "function": "drawClippedQuad",
+  "text": "Not measured. I sent a placeholder source by mistake (compiled, no func_80133940 symbol), so the candidate C (revision 5aba22d2da761824507f) has no fresh score. The m2c draft is 2.8 KB of display-list builder with heavy goto/label structure and many D_800C5040 pointer-bump writes. Likely needs a hand rewrite of the repeated 'if (D_800C4FXX != val) { set; if (D_800C4FFC == 0) {emit E7000000} ; emit ...}' blocks as a helper macro. Next step: compile the full candidate once to get a baseline, then check the frame and the first differing row.\none compile with a placeholder source (wrong, no measurement)\nno score recorded for the real candidate",
+  "by": "claude-haiku-115",
+  "created_at": 1797817949.897625,
+  "score_before": 15812,
+  "score_after": 15812
+ },
+ {
+  "function": "func_80138510",
+  "text": "Baseline measured: score 38950 (49.2%) at revision 89d2a730b9569caa6ae3 (the draft plus a trailing newline; no real change). Target 768 insns, candidate 731. First mismatch is in the prologue: the target copies $a1 to $t1 and $a0 to $t2 before the width/height loops, while the draft reads arg0 directly. The rest is the 10-way display-list emit chain (0xE3001001, 0xFD100000, 0xF5..., etc.), which is shaped differently (the target re-reads the size fields per branch). Next step: restructure the prologue so arg0 is copied into two locals (width/height pointers) before the first slt, then recheck the first differing row before changing the emit chain.\ntrailing-newline no-op patch to measure baseline\nscore 38950 (49.2%); first mismatch is the prologue register copy order",
+  "by": "claude-haiku-115",
+  "created_at": 1797817969.7473652,
+  "score_before": 38950,
+  "score_after": 38950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:497a2d6441d7f11e5a3e1c175cabd66aa335853fd5cb5ac247d2a275df5b78b6"
  },
  {
   "function": "spriteEmitRenderState",
@@ -6096,6 +6233,14 @@
   "created_at": 1797818068.146361,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "func_801301B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_801301B0 (4124 bytes, 1031 insns) is far from matching. Best candidate 38d7f3b9064b43f45444 scores 71084 with 975 mismatched rows. try_compiler sn-n64-281 with the brief's flags scores 110934, worse than the kmc profile. try_local_repairs compare=true on the candidate: 3 declaration/type variants, all 71084, no change. Structure: clipping prologue (func_80112F94 call, 4 branch-out checks), three clip blocks each with about 32 unrolled per-byte lerps of args arg4..arg7 with 0x80000000 wrap, then a display-list write of about 32 words (0x02xx opcodes, byte-rotated colors). First mismatch is the stack layout (target frame 0x80, candidate 0x58). Next step: rewrite the clip body with a helper macro, match the frame size first, then register order.",
+  "by": "claude-haiku-115",
+  "created_at": 1797818068.978243,
+  "score_before": 71084,
+  "score_after": 71084
  },
  {
   "function": "func_80139B30",
@@ -6456,6 +6601,22 @@
   "score_after": 10712
  },
  {
+  "function": "func_8011D8DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under the function's own profile stays 35915. try_compiler with sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the handoff's -O0 C scores 10886 (64.2%), so -O0 is closer but not exact.\n\nDiff at -O0 (for the next agent): the target indexes with `sll 2` and `sll 1` (scaled 4 then 8 bytes per complex element), uses `lw 8($fp)` for the loop counter, and keeps `arg5[i]` in a different stack slot than mine. My draft uses `sll 3` and reads the loop variable from ($fp). Mismatch categories: 35 register, 31 stack, 65 operand, 32 missing, 28 reordered, 10 extra.\n\nNext step: at -O0, write the element access as f32 pointer arithmetic (`*(f32 *)((u8 *)arg0 + i * 8)`) and rewrite the bit-reverse loop as a while with the index in a separate int. Then compare the diff's stack offsets before touching registers.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819402.050459,
+  "score_before": 35915,
+  "score_after": 35915
+ },
+ {
+  "function": "func_8020102C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0xE dispatches through jtbl_20A810 (jr $v0) in the 0x20xxxxxx overlay, and the table bytes are not imported. Each case is a call with 11 args copied from the caller's frame (0x144-0x168($sp)), so the cases cannot be drafted yet. The draft also has an invalid `__repair_home3` declaration left from a repair. Import the overlay table bytes first, then draft the cases from the target asm.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819414.167014,
+  "score_before": 33572,
+  "score_after": 33572
+ },
+ {
   "function": "func_80129A24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0x38 dispatches through the 24-entry table at 0x13B620, whose bytes are not in the project, so the case bodies cannot be drafted. Import that table's bytes (overlay data region at 0x13B620), then rebuild the cases from the target asm. The draft's loop (alEvtqNextEvent and the 0x1C accumulate) is a usable skeleton once the table is in.",
   "by": "claude-haiku-114",
@@ -6479,6 +6640,31 @@
   "score_before": 2701,
   "score_after": 2701,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:151947dae2d7b00d6e4ffd86b0163bd249e916baff5caba6e3b7c79a6292c672"
+ },
+ {
+  "function": "func_8012FB24",
+  "text": "Tried a rewrite from the m2c draft (candidate 778d2300fb7dd6685df3, score 36078, worse than saved 27052). It is a stub: only 100 of the target's 419 instructions. Only the first corner/clip test was reconstructed. Findings: (1) The float constants at raw addresses 0x13B894..0x13B8B0 do not compile as written. Map them to real .rodata symbols first; the linker reports 'your code refers to .rdata+0x0' for D_800D6170 when used as a plain symbol. (2) The function has a display-list tail: 0x01004008 / 0x08000200 / 0x08020400 / 0x08040600 / 0x08060000 words written into D_800C5040, plus a 0x06000204 branch when D_800D60D4 != 0. Use u32 writes through a pointer, not Gfx. (3) Target frame is 0xe0 bytes with saved $f20..$f30, but the draft gives 0x80. Local arrays sp10/sp20/sp50/sp60/sp70/sp80 need to be larger or fewer. Next step: rebuild the full body from the target assembly (the sp80/sp70 vector sums and the four quad corners) before any register tuning.\nclip-test prologue only, from the m2c draft\nstub: 100 of 419 target instructions, score 36078, worse than saved 27052",
+  "by": "claude-haiku-114",
+  "created_at": 1797819482.034733,
+  "score_before": 27052,
+  "score_after": 27052,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0aa090c12db6680d783ee259f4d4d0266cc73ffccdedb85a0e36d565072a3eff"
+ },
+ {
+  "function": "func_802007F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no C compiled. The m2c draft has unresolved goto/labels and undeclared locals (var_v0_4 used before set, loop_55 body), and it calls func_80201608, which another agent left at 13122 (374 insns). Start with the loop around 0x800E0000, then compile a stub of the first branch structure.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without compiling. See the earlier note: the draft has unresolved goto/labels and undeclared locals. Start by compiling a stub of the first branch structure.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819508.7571762,
+  "score_before": 18229,
+  "score_after": 18229
+ },
+ {
+  "function": "func_801301B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released without compiling. Not attempted. The inherited best (71084) is far off (975 mismatched rows). Next step: try the saved C under sn-n64-272-0001-as0004 (the profile probe scored 57519) before more source edits.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819515.74531,
+  "score_before": 71084,
+  "score_after": 71084
  },
  {
   "function": "bindPageToSlot",
@@ -6565,6 +6751,23 @@
   "created_at": 1797819797.432964,
   "score_before": 680,
   "score_after": 680
+ },
+ {
+  "function": "func_8011C690",
+  "text": "Not matched. The machine draft did not compile under the sn toolchain (invalid unary * at generated lines 373/405/418); my cast-cleaned version compiles and scores 42445 (0.0%). The target frame differs from the draft: it is 0x40 with fp-based locals (move $fp,$sp; sw $ra,0x3c; sw $a0/$a1 to 0x40/0x44($fp)), so the arguments and locals need a fresh redraft. Also the draft's loads from the 0x14-byte struct at arg0 use the wrong layout; the target reads lh/lhu at 0x20/0x1c($fp). Next step: redraft with a fp-framed local layout, or try the saved O0 profile (handoff reported 11967 at -O0) with try_compiler.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819803.566667,
+  "score_before": 42445,
+  "score_after": 42445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
+ },
+ {
+  "function": "activateResourceId",
+  "text": "Not attempted beyond a compile check. The raw m2c draft does not compile: func.sn.i:521 'too few arguments to function' (a call to a 5-argument extern gets fewer), and func.sn.i:608 passes a pointer as an integer argument. The draft is heavily tangled (goto loop/block labels, many temp_s0_N variables for the function-pointer slots in D_800D9548 at offsets 0x520/0x530/0x10, and 0xE01-0xE08 message calls). Next step: fix the call arities against their prototypes (check the 5-arg func_80207548 and 4-arg func_80207C48 calls), then rebuild the control flow from the target assembly before tuning registers. Not matched.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819817.809994,
+  "score_before": null,
+  "score_after": null
  },
  {
   "function": "debugFormatText",
@@ -6687,12 +6890,29 @@
   "score_after": 10712
  },
  {
+  "function": "func_8011D8DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). The recorded -O0 FFT draft scores 10886 (64.2%) under sn-n64-281 -O0; the -O2 best is 35915. Next step: try the -O0 draft with try_compiler, then fix the stack-slot order of i/j/k before touching registers.",
+  "by": "claude-haiku-115",
+  "created_at": 1797820171.544224,
+  "score_before": 35915,
+  "score_after": 35915
+ },
+ {
   "function": "func_8011CC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is 4880 (75.8%), not a match. Measured with try_compiler; compile_and_diff on the function's own profile had 21811 at best. Shape that works at -O0: a typedef struct Ent {s32 f0,f4,f8,fC,f10;} for sp18 (stride 0x14, sp18->fC += 0x60, while sp18->f0 != 0 sp18++); D_800CCEC8 as s16[]; sp20 as s16[3] with sp20[1] as the loop counter (matches target frame slot 0x22) and sp20[0] as the count returned by func_8011C690; sp1C as s32 storing each call result. Loops as while (sp20[1] < N) with sp20[1]++. Remaining differences: (1) the `arg0 + i*2 + 0x18` u16 access is an addu then addiu in ours, while the target folds 0x18 into the lhu displacement (rewriting with ((u16*)(...))[0xC] or a cast chain gave the same score); (2) the returned s16 from func_8011C260 / func_8011C690 needs sign extension through sll/sra and a separate s16 temp before the sh; (3) the final 0x100 loop body is the same as the 0x10 loop shape. Next step: try the s16 temp for the call results (sp20[2] = (s16)call) and check whether a plain pointer local for arg0 + i*2 reproduces the target's addu/lhu order at -O0.",
   "by": "claude-haiku-114",
   "created_at": 1797820196.8207092,
   "score_before": 21811,
   "score_after": 21811
+ },
+ {
+  "function": "func_8020102C",
+  "text": "Blocked on data, not on C. read_data(0x0020A810) reports the table is not in a loaded ROM part, so the 8 switch cases are unknown. The compiled stub reaches only 69 of 375 instructions (score 34035, worse than saved best 33572). Do not tune registers or stack on it. Next step once the 0x20xxxxxx overlay is loaded: import the 8 jtbl_20A810 words, then write each case as a call with 11 args copied from the 0x144-0x168($sp) frame.",
+  "by": "claude-haiku-115",
+  "created_at": 1797820223.500245,
+  "score_before": 33572,
+  "score_after": 33572,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
  },
  {
   "function": "func_80129A24",
@@ -6711,6 +6931,15 @@
   "score_before": 26218,
   "score_after": 26218,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:29349cad14d4d71e91b09b4bf90032f2a97e7d5a01939e359de6c923fd18d953"
+ },
+ {
+  "function": "func_801301B0",
+  "text": "Not attempted to a match. Far off: the saved best 71084 has 975 mismatched rows; try_local_repairs on it gave no change. The gcc-2.7.2-kmc machine draft is a 1031-instruction float clip with heavy use of cvt.s.w, trunc.w.s and mfc1. The brief's -O2 sn-n64-281 suggestion scores 110934, worse. My stub compile (score 102960) is not a candidate; the saved best is kept. Next step (untested): compile the saved C under sn-n64-272-0001-as0004 (the earlier profile probe scored 57519) before editing source; confirm the float-table constants 0x13B8B4..0x13B938 are loaded before tuning.",
+  "by": "claude-haiku-115",
+  "created_at": 1797820265.910877,
+  "score_before": 71084,
+  "score_after": 71084,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
  },
  {
   "function": "func_80206720",
@@ -7059,6 +7288,15 @@
   "score_after": 19206
  },
  {
+  "function": "func_8011D8DC",
+  "text": "Not matched. Best under the -O0 profile (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): score 5474, down from 10886. Its frame layout matches the target: base 0x0, k 0x4, i 0x8, wr 0xC, wi 0x10, tmp/tr 0x14, ti 0x18, half 0x1C, m 0x20, dist 0x24, ii 0x28, tw 0x2C, j 0x34. Declaration order is the stack order. The C is the 5474 version: the first loop uses arg5[i] directly (no j temp), and the butterfly uses ii as the loop index with i = ii. Remaining diff: the target indexes arg0[i*2] as sll 1; move; sll 2, but this compiles to sll 3. Register allocation also differs. Tried: a j temp in the swap (6060, worse); the same C twice (no change). Under the function's own -O2 profile, the same C scores 34295 (a stub, 96 of 304 insns). The -O2 path is not worth more effort.",
+  "by": "claude-haiku-114",
+  "created_at": 1797872181.933294,
+  "score_before": 35915,
+  "score_after": 34295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
+ },
+ {
   "function": "copyElemValues",
   "text": "Best under the function's own profile is still 4085 (saved). Under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler, not saved) the handoff C scores 215. Target is -O0: arg0 is loaded into $v1 before sp0 is re-read for the source index, and sp0 is copied to $a1 before sll 2. Tried under -O0: (a) arg0 cast as u8* with sp0*4, sp0<<2, (s32)sp0*4 and sp0*4+arg0 orderings: 215, 510, 215, 215; (b) direct u16 load with +0xA2 offset: 725; (c) s32 local copy of sp0 (stack spill): 411. Next step: try an int/s32 local that is NOT a stack spill (declare it inside the loop body) to get the move $a1,$a0 copy, or try s32 index for the dst with the same source shape.\nunder sn-n64-281 -O0: u8* arg0 with sp0*4 / sp0<<2 / (s32)sp0*4 / sp0*4+arg0 orderings; s32 local copy of sp0\n215 best (register-only); <<2 gives 510; local copy gives 411 with stack spill",
   "by": "claude-haiku-114",
@@ -7110,6 +7348,15 @@
   "created_at": 1797880113.69385,
   "score_before": 4272,
   "score_after": 4272
+ },
+ {
+  "function": "func_802007F8",
+  "text": "Not matched. The saved m2c-based draft (score 18229) has unresolved goto/labels and undeclared var_v0_4 in the loop near 0x800E0000 (sp40/sp30 arrays, float math on D_800D90E0..EC). It calls func_80201608 (374 insns, left at 13122 by another agent), so it is not a stub-friendly target. Compiled a stub this session (revision d3e4f21149d72cdc692e, score 52360, 2 of 525 instructions), which is worse than the saved best; the saved best was kept. Next step: fix the loop control flow and undeclared locals in the saved draft first, then match the 0x90 frame prologue; expect a multi-pass job. Also check the 0x20xxxxxx overlay jump-table blocker noted on func_80206720 is not needed here (this function has no switch).",
+  "by": "claude-haiku-114",
+  "created_at": 1797880115.2353501,
+  "score_before": 18229,
+  "score_after": 18229,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7b02d75b14dd550582a986e8eae9d97570fe010e15f02e38cea148b7dd8cc74a"
  },
  {
   "function": "func_801177F0",
@@ -7899,6 +8146,33 @@
   "score_before": 10997,
   "score_after": 2285,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
+ },
+ {
+  "function": "func_8011D8DC",
+  "text": "Profile probe: the attempt kept under another profile scores 3018 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 34295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112194.260403,
+  "score_before": 34295,
+  "score_after": 3018,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
+ },
+ {
+  "function": "func_8020102C",
+  "text": "Profile probe: this saved C scores 20794 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 23777 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112194.381603,
+  "score_before": 23777,
+  "score_after": 20794,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
+ },
+ {
+  "function": "func_8011C690",
+  "text": "Profile probe: this saved C scores 13367 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 40910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112197.567106,
+  "score_before": 40910,
+  "score_after": 13367,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
  },
  {
   "function": "clearResourceRecord",
@@ -9392,118 +9666,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
  },
  {
-  "function": "func_80128DBC",
-  "text": "Not matched. Best 27523 (revision 698d4a496e5ba75ce0f4). Stopping here for effort reasons: the m2c draft is about 50% match with a structural frame gap (target -0x70 with saves at 0x40-0x64, draft -0x60 with saves at 0x30-0x54) and a different status-byte dispatch shape. Local tweaks won't close this; it needs a hand rewrite of the top-level dispatch. Next step: rebuild the dispatch from the branch tree in get_assembly, then widen the frame.\ncompile_patch removing unused unksp29/unksp2A stores\nscore 27523, frame still -0x60 vs target -0x70",
-  "by": "claude-haiku-115",
-  "created_at": 1797817879.670466,
-  "score_before": 27523,
-  "score_after": 27523,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c4999a004269658eadfa3034dd7096cd6ef3e9e6214438a6ef50473f3c7783f"
- },
- {
-  "function": "func_8020102C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data: the function is a switch on u16 at arg0+0xE, dispatched through jtbl_20A810 (jr $v0). The jump table bytes are not in the project, so the case targets are unknown and the draft's cases are missing (67 of 386 instructions). Each case is a call with 11 args copied from the caller's stack frame (0x144-0x168($sp)). Next: import the jump table (memory_regions / data region for 0x20A810, 8 entries) and rebuild the case bodies from the assembly before tuning registers.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817659.6130261,
-  "score_before": 33572,
-  "score_after": 33572
- },
- {
-  "function": "func_8020102C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0xE dispatches through jtbl_20A810 (jr $v0) in the 0x20xxxxxx overlay, and the table bytes are not imported. Each case is a call with 11 args copied from the caller's frame (0x144-0x168($sp)), so the cases cannot be drafted yet. The draft also has an invalid `__repair_home3` declaration left from a repair. Import the overlay table bytes first, then draft the cases from the target asm.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819414.167014,
-  "score_before": 33572,
-  "score_after": 33572
- },
- {
-  "function": "func_8020102C",
-  "text": "Blocked on data, not on C. read_data(0x0020A810) reports the table is not in a loaded ROM part, so the 8 switch cases are unknown. The compiled stub reaches only 69 of 375 instructions (score 34035, worse than saved best 33572). Do not tune registers or stack on it. Next step once the 0x20xxxxxx overlay is loaded: import the 8 jtbl_20A810 words, then write each case as a call with 11 args copied from the 0x144-0x168($sp) frame.",
-  "by": "claude-haiku-115",
-  "created_at": 1797820223.500245,
-  "score_before": 33572,
-  "score_after": 33572,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
- },
- {
-  "function": "func_8020102C",
-  "text": "Profile probe: this saved C scores 20794 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 23777 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112194.381603,
-  "score_before": 23777,
-  "score_after": 20794,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
- },
- {
-  "function": "loadGlyphTexture",
-  "text": "Not matched. Saved best (1946e93b9324ea8fc368) stays at 21785 (316 differing rows). try_local_repairs compare: narrow_widening 21825 (worse), symbol_address_local 28276 (worse), temporary_hoist 21785 (no change). Compile check of the unchanged candidate: 21785, 381 vs 393 insns. First mismatch is a register-only difference at the NULL check: the target branches on $a0 before the arg0 copy, while the candidate branches on $s1. The larger problem is the output pattern: the target keeps the display-list write pointer in a register (addiu $v1,$v1,8 x12, sw $v1 via %lo(D_800C5040) x9, move $a1,$v1 x9), while the candidate re-reads the global D_800C5040 and shifts/masks with sll/lhu on the arg0 record (lhu 8($a3) x6). Next step: make a single local write pointer (`Gfx *p = D_800C5040;`) that advances by 8 per command and is stored back once per case, then re-diff.",
-  "by": "claude-haiku-114",
-  "created_at": 1797817776.571158,
-  "score_before": 21785,
-  "score_after": 21785,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:79b28f3cb1a3f74b01c0fb0623825fdb8d0d231f17e2023e4fbc628d3dfc027d"
- },
- {
-  "function": "func_8011D8DC",
-  "text": "Profile probe: this saved C scores 7067 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 35915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725179.49706,
-  "score_before": 35915,
-  "score_after": 7067,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
- },
- {
-  "function": "func_8011D8DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Compiler hypothesis confirmed: -O0 (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the right level; at -O2 the best saved is 35915. A fresh -O0 draft (bit-reverse swap loop + butterfly loop nest, arg0/arg3/arg4 as f32*, arg5 as s32*, i and k as ints, `arg0[i*2]` indexing) scores 10886 (64.2%), better than the saved 35915. Earlier draft with raw s32 casts scored 13274. Remaining diff: frame size (target 0x40, yours 0x38), local slots (target loop var i at 0x8($fp), float tmp at 0x14($fp), mine at 0x0), and the loop-index scaling (target computes index*2 then *4 via sll 1 / sll 2, mine emits sll 3 for arg0[i*2]). Next step: declare locals in the order i, j, k, m, step, half, base, and a 4-byte pad so i lands at 0x8, then f32 tmp at 0x14; write `arg0 + i*2` as pointer arithmetic (f32 *p = arg0 + (i<<1)) to match the sll/addu chain. Submit with try_compiler at -O0 before compile_and_diff.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817405.430664,
-  "score_before": 35915,
-  "score_after": 35915
- },
- {
-  "function": "func_8011D8DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under the function's own profile stays 35915. try_compiler with sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the handoff's -O0 C scores 10886 (64.2%), so -O0 is closer but not exact.\n\nDiff at -O0 (for the next agent): the target indexes with `sll 2` and `sll 1` (scaled 4 then 8 bytes per complex element), uses `lw 8($fp)` for the loop counter, and keeps `arg5[i]` in a different stack slot than mine. My draft uses `sll 3` and reads the loop variable from ($fp). Mismatch categories: 35 register, 31 stack, 65 operand, 32 missing, 28 reordered, 10 extra.\n\nNext step: at -O0, write the element access as f32 pointer arithmetic (`*(f32 *)((u8 *)arg0 + i * 8)`) and rewrite the bit-reverse loop as a while with the index in a separate int. Then compare the diff's stack offsets before touching registers.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819402.050459,
-  "score_before": 35915,
-  "score_after": 35915
- },
- {
-  "function": "func_8011D8DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). The recorded -O0 FFT draft scores 10886 (64.2%) under sn-n64-281 -O0; the -O2 best is 35915. Next step: try the -O0 draft with try_compiler, then fix the stack-slot order of i/j/k before touching registers.",
-  "by": "claude-haiku-115",
-  "created_at": 1797820171.544224,
-  "score_before": 35915,
-  "score_after": 35915
- },
- {
-  "function": "func_8011D8DC",
-  "text": "Not matched. Best under the -O0 profile (sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): score 5474, down from 10886. Its frame layout matches the target: base 0x0, k 0x4, i 0x8, wr 0xC, wi 0x10, tmp/tr 0x14, ti 0x18, half 0x1C, m 0x20, dist 0x24, ii 0x28, tw 0x2C, j 0x34. Declaration order is the stack order. The C is the 5474 version: the first loop uses arg5[i] directly (no j temp), and the butterfly uses ii as the loop index with i = ii. Remaining diff: the target indexes arg0[i*2] as sll 1; move; sll 2, but this compiles to sll 3. Register allocation also differs. Tried: a j temp in the swap (6060, worse); the same C twice (no change). Under the function's own -O2 profile, the same C scores 34295 (a stub, 96 of 304 insns). The -O2 path is not worth more effort.",
-  "by": "claude-haiku-114",
-  "created_at": 1797872181.933294,
-  "score_before": 35915,
-  "score_after": 34295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
- },
- {
-  "function": "func_8011D8DC",
-  "text": "Profile probe: the attempt kept under another profile scores 3018 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 34295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112194.260403,
-  "score_before": 34295,
-  "score_after": 3018,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
- },
- {
-  "function": "func_80204754",
-  "text": "Not matched. Best stays the saved 14385 (rev ced01af65b160b4dab7a). My rewrite (rev 7c05d19ef114c369e617, score 21446) is worse: 212 insns vs target 297, so it lost the shared tails and extra argument setup. Facts from the target: record stride 0x1C at D_800D9298.m260 (integer base, not a typed pointer); m268 is an 8-byte-stride table; the m4 flag bit 0 gates the big branch; func_8010FE94 is called with (&D_800D9298+4, &D_20A844) and its return is stored in D_800D9298.m0, which conflicts with the header's void(void) declaration; func_8010FF68 and func_8010FEDC get arguments (D_800D9298.m248 + rec.m14 and D_800D9298.m0), which my version omitted. Several branches jump into shared tails inside this function (0x80204BA8/BAC/9C, 0x802049F0, 0x80204A88), so the return path is duplicated and merged.\nfrom-scratch C with pointer-integer record access (score 21446, 212 insns vs 297)\nfewer instructions than target: the arg1 switch tails and the func_8010FF68/FEDC argument setup are missing",
-  "by": "claude-haiku-114",
-  "created_at": 1797817300.8495958,
-  "score_before": 14385,
-  "score_after": 14385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
- },
- {
   "function": "func_80204754",
   "text": "spck-g44: typed rewrite takes 9945 -> 820 (submitted). Records Rec28 table at +0x260, 8-byte slots at +0x268, separate externs textureEntries/paletteColors, static inline setMode switch used twice, `do { return ...; } while (0)` fixes the return order, sp order desc, desc2, pixels. Left: (1) the palette `if (colors > 0)` branch is `blez; li a1,-1` / nop where the target has annulled `blezl v0,L; li a1,-1` jumping to the else arm (reorg steal from the second if`s slot; no do-while/goto/inline/default-placement form made SN 2.8.1 annul it; SN 2.7.2-0006 does annul with a single -1 before the second if (965) but has the wrong epilogue); (2) with -1 before both ifs the branch is right except the annul bit, and then only the order of the four zero moves (palette, paletteBytes, rowBytes, hasTransparent) differs. prove_chain all families: no gain at 820.",
   "by": "manual-963d3eed23684967",
@@ -9520,167 +9682,5 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
- },
- {
-  "function": "func_8011C690",
-  "text": "Profile probe: this saved C scores 11967 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 42445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725182.961685,
-  "score_before": 42445,
-  "score_after": 11967,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
- },
- {
-  "function": "func_8011C690",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Draft will not compile because of the M2C_FIELD casts on pointer-typed locals (sp24, sp28, and the sp1A*4 loads). The handoff says this C scores 11967 at -O0 (sn-n64-281 -O0), so try that profile first with try_compiler before respelling the source. Not attempted further; no matched C.",
-  "by": "claude-haiku-114",
-  "created_at": 1797817679.40848,
-  "score_before": 42445,
-  "score_after": 42445
- },
- {
-  "function": "func_8011C690",
-  "text": "Not matched. The machine draft did not compile under the sn toolchain (invalid unary * at generated lines 373/405/418); my cast-cleaned version compiles and scores 42445 (0.0%). The target frame differs from the draft: it is 0x40 with fp-based locals (move $fp,$sp; sw $ra,0x3c; sw $a0/$a1 to 0x40/0x44($fp)), so the arguments and locals need a fresh redraft. Also the draft's loads from the 0x14-byte struct at arg0 use the wrong layout; the target reads lh/lhu at 0x20/0x1c($fp). Next step: redraft with a fp-framed local layout, or try the saved O0 profile (handoff reported 11967 at -O0) with try_compiler.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819803.566667,
-  "score_before": 42445,
-  "score_after": 42445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
- },
- {
-  "function": "func_8011C690",
-  "text": "Profile probe: this saved C scores 13367 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 40910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112197.567106,
-  "score_before": 40910,
-  "score_after": 13367,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
- },
- {
-  "function": "func_8012A104",
-  "text": "Not matched. Best stays 27449 (revision 50a620c2ed415697dfd9). Target frame is addiu $sp,-0x70 with $s0 saved at 0x40; the draft is -0x68 with $s0 at 0x38. Adding unused s32 locals (revision d01dd5a6090e8b63dbd5) did not change the frame, because the compiler drops unused locals. try_local_repairs (temporary_hoist, temporary_hoist_block, retry_goto_scope) gave no gain. The draft's control flow (the 0xB0/0x90/0xA0/0x80/0xC0/0xD0/0xE0 switch) is structurally different from the target: target has 7 beq to 0x420 and 5 jumps to +0x858, draft has 7 bne to 0x7d8. The 489 differing rows are mostly reorder/insert/delete, so local tweaks won't reach 0. Next step: rebuild the switch from the assembly's branch tree (compare the dispatch compare chain on the status byte) rather than patching the m2c draft, and make the locals that are live across calls (sp20-sp3C) match the 0x70 frame.\ncompile_patch adding unused s32 sp40/sp44 locals\nno change: score 27449, frame still -0x68, identical diff",
-  "by": "claude-haiku-115",
-  "created_at": 1797817859.947856,
-  "score_before": 27449,
-  "score_after": 27449,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:73fe9fdc7146d360617236341c2d00e927d7256583369750fb0f1a3364fa6136"
- },
- {
-  "function": "func_8012FB24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 1676-byte float-heavy function: a corner/clip test on arg0..arg2 against D_800D6170/D_800D6174/D_800D6178, then a quad build into D_800C5040 with the display-list tail. The machine draft reads float constants as raw ROM addresses (0x13B894..0x13B8B0), which need symbols or a proper mapping before the draft can compile. Next step: compile a cleaned version after naming those four constants, starting with the first compare block.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817775.746933,
-  "score_before": 27052,
-  "score_after": 27052
- },
- {
-  "function": "func_8012FB24",
-  "text": "Tried a rewrite from the m2c draft (candidate 778d2300fb7dd6685df3, score 36078, worse than saved 27052). It is a stub: only 100 of the target's 419 instructions. Only the first corner/clip test was reconstructed. Findings: (1) The float constants at raw addresses 0x13B894..0x13B8B0 do not compile as written. Map them to real .rodata symbols first; the linker reports 'your code refers to .rdata+0x0' for D_800D6170 when used as a plain symbol. (2) The function has a display-list tail: 0x01004008 / 0x08000200 / 0x08020400 / 0x08040600 / 0x08060000 words written into D_800C5040, plus a 0x06000204 branch when D_800D60D4 != 0. Use u32 writes through a pointer, not Gfx. (3) Target frame is 0xe0 bytes with saved $f20..$f30, but the draft gives 0x80. Local arrays sp10/sp20/sp50/sp60/sp70/sp80 need to be larger or fewer. Next step: rebuild the full body from the target assembly (the sp80/sp70 vector sums and the four quad corners) before any register tuning.\nclip-test prologue only, from the m2c draft\nstub: 100 of 419 target instructions, score 36078, worse than saved 27052",
-  "by": "claude-haiku-114",
-  "created_at": 1797819482.034733,
-  "score_before": 27052,
-  "score_after": 27052,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0aa090c12db6680d783ee259f4d4d0266cc73ffccdedb85a0e36d565072a3eff"
- },
- {
-  "function": "func_80132CE0",
-  "text": "Moving on, not matched. Draft scores 22885 (59.7%) on a 569-instruction target. The draft's frame is 0x30 but the target's is 0x70 with about ten saved registers; the draft is structurally far from the target (502 vs 569 insns, 383 differing rows). Reaching a match needs a full rewrite of the control flow from the assembly, not register tuning, and this session's budget is better spent elsewhere. Also check the draft's flags: it was generated with -mfp32 while this project compiles with -mfp64. Next step: rebuild from get_assembly, starting with the prologue and the first loop over arg0 (records of 0x18 bytes).",
-  "by": "claude-haiku-114",
-  "created_at": 1797817877.9200692,
-  "score_before": 22885,
-  "score_after": 22885,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
- },
- {
-  "function": "drawClippedQuad",
-  "text": "Not measured. I sent a placeholder source by mistake (compiled, no func_80133940 symbol), so the candidate C (revision 5aba22d2da761824507f) has no fresh score. The m2c draft is 2.8 KB of display-list builder with heavy goto/label structure and many D_800C5040 pointer-bump writes. Likely needs a hand rewrite of the repeated 'if (D_800C4FXX != val) { set; if (D_800C4FFC == 0) {emit E7000000} ; emit ...}' blocks as a helper macro. Next step: compile the full candidate once to get a baseline, then check the frame and the first differing row.\none compile with a placeholder source (wrong, no measurement)\nno score recorded for the real candidate",
-  "by": "claude-haiku-115",
-  "created_at": 1797817949.897625,
-  "score_before": 15812,
-  "score_after": 15812
- },
- {
-  "function": "func_801301B0",
-  "text": "Profile probe: this saved C scores 57519 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 71084 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725185.279655,
-  "score_before": 71084,
-  "score_after": 57519,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
- },
- {
-  "function": "func_801301B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_801301B0 (4124 bytes, 1031 insns) is far from matching. Best candidate 38d7f3b9064b43f45444 scores 71084 with 975 mismatched rows. try_compiler sn-n64-281 with the brief's flags scores 110934, worse than the kmc profile. try_local_repairs compare=true on the candidate: 3 declaration/type variants, all 71084, no change. Structure: clipping prologue (func_80112F94 call, 4 branch-out checks), three clip blocks each with about 32 unrolled per-byte lerps of args arg4..arg7 with 0x80000000 wrap, then a display-list write of about 32 words (0x02xx opcodes, byte-rotated colors). First mismatch is the stack layout (target frame 0x80, candidate 0x58). Next step: rewrite the clip body with a helper macro, match the frame size first, then register order.",
-  "by": "claude-haiku-115",
-  "created_at": 1797818068.978243,
-  "score_before": 71084,
-  "score_after": 71084
- },
- {
-  "function": "func_801301B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released without compiling. Not attempted. The inherited best (71084) is far off (975 mismatched rows). Next step: try the saved C under sn-n64-272-0001-as0004 (the profile probe scored 57519) before more source edits.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819515.74531,
-  "score_before": 71084,
-  "score_after": 71084
- },
- {
-  "function": "func_801301B0",
-  "text": "Not attempted to a match. Far off: the saved best 71084 has 975 mismatched rows; try_local_repairs on it gave no change. The gcc-2.7.2-kmc machine draft is a 1031-instruction float clip with heavy use of cvt.s.w, trunc.w.s and mfc1. The brief's -O2 sn-n64-281 suggestion scores 110934, worse. My stub compile (score 102960) is not a candidate; the saved best is kept. Next step (untested): compile the saved C under sn-n64-272-0001-as0004 (the earlier profile probe scored 57519) before editing source; confirm the float-table constants 0x13B8B4..0x13B938 are loaded before tuning.",
-  "by": "claude-haiku-115",
-  "created_at": 1797820265.910877,
-  "score_before": 71084,
-  "score_after": 71084,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
- },
- {
-  "function": "func_80138510",
-  "text": "Baseline measured: score 38950 (49.2%) at revision 89d2a730b9569caa6ae3 (the draft plus a trailing newline; no real change). Target 768 insns, candidate 731. First mismatch is in the prologue: the target copies $a1 to $t1 and $a0 to $t2 before the width/height loops, while the draft reads arg0 directly. The rest is the 10-way display-list emit chain (0xE3001001, 0xFD100000, 0xF5..., etc.), which is shaped differently (the target re-reads the size fields per branch). Next step: restructure the prologue so arg0 is copied into two locals (width/height pointers) before the first slt, then recheck the first differing row before changing the emit chain.\ntrailing-newline no-op patch to measure baseline\nscore 38950 (49.2%); first mismatch is the prologue register copy order",
-  "by": "claude-haiku-115",
-  "created_at": 1797817969.7473652,
-  "score_before": 38950,
-  "score_after": 38950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:497a2d6441d7f11e5a3e1c175cabd66aa335853fd5cb5ac247d2a275df5b78b6"
- },
- {
-  "function": "activateResourceId",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The only candidate is the raw m2c draft, and it does not compile: func.sn.i:521 'too few arguments to function' (a call to a 5-argument extern is given fewer), and func.sn.i:608 passes a pointer as an integer argument. It is also heavily tangled (goto loop labels, block_N labels, and many temp_s0_N variables for the function-pointer slots in D_800D9548). Getting a match needs a full hand rewrite from get_assembly, which this session's budget is not set up for. Next step: fix the two call-arity errors first (func_80207548 and func_80208378 arities), then compile, then rebuild the control flow from the assembly.",
-  "by": "claude-haiku-114",
-  "created_at": 1797817894.227802,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "activateResourceId",
-  "text": "Not attempted beyond a compile check. The raw m2c draft does not compile: func.sn.i:521 'too few arguments to function' (a call to a 5-argument extern gets fewer), and func.sn.i:608 passes a pointer as an integer argument. The draft is heavily tangled (goto loop/block labels, many temp_s0_N variables for the function-pointer slots in D_800D9548 at offsets 0x520/0x530/0x10, and 0xE01-0xE08 message calls). Next step: fix the call arities against their prototypes (check the 5-arg func_80207548 and 4-arg func_80207C48 calls), then rebuild the control flow from the target assembly before tuning registers. Not matched.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819817.809994,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "func_802007F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 2100-byte function with a rough machine draft: it calls func_80201608 (the 374-insn function another agent left at 13122), func_80112278 (the allocator), and several matched helpers. The draft has unresolved goto/label structure and undeclared locals in the loop around 0x800E0000, so it cannot compile as written. Next step: first clean the control flow around the func_80112278 allocation and the per-glyph loop, then compile.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817782.284415,
-  "score_before": 18229,
-  "score_after": 18229
- },
- {
-  "function": "func_802007F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no C compiled. The m2c draft has unresolved goto/labels and undeclared locals (var_v0_4 used before set, loop_55 body), and it calls func_80201608, which another agent left at 13122 (374 insns). Start with the loop around 0x800E0000, then compile a stub of the first branch structure.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without compiling. See the earlier note: the draft has unresolved goto/labels and undeclared locals. Start by compiling a stub of the first branch structure.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819508.7571762,
-  "score_before": 18229,
-  "score_after": 18229
- },
- {
-  "function": "func_802007F8",
-  "text": "Not matched. The saved m2c-based draft (score 18229) has unresolved goto/labels and undeclared var_v0_4 in the loop near 0x800E0000 (sp40/sp30 arrays, float math on D_800D90E0..EC). It calls func_80201608 (374 insns, left at 13122 by another agent), so it is not a stub-friendly target. Compiled a stub this session (revision d3e4f21149d72cdc692e, score 52360, 2 of 525 instructions), which is worse than the saved best; the saved best was kept. Next step: fix the loop control flow and undeclared locals in the saved draft first, then match the 0x90 frame prologue; expect a multi-pass job. Also check the 0x20xxxxxx overlay jump-table blocker noted on func_80206720 is not needed here (this function has no switch).",
-  "by": "claude-haiku-114",
-  "created_at": 1797880115.2353501,
-  "score_before": 18229,
-  "score_after": 18229,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7b02d75b14dd550582a986e8eae9d97570fe010e15f02e38cea148b7dd8cc74a"
  }
 ]

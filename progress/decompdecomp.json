@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798581023.636976,
- "revision": 1482,
+ "saved_at": 1798581137.567779,
+ "revision": 1484,
  "title": "South Park: Chef's L",
  "platform": "n64",
  "game": {
@@ -4493,8 +4493,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16932968:2148680808": {
    "vram": 2148680808,
@@ -4627,8 +4626,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16930952:2148678792": {
    "function": "viSwapContext",
@@ -4953,8 +4951,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "15617032:2149617624": {
    "vram": 2149617624,
@@ -5136,8 +5133,7 @@
     "-O2",
     "-mno-split-addresses",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16956676:2148704516": {
    "vram": 2148704516,
@@ -5149,8 +5145,7 @@
     "-O2",
     "-mno-split-addresses",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16880624:2148628464": {
    "vram": 2148628464,
@@ -5880,8 +5875,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16961776:2148709616": {
    "vram": 2148709616,
@@ -5941,8 +5935,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "16811284:2148559124": {
    "vram": 2148559124,
@@ -7013,24 +7006,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
-  },
-  "16988828:2148736668": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "loadGlyphTexture",
-   "vram": 2148736668
+   ]
   },
   "16905436:2148653276": {
    "vram": 2148653276,
@@ -7042,24 +7018,7 @@
     "-O0",
     "-mno-split-addresses",
     "-mfp32"
-   ],
-   "timeout": 20
-  },
-  "15598468:2149599060": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80204754",
-   "vram": 2149599060
+   ]
   },
   "16900752:2148648592": {
    "vram": 2148648592,
@@ -7074,24 +7033,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
-  },
-  "17015056:2148762896": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80138510",
-   "vram": 2148762896
+   ]
   },
   "15614388:2149614980": {
    "vram": 2149614980,
@@ -7106,8 +7048,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -7125,6 +7066,8 @@
   "local_source_1073741824005": "common_local_source_1073741824005.h",
   "local_source_1073741824069": "common_local_source_1073741824069.h",
   "local_source_1073741824070": "common_local_source_1073741824070.h",
+  "local_source_1073741824071": "common_local_source_1073741824071.h",
+  "local_source_1073741824072": "common_local_source_1073741824072.h",
   "local_source_1073741824073": "common_local_source_1073741824073.h",
   "local_source_1073741824077": "common_local_source_1073741824077.h",
   "local_source_1073741824078": "common_local_source_1073741824078.h",
@@ -7152,6 +7095,7 @@
   "local_source_1073741824158": "common_local_source_1073741824158.h",
   "local_source_1073741824160": "common_local_source_1073741824160.h",
   "local_source_1073741824164": "common_local_source_1073741824164.h",
+  "local_source_1073741824176": "common_local_source_1073741824176.h",
   "local_source_1073741824181": "common_local_source_1073741824181.h",
   "local_source_1073741824182": "common_local_source_1073741824182.h",
   "local_source_1073741824185": "common_local_source_1073741824185.h",
@@ -7255,12 +7199,14 @@
   "local_source_1073741824771": "common_local_source_1073741824771.h",
   "local_source_1073741824774": "common_local_source_1073741824774.h",
   "local_source_1073741824775": "common_local_source_1073741824775.h",
+  "local_source_1073741824776": "common_local_source_1073741824776.h",
   "local_source_1073741824777": "common_local_source_1073741824777.h",
   "local_source_1073741824779": "common_local_source_1073741824779.h",
   "local_source_1073741824780": "common_local_source_1073741824780.h",
   "local_source_1073741824781": "common_local_source_1073741824781.h",
   "local_source_1073741824782": "common_local_source_1073741824782.h",
   "local_source_1073741824783": "common_local_source_1073741824783.h",
+  "local_source_1073741824785": "common_local_source_1073741824785.h",
   "local_source_1073741824786": "common_local_source_1073741824786.h",
   "local_source_1073741824787": "common_local_source_1073741824787.h",
   "local_source_1073741824788": "common_local_source_1073741824788.h",
@@ -7286,7 +7232,9 @@
   "local_source_1073741824957": "common_local_source_1073741824957.h",
   "local_source_1073741824968": "common_local_source_1073741824968.h",
   "local_source_1073741824984": "common_local_source_1073741824984.h",
+  "local_source_1073741824987": "common_local_source_1073741824987.h",
   "local_source_1073741824992": "common_local_source_1073741824992.h",
+  "local_source_1073741824995": "common_local_source_1073741824995.h",
   "local_source_1073741824999": "common_local_source_1073741824999.h",
   "local_source_1073741825008": "common_local_source_1073741825008.h",
   "local_source_1073741825016": "common_local_source_1073741825016.h",
@@ -7300,6 +7248,7 @@
   "local_source_1073741825072": "common_local_source_1073741825072.h",
   "local_source_1073741825078": "common_local_source_1073741825078.h",
   "local_source_1073741825081": "common_local_source_1073741825081.h",
+  "local_source_1073741825103": "common_local_source_1073741825103.h",
   "local_source_1073741825118": "common_local_source_1073741825118.h",
   "local_source_1073741825120": "common_local_source_1073741825120.h",
   "local_source_1073741825122": "common_local_source_1073741825122.h",
@@ -7320,18 +7269,7 @@
   "local_source_1073741825221": "common_local_source_1073741825221.h",
   "local_source_1073741825229": "common_local_source_1073741825229.h",
   "local_source_1073741825232": "common_local_source_1073741825232.h",
-  "local_source_1073741825235": "common_local_source_1073741825235.h",
-  "local_source_1073741824987": "common_local_source_1073741824987.h",
-  "local_source_1073741824072": "common_local_source_1073741824072.h",
-  "code_801311CC": "common_code_801311CC.h",
-  "local_source_1073741824785": "common_local_source_1073741824785.h",
-  "code_80200000": "common_code_80200000.h",
-  "local_source_1073741824776": "common_local_source_1073741824776.h",
-  "local_source_1073741824995": "common_local_source_1073741824995.h",
-  "code_80100400_1031724": "common_code_80100400_1031724.h",
-  "local_source_1073741825103": "common_local_source_1073741825103.h",
-  "local_source_1073741824176": "common_local_source_1073741824176.h",
-  "local_source_1073741824071": "common_local_source_1073741824071.h"
+  "local_source_1073741825235": "common_local_source_1073741825235.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -11281,8 +11219,8 @@
   },
   "func_8012ED30": {
    "vram": 2148724016,
-   "best_score": 22280,
-   "best_by": "autopilot"
+   "best_score": 2675,
+   "best_by": "manual-f55ba5f415a54c01"
   },
   "initFileSystem": {
    "vram": 2148725292,
@@ -11441,8 +11379,8 @@
   },
   "func_80134448": {
    "vram": 2148746312,
-   "best_score": 51584,
-   "best_by": "autopilot"
+   "matched_by": "manual-ee4b16b62fd84a60",
+   "readable": false
   },
   "copyDisplayMatrix": {
    "vram": 2148749544,
@@ -11526,8 +11464,8 @@
   },
   "spriteEmitRenderState": {
    "vram": 2148752156,
-   "best_score": 17440,
-   "best_by": "autopilot"
+   "matched_by": "manual-04b96eadeb78476a",
+   "readable": false
   },
   "spriteStep": {
    "vram": 2148754736,
@@ -13032,12 +12970,14 @@
   "func_8011BD48": "local_source_1073741824771",
   "func_8011C260": "local_source_1073741824774",
   "copyElemValues": "local_source_1073741824775",
+  "func_8011C690": "local_source_1073741824776",
   "func_8011CC48": "local_source_1073741824777",
   "func_8011CFC4": "local_source_1073741824779",
   "bitReversePermute": "local_source_1073741824780",
   "initFftContext": "local_source_1073741824781",
   "func_8011D4BC": "local_source_1073741824782",
   "copyFloatPairTable": "local_source_1073741824783",
+  "func_8011D8DC": "local_source_1073741824785",
   "fftTransform": "local_source_1073741824786",
   "roundClampToS16": "local_source_1073741824787",
   "func_8011DEF4": "local_source_1073741824788",
@@ -13064,8 +13004,10 @@
   "seqTicksToMicros": "local_source_1073741824968",
   "initSoundPlayer": "local_source_1073741825232",
   "func_80128740": "local_source_1073741824984",
+  "func_80128DBC": "local_source_1073741824987",
   "initSynthPlayer": "local_source_1073741825235",
   "func_80129A24": "local_source_1073741824992",
+  "func_8012A104": "local_source_1073741824995",
   "eventQueueFindActive": "local_source_1073741824999",
   "resetInstChan": "local_source_1073741825008",
   "scaleTicksByTempo": "local_source_1073741825016",
@@ -13079,6 +13021,7 @@
   "semaphorePost": "local_source_1073741825072",
   "startWorkerThread": "local_source_1073741825078",
   "queueDmaRequest": "local_source_1073741825081",
+  "func_801301B0": "local_source_1073741825103",
   "drawLetter": "local_source_1073741825118",
   "setGfxRecordParams": "local_source_1073741825120",
   "initDrawParams": "local_source_1073741825122",
@@ -13099,6 +13042,8 @@
   "bootThreadEntry": "local_source_1073741825221",
   "drawGlyphNode": "local_source_1073741824069",
   "func_802004C8": "local_source_1073741824070",
+  "func_802007F8": "local_source_1073741824071",
+  "func_8020102C": "local_source_1073741824072",
   "calcNodeRect": "local_source_1073741824073",
   "setNodeFlagBit8": "local_source_1073741824077",
   "setRecordFlagBit1": "local_source_1073741824078",
@@ -13126,6 +13071,7 @@
   "func_80206588": "local_source_1073741824158",
   "func_80206B4C": "local_source_1073741824160",
   "initMsgState": "local_source_1073741824164",
+  "activateResourceId": "local_source_1073741824176",
   "setResourceCallback": "local_source_1073741824181",
   "setResourceActive": "local_source_1073741824182",
   "layerSetNodeValue": "local_source_1073741824185",
@@ -14829,7 +14775,7 @@
    "name": ".L8010DC6C",
    "vram": 2148588652,
    "size": 4,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_8010DC70",
@@ -29261,7 +29207,7 @@
   },
   {
    "address": 2148290624,
-   "type": "Gfx_ *",
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -29971,7 +29917,7 @@
   },
   {
    "address": 2148372736,
-   "type": "Rec_func_80209AF0_D_8006EF78",
+   "type": "Rect",
    "source": "match"
   },
   {
@@ -29991,17 +29937,17 @@
   },
   {
    "address": 2148373144,
-   "type": "OvState",
+   "type": "Glob",
    "source": "match"
   },
   {
    "address": 2148373752,
-   "type": "s32",
+   "type": "Rec28 *",
    "source": "match"
   },
   {
    "address": 2148373756,
-   "type": "s32",
+   "type": "u32 *",
    "source": "match"
   },
   {
@@ -31030,7 +30976,7 @@
    "name": "osCreateThread",
    "vram": 2148574848,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31074,7 +31020,7 @@
    "vram": 2148576692,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31149,7 +31095,7 @@
    "name": "osDestroyThread",
    "vram": 2148577440,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31182,7 +31128,7 @@
    "name": "func_8010B170",
    "vram": 2148577648,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31322,7 +31268,7 @@
    "name": "func_8010B4F0",
    "vram": 2148578544,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31351,7 +31297,7 @@
    "name": "func_8010B9FC",
    "vram": 2148579836,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31380,7 +31326,7 @@
    "name": "func_8010BACC",
    "vram": 2148580044,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31413,7 +31359,7 @@
    "name": "func_8010BB80",
    "vram": 2148580224,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31438,7 +31384,7 @@
    "name": "func_8010BD50",
    "vram": 2148580688,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31463,7 +31409,7 @@
    "name": "osPiStartDma",
    "vram": 2148580944,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31496,7 +31442,7 @@
    "name": "osJamMesg",
    "vram": 2148581120,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31529,7 +31475,7 @@
    "name": "osPiGetCmdQueue",
    "vram": 2148581440,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31562,7 +31508,7 @@
    "name": "func_8010C060",
    "vram": 2148581472,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31595,7 +31541,7 @@
    "name": "func_8010C1F0",
    "vram": 2148581872,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31625,7 +31571,7 @@
    "name": "func_8010CB60",
    "vram": 2148584288,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31650,7 +31596,7 @@
    "name": "osRecvMesg",
    "vram": 2148584448,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31683,7 +31629,7 @@
    "name": "__osResetGlobalIntMask",
    "vram": 2148584752,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31716,7 +31662,7 @@
    "name": "osSendMesg",
    "vram": 2148584832,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31749,7 +31695,7 @@
    "name": "osSetEventMesg",
    "vram": 2148585136,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31801,7 +31747,7 @@
    "name": "__osSetGlobalIntMask",
    "vram": 2148585248,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31862,7 +31808,7 @@
    "name": "osSetThreadPri",
    "vram": 2148585488,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31895,7 +31841,7 @@
    "name": "osStartThread",
    "vram": 2148585984,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31928,7 +31874,7 @@
    "name": "func_8010D320",
    "vram": 2148586272,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -31961,7 +31907,7 @@
    "name": "osVirtualToPhysical",
    "vram": 2148586336,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32040,7 +31986,7 @@
    "name": "func_8010D500",
    "vram": 2148586752,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32155,6 +32101,18 @@
    "asm_code": "you set it aside: agent proposal (manual-621201c3ff124993), applied by manual-621201c3ff124993: Exception-handler glue: lui v0 / addiu v0,0x1097AC; j func_8010DC70; nop. It tail-jumps with no frame into the shared eret epilogue func_8010DC70 (mfc0 EPC, mtc0 EPC, ld at,0x328(k0), eret), which only runs inside the handler func_8010D740 with k0 set. Neighbours func_8010DC34, func_8010DC40, func_8010DC70, func_8010DC8C and func_8010D740 are all filed as hand-written assembly. SDK identity not recognised: the handler saves into the game own D_800CBD58 block. Compilers used here emit no sibling calls."
   },
   {
+   "name": ".L8010DC6C",
+   "vram": 2148588652,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-6fa756f4b04c4e8c), applied by manual-6fa756f4b04c4e8c: One instruction, ld $v0, 0x330($k0), at 0x8010DC6C: the shared return label inside the exception handler of the SN Systems debugger stub, not a function. func_8010D740 saves $v0 there (sd $v0, 0x330($k0), 0x8010D74C) and $at at 0x328($k0); it is reached only by branches from the same handler (0x8010DB38 bnez, 0x8010DB74 beqz, 0x8010DBC0 bgez $zero, and j from 0x8010DC38) and falls through to func_8010DC70, which adds 4 to EPC, restores $at from 0x328($k0) and does eret. The handler polls the debugger link through PI status 0xA4600010 and 0xB1FFFFD8/0xB1FFFFF0 and dispatches break codes 0x400-0x408 (SN's host calls) through the table at 0x8010DB0C. $k0 is read without being set and there is no return, so no C makes it. All its neighbours in the handler (func_8010D740, func_8010DC34, func_8010DC5C, func_8010DC70, func_8010DC8C) are already set aside. Not ruled out: the exact library file name; identity is from behaviour, not from a digest.",
+     "t": 1798580249.670325
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-6fa756f4b04c4e8c), applied by manual-6fa756f4b04c4e8c: One instruction, ld $v0, 0x330($k0), at 0x8010DC6C: the shared return label inside the exception handler of the SN Systems debugger stub, not a function. func_8010D740 saves $v0 there (sd $v0, 0x330($k0), 0x8010D74C) and $at at 0x328($k0); it is reached only by branches from the same handler (0x8010DB38 bnez, 0x8010DB74 beqz, 0x8010DBC0 bgez $zero, and j from 0x8010DC38) and falls through to func_8010DC70, which adds 4 to EPC, restores $at from 0x328($k0) and does eret. The handler polls the debugger link through PI status 0xA4600010 and 0xB1FFFFD8/0xB1FFFFF0 and dispatches break codes 0x400-0x408 (SN's host calls) through the table at 0x8010DB0C. $k0 is read without being set and there is no return, so no C makes it. All its neighbours in the handler (func_8010D740, func_8010DC34, func_8010DC5C, func_8010DC70, func_8010DC8C) are already set aside. Not ruled out: the exact library file name; identity is from behaviour, not from a digest."
+  },
+  {
    "name": "func_8010DC70",
    "vram": 2148588656,
    "asm_code": "uses coprocessor 0 (the system's: mfc0, mtc0, rfe, eret): no C compiler emits it"
@@ -32180,7 +32138,7 @@
     "from_c": true,
     "linked_exact": true,
     "evidence": "libgcc 64-bit division helper (libgcc2.c __udivmoddi4 inlined): the whole body matches a known build with exactly its fourteen relocations; runtime library code, excluded from C matching by the library setting.",
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
@@ -32193,7 +32151,7 @@
    "name": "osGetTime",
    "vram": 2148598024,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32249,7 +32207,7 @@
    "name": "__osTimerServicesInit",
    "vram": 2148598184,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32278,7 +32236,7 @@
    "name": "__osTimerInterrupt",
    "vram": 2148598268,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32304,7 +32262,7 @@
    "name": "__osSetTimerIntr",
    "vram": 2148598584,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32333,7 +32291,7 @@
    "name": "__osInsertTimer",
    "vram": 2148598680,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32504,7 +32462,7 @@
    "name": "alSndpPlay",
    "vram": 2148631104,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32537,7 +32495,7 @@
    "name": "alEvtqFlush",
    "vram": 2148631744,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32618,7 +32576,7 @@
    "name": "alSndpStop",
    "vram": 2148632280,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32651,7 +32609,7 @@
    "name": "alSndpSetPitch",
    "vram": 2148632392,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32684,7 +32642,7 @@
    "name": "alSndpSetVol",
    "vram": 2148632512,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32717,7 +32675,7 @@
    "name": "alSndpSetPan",
    "vram": 2148632592,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32750,7 +32708,7 @@
    "name": "__allocParam",
    "vram": 2148633832,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32783,7 +32741,7 @@
    "name": "_collectPVoices",
    "vram": 2148633900,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32816,7 +32774,7 @@
    "name": "_freePVoice",
    "vram": 2148633984,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32849,7 +32807,7 @@
    "name": "_n_timeToSamples",
    "vram": 2148634116,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32874,7 +32832,7 @@
    "name": "alAuxBusNew",
    "vram": 2148635996,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32907,7 +32865,7 @@
    "name": "alMainBusNew",
    "vram": 2148636088,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32940,7 +32898,7 @@
    "name": "alSaveNew",
    "vram": 2148636180,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32973,7 +32931,7 @@
    "name": "osContStartQuery",
    "vram": 2148664024,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33006,7 +32964,7 @@
    "name": "osContGetQuery",
    "vram": 2148664152,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33039,7 +32997,7 @@
    "name": "osContStartReadData",
    "vram": 2148664184,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33064,7 +33022,7 @@
    "name": "osContGetReadData",
    "vram": 2148664320,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33097,7 +33055,7 @@
    "name": "__osPackReadData",
    "vram": 2148664476,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33122,7 +33080,7 @@
    "name": "osContInit",
    "vram": 2148664664,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33147,7 +33105,7 @@
    "name": "__osPackRequestData",
    "vram": 2148665256,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33172,7 +33130,7 @@
    "name": "osMotorInit",
    "vram": 2148666344,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33197,7 +33155,7 @@
    "name": "__osContRamRead",
    "vram": 2148667576,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33230,7 +33188,7 @@
    "name": "__osPackRamReadData",
    "vram": 2148668140,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33255,7 +33213,7 @@
    "name": "__osContRamWrite",
    "vram": 2148668552,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33288,7 +33246,7 @@
    "name": "__osPackRamWriteData",
    "vram": 2148669096,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33361,7 +33319,7 @@
    "name": "__osPfsGetStatus",
    "vram": 2148669688,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33386,7 +33344,7 @@
    "name": "__osPfsRequestOneChannel",
    "vram": 2148669912,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33411,7 +33369,7 @@
    "name": "__osPfsGetOneChannelData",
    "vram": 2148670056,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33436,7 +33394,7 @@
    "name": "osPfsIsPlug",
    "vram": 2148670184,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33465,7 +33423,7 @@
    "name": "__osPfsRequestData",
    "vram": 2148670564,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33490,7 +33448,7 @@
    "name": "osSetTimer",
    "vram": 2148670920,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33523,7 +33481,7 @@
    "name": "__osSiRawStartDma",
    "vram": 2148671320,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33595,7 +33553,7 @@
    "name": "osDpSetNextBuffer",
    "vram": 2148676120,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33620,7 +33578,7 @@
    "name": "osSpTaskLoad",
    "vram": 2148676328,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33645,7 +33603,7 @@
    "name": "osSpTaskStartGo",
    "vram": 2148676852,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33701,7 +33659,7 @@
    "name": "__osSpRawStartDma",
    "vram": 2148677736,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33726,7 +33684,7 @@
    "name": "__osSpSetPc",
    "vram": 2148677992,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33751,7 +33709,7 @@
    "name": "osSpTaskYielded",
    "vram": 2148678088,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33784,7 +33742,7 @@
    "name": "osViBlack",
    "vram": 2148678184,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33817,7 +33775,7 @@
    "name": "__osViInit",
    "vram": 2148678280,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33842,7 +33800,7 @@
    "name": "osViSetEvent",
    "vram": 2148678616,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33875,7 +33833,7 @@
    "name": "osViSwapBuffer",
    "vram": 2148678712,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33931,7 +33889,7 @@
    "name": "alHeapInit",
    "vram": 2148694832,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33964,7 +33922,7 @@
    "name": "__readVarLen",
    "vram": 2148697048,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33997,7 +33955,7 @@
    "name": "__CSPRepostEvent",
    "vram": 2148702172,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34030,7 +33988,7 @@
    "name": "__mapVoice",
    "vram": 2148706800,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34087,7 +34045,7 @@
    "name": "alSndpDelete",
    "vram": 2148712176,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34120,7 +34078,7 @@
    "name": "alSndpSetFXMix",
    "vram": 2148712216,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34153,7 +34111,7 @@
    "name": "alSynAddPlayer",
    "vram": 2148712296,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34186,7 +34144,7 @@
    "name": "alSynFreeVoice",
    "vram": 2148712528,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34219,7 +34177,7 @@
    "name": "alSynStopVoice",
    "vram": 2148713176,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34252,7 +34210,7 @@
    "name": "osViSetMode",
    "vram": 2148762072,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34285,7 +34243,7 @@
    "name": "osViSetSpecialFeatures",
    "vram": 2148762152,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34396,7 +34354,7 @@
    "name": "osCreateViManager",
    "vram": 2148769144,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34470,7 +34428,7 @@
    "name": "osAiSetFrequency",
    "vram": 2150632032,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34503,7 +34461,7 @@
    "name": "func_80300B90",
    "vram": 2150632336,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34562,7 +34520,7 @@
    "vram": 2150634660,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34637,7 +34595,7 @@
    "name": "func_80301790",
    "vram": 2150635408,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34762,7 +34720,7 @@
    "name": "func_80301930",
    "vram": 2150635824,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34791,7 +34749,7 @@
    "name": "func_80301E3C",
    "vram": 2150637116,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34820,7 +34778,7 @@
    "name": "func_80301F0C",
    "vram": 2150637324,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34853,7 +34811,7 @@
    "name": "func_80301FC0",
    "vram": 2150637504,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34878,7 +34836,7 @@
    "name": "func_80302190",
    "vram": 2150637968,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34903,7 +34861,7 @@
    "name": "func_80302290",
    "vram": 2150638224,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34936,7 +34894,7 @@
    "name": "func_80302420",
    "vram": 2150638624,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34961,7 +34919,7 @@
    "name": "func_80302530",
    "vram": 2150638896,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34994,7 +34952,7 @@
    "name": "__osDevMgrMain",
    "vram": 2150639104,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35023,7 +34981,7 @@
    "name": "func_80302E90",
    "vram": 2150641296,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35048,7 +35006,7 @@
    "name": "piQueueReceive",
    "vram": 2150641456,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35081,7 +35039,7 @@
    "name": "func_80303060",
    "vram": 2150641760,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35114,7 +35072,7 @@
    "name": "piQueueSend",
    "vram": 2150641840,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35147,7 +35105,7 @@
    "name": "func_803031E0",
    "vram": 2150642144,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35199,7 +35157,7 @@
    "name": "func_80303250",
    "vram": 2150642256,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35233,7 +35191,7 @@
    "vram": 2150642320,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35280,7 +35238,7 @@
    "name": "func_80303340",
    "vram": 2150642496,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35313,7 +35271,7 @@
    "name": "func_80303530",
    "vram": 2150642992,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35346,7 +35304,7 @@
    "name": "func_80303650",
    "vram": 2150643280,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35379,7 +35337,7 @@
    "name": "func_80303690",
    "vram": 2150643344,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35458,7 +35416,7 @@
    "name": "func_80303830",
    "vram": 2150643760,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -35503,7 +35461,7 @@
     "from_c": true,
     "linked_exact": true,
     "evidence": "libgcc 64-bit division helper (libgcc2.c __udivmoddi4 inlined): the whole body matches a known build with exactly its fourteen relocations; runtime library code, excluded from C matching by the library setting.",
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
@@ -35511,6 +35469,46 @@
     "at": 1797893399.856027
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
+  }
+ ],
+ "needs_inline_asm": [
+  {
+   "name": "func_80139B30",
+   "vram": 2148768560,
+   "evidence": {
+    "target": "c796591defbbb135",
+    "insns": 4,
+    "attempt": "extern void __osDisableInt(void);\nextern void osViBlack(s32);\n\nvoid func_80139B30(void) {\n    s32 i;\n    s32 *src;\n    s32 *dst;\n    volatile u32 *status;\n\n    for (i = 0; i < 1000000; i++) {\n        osViBlack(1);\n    }\n    __osDisableInt();\n    src = (s32 *)0xB0001000;\n    dst = (s32 *)0x80300000;\n    status = (volatile u32 *)0xA4600010;\n    for (i = 0; i < 0x4000; i++) {\n        while (*status & 3) {\n        }\n        *dst++ = *src++;\n    }\n    ((void (*)(void))0x80300000)();\n}\n",
+    "score": 560,
+    "groups": [
+     {
+      "at": [
+       2148768684,
+       2148768688,
+       2148768692,
+       2148768696
+      ],
+      "text": [
+       "lui $a0, 0x8030",
+       "jalr $a0",
+       "nop",
+       "nop"
+      ],
+      "runs": [
+       4
+      ],
+      "reason": "never_emitted",
+      "why": "Jump to the program just copied to 0x80300000: lui $a0,0x8030; jalr $a0; nop; nop. SN GCC 2.8.1, the SN 2.7.2 builds and KMC GCC print a call through a constant as lui $at; jalr $at with one delay nop, and a call through a pointer with one nop in every one of 14 plain C spellings. The second nop after the jalr delay slot is a written nop: the assembler already filled the slot. No function matched in C in this game has jalr followed by two nops. Everything else links to the same bytes.",
+      "forms": [
+       "jalr R; nop; nop"
+      ]
+     }
+    ],
+    "agent": "manual-6fa756f4b04c4e8c",
+    "model": "manual-6fa756f4b04c4e8c",
+    "t": 1798580190.923764,
+    "notes": "Reads as la $4,0x80300000; jalr $4; nop."
+   }
   }
  ],
  "recovered": [

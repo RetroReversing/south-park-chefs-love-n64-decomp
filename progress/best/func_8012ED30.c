@@ -1,245 +1,197 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 romAddr;
+    u32 size;
+    s32 pos;
+    u16 *chunkSizes;
+    u32 packedSize;
+    u16 chunkSize;
+    u8 pad16[2];
+    u8 method;
+    u8 pad19[3];
+    s32 curChunk;
+    u8 *buffer;
+} DataStream;
 
-void freeAllocation(s32); /* matched callee */
-s32 copyChunk(s32, s32, s32); /* matched callee */
-s32 allocFromPool(u16, M2C_UNK *, M2C_UNK);         /* extern */
-M2C_UNK bindPageRange(void *, s32);                 /* extern */
-s32 requestLoaderBuffer(u32, M2C_UNK);                    /* extern */
-M2C_UNK freePageAllocation(s32);                         /* extern */
-M2C_UNK sendRequestAndWait(s32, s32, u16);               /* extern */
-M2C_UNK unpackByMethod(s32, s32, u16, u16, s32);     /* extern */
-extern M2C_UNK D_13B798;
+void freeAllocation(s32);
+s32 copyChunk(s32, s32, s32);
+s32 allocFromPool(s32, void *, s32);
+void bindPageRange(void *, u32);
+s32 requestLoaderBuffer(s32, s32);
+void freePageAllocation(s32);
+void sendRequestAndWait(s32, s32, s32);
+void unpackByMethod(s32, s32, s32, s32, s32);
+extern u8 D_13B798[];
 
-s32 func_8012ED30(void *arg0, s32 arg1, s32 arg2) {
-    s32 sp18;
-    s32 temp_a0;
-    s32 temp_fp;
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v1_4;
-    s32 var_a2;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s2_2;
-    s32 var_s2_3;
-    s32 var_s3;
-    s32 var_s3_2;
-    s32 var_s4;
-    s32 var_s4_2;
-    s32 var_s5;
-    s32 var_s6;
-    s32 var_s6_2;
-    s32 var_s7;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 *var_s2;
-    u16 temp_a0_2;
-    u16 temp_a3;
-    u16 temp_s0;
-    u16 temp_s0_3;
-    u16 temp_v1_3;
-    u32 temp_a0_3;
-    u32 temp_a0_4;
-    u32 temp_s0_2;
-    u32 temp_v1;
-    u32 temp_v1_5;
-    u8 temp_v1_2;
+static inline void readRawData(s32 romAddr, u8 *dst, s32 len) {
+    s32 remaining;
+    s32 lead;
+    u8 *buf;
 
-    var_s7 = arg1;
-    var_s5 = arg2;
-    sp18 = var_s5;
-    if ((var_s5 == 0) || ((temp_a0 = M2C_FIELD(arg0, s32 *, 8), temp_v1 = M2C_FIELD(arg0, u32 *, 4), ((temp_v1 < (u32) (sp18 + temp_a0)) != 0)) && (var_s5 = temp_v1 - temp_a0, (var_s5 <= 0)))) {
+    remaining = len;
+    buf = 0;
+    lead = 0;
+    if (romAddr & 1) {
+        romAddr--;
+        lead = 1;
+    }
+    while (remaining > 0) {
+        s32 chunk = remaining;
+
+        if (chunk > 0x800) {
+            chunk = 0x800;
+        }
+        if (!((s32) dst & 7) && !lead && !(chunk & 1)) {
+            sendRequestAndWait(romAddr, (s32) dst, chunk);
+            romAddr += chunk;
+        } else {
+            s32 n;
+
+            if (buf == 0) {
+                buf = (u8 *) allocFromPool(0x800, D_13B798, 0);
+            }
+            sendRequestAndWait(romAddr, (s32) buf, (chunk + 1) & ~1);
+            n = chunk - lead;
+            if (remaining < n) {
+                n = remaining;
+            }
+            copyChunk((s32) dst, (s32) (buf + lead), n);
+            romAddr += chunk;
+        }
+        remaining -= chunk - lead;
+        dst += chunk - lead;
+        lead = 0;
+    }
+    if (buf != 0) {
+        freeAllocation((s32) buf);
+    }
+}
+
+s32 func_8012ED30(DataStream *stream, u8 *dst, s32 len) {
+    s32 total = len;
+    s32 romAddr;
+
+    if (len == 0) {
         return 0;
     }
-    var_s6 = M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8);
-    temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x18);
-    if (temp_v1_2 != 3) {
-        if ((s32) temp_v1_2 >= 4) {
-            if (temp_v1_2 != 4) {
-                if ((s32) temp_v1_2 < 0x83) {
-                    if ((s32) temp_v1_2 < 0x81) {
-
-                    }
- else {
-                        temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-                        temp_v1_3 = M2C_FIELD(arg0, u16 *, 0x14);
-                        var_s6_2 = temp_v0 / (s32) temp_v1_3;
-                        var_s4 = temp_v0 % (s32) temp_v1_3;
-                        temp_v1_4 = temp_v1_3 - var_s4;
-                        if (var_s6_2 == M2C_FIELD(arg0, u32 *, 0x1C)) {
-                            var_s0 = var_s5;
-                            if (temp_v1_4 < var_s5) {
-                                var_s0 = temp_v1_4;
-                            }
-                            var_s6_2 += 1;
-                            copyChunk(var_s7, M2C_FIELD(arg0, s32 *, 0x20) + var_s4, var_s0);
-                            var_s5 -= var_s0;
-                            var_s7 += var_s0;
-                            var_s4 = 0;
-                            M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + var_s0);
-                        }
-                        if (var_s5 != 0) {
-                            var_v1 = 0;
-                            var_s3 = M2C_FIELD(arg0, s32 *, 0);
-                            var_s2 = M2C_FIELD(arg0, u16 **, 0xC);
-                            temp_fp = allocFromPool(M2C_FIELD(arg0, u16 *, 0x14), &D_13B798, 0);
-                            if (var_s6_2 > 0) {
-                                do {
-                                    var_v1 += 1;
-                                    var_s3 += (*var_s2 + 1) & ~1;
-                                    var_s2 += 1;
-                                } while (var_v1 < var_s6_2);
-                            }
-                            if (var_s5 != 0) {
-                                do {
-                                    temp_s0 = (*var_s2 + 1) & 0xFFFE;
-                                    sendRequestAndWait(var_s3, temp_fp, temp_s0);
-                                    temp_a3 = M2C_FIELD(arg0, u16 *, 0x14);
-                                    var_s3 += temp_s0;
-                                    if (var_s5 >= (s32) temp_a3) {
-                                        var_v1_2 = temp_a3 - var_s4;
-                                        if (var_s4 == 0) {
-                                            unpackByMethod(temp_fp, var_s7, *var_s2, temp_a3, M2C_FIELD(arg0, u8 *, 0x18) & 0x7F);
-                                            temp_a0_2 = M2C_FIELD(arg0, u16 *, 0x14);
-                                            var_s7 += temp_a0_2;
-                                            var_s5 -= temp_a0_2;
-                                            M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + temp_a0_2);
-                                        }
- else {
-                                            goto block_57;
-                                        }
-                                    }
- else {
-                                        var_v1_2 = temp_a3 - var_s4;
-block_57:
-                                        var_s0_2 = var_s5;
-                                        if (var_v1_2 < var_s5) {
-                                            var_s0_2 = var_v1_2;
-                                        }
-                                        unpackByMethod(temp_fp, M2C_FIELD(arg0, s32 *, 0x20), *var_s2, temp_a3, M2C_FIELD(arg0, u8 *, 0x18) & 0x7F);
-                                        copyChunk(var_s7, M2C_FIELD(arg0, s32 *, 0x20) + var_s4, var_s0_2);
-                                        temp_v1_5 = (u32) M2C_FIELD(arg0, s32 *, 8) / (u16) M2C_FIELD(arg0, u16 *, 0x14);
-                                        var_s7 += var_s0_2;
-
-                                        var_s4 = 0;
-                                        M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + var_s0_2);
-                                        M2C_FIELD(arg0, u32 *, 0x1C) = temp_v1_5;
-                                    }
-                                    var_s2 += 1;
-                                } while (var_s5 != 0);
-                            }
-                            freeAllocation(temp_fp);
-                        }
-                    }
-                }
-            }
- else {
-                copyChunk(var_s7, var_s6, var_s5);
-            }
-        }
- else {
-            var_s4_2 = 0;
-            if (temp_v1_2 != 0) {
-                if ((s32) temp_v1_2 >= 0) {
-                    temp_a0_3 = M2C_FIELD(arg0, u32 *, 0x10);
-                    temp_s3 = temp_a0_3 >= 0x2000U;
-                    if (temp_s3 != 0) {
-                        var_s2_2 = requestLoaderBuffer(temp_a0_3, 0);
-                        temp_s0_2 = M2C_FIELD(arg0, u32 *, 4);
-                        M2C_FIELD(arg0, u32 *, 4) = (u32) M2C_FIELD(arg0, u32 *, 0x10);
-                        bindPageRange(arg0, var_s2_2);
-                        M2C_FIELD(arg0, u32 *, 4) = temp_s0_2;
-                    }
- else {
-                        temp_s0_3 = (temp_a0_3 + 1) & ~1;
-                        var_s2_2 = allocFromPool(temp_s0_3, &D_13B798, 0);
-                        sendRequestAndWait(M2C_FIELD(arg0, s32 *, 0), var_s2_2, temp_s0_3);
-                    }
-                    temp_a0_4 = M2C_FIELD(arg0, u32 *, 4);
-                    if (temp_a0_4 == var_s5) {
-                        if (M2C_FIELD(arg0, s32 *, 8) == 0) {
-                            unpackByMethod(var_s2_2, var_s7, (u16) M2C_FIELD(arg0, u32 *, 0x10), (u16) M2C_FIELD(arg0, u32 *, 4), (s32) M2C_FIELD(arg0, u8 *, 0x18));
-                        }
- else {
-                            goto block_39;
-                        }
-                    }
- else {
-block_39:
-                        temp_v0_2 = allocFromPool((u16) temp_a0_4, &D_13B798, 0);
-                        unpackByMethod(var_s2_2, temp_v0_2, (u16) M2C_FIELD(arg0, u32 *, 0x10), (u16) M2C_FIELD(arg0, u32 *, 4), (s32) M2C_FIELD(arg0, u8 *, 0x18));
-                        copyChunk(var_s7, temp_v0_2 + M2C_FIELD(arg0, s32 *, 8), var_s5);
-                        freeAllocation(temp_v0_2);
-                    }
-                    if (temp_s3 != 0) {
-                        freePageAllocation(var_s2_2);
-                    }
- else {
-                        freeAllocation(var_s2_2);
-                    }
-                }
-            }
- else {
-                var_s2_3 = var_s5;
-                var_s3_2 = 0;
-                if (var_s6 & 1) {
-                    var_s6 -= 1;
-                    var_s3_2 = 1;
-                }
-                if (var_s5 > 0) {
-                    do {
-                        var_s0_3 = var_s2_3;
-                        if (var_s2_3 >= 0x801) {
-                            var_s0_3 = 0x800;
-                        }
-                        if (!(var_s7 & 7) && (var_s3_2 == 0) && !(var_s0_3 & 1)) {
-                            sendRequestAndWait(var_s6, var_s7, (u16) var_s0_3);
-                            var_s6 += var_s0_3;
-                        }
- else {
-                            if (var_s4_2 == 0) {
-                                var_s4_2 = allocFromPool(0x800U, &D_13B798, 0);
-                            }
-                            sendRequestAndWait(var_s6, var_s4_2, (var_s0_3 + 1) & ~1);
-                            var_a2 = var_s0_3 - var_s3_2;
-                            if (var_s2_3 < var_a2) {
-                                var_a2 = var_s2_3;
-                            }
-                            copyChunk(var_s7, var_s4_2 + var_s3_2, var_a2);
-                            var_s6 += var_s0_3;
-                        }
-                        temp_v0_3 = var_s0_3 - var_s3_2;
-                        var_s2_3 -= temp_v0_3;
-                        var_s7 += temp_v0_3;
-                        var_s3_2 = 0;
-                    } while (var_s2_3 > 0);
-                }
-                if (var_s4_2 != 0) {
-                    freeAllocation(var_s4_2);
-                }
-            }
+    if (stream->size < total + stream->pos) {
+        len = stream->size - stream->pos;
+        if (len <= 0) {
+            return 0;
         }
     }
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + var_s5);
-    return sp18;
+    romAddr = stream->romAddr + stream->pos;
+    switch (stream->method) {
+    case 0:
+        readRawData(romAddr, dst, len);
+        break;
+    case 1:
+    case 2: {
+        s32 compressed;
+        s32 isLarge;
+        u32 packed;
+
+        packed = stream->packedSize;
+        isLarge = packed >= 0x2000;
+        if (isLarge) {
+            u32 size;
+
+            compressed = requestLoaderBuffer(packed, 0);
+            size = stream->size;
+            stream->size = stream->packedSize;
+            bindPageRange(stream, compressed);
+            stream->size = size;
+        } else {
+            s32 n = (packed + 1) & ~1;
+
+            compressed = allocFromPool(n, D_13B798, 0);
+            sendRequestAndWait(stream->romAddr, compressed, n);
+        }
+        if (stream->size != len || stream->pos != 0) {
+            s32 temp = allocFromPool(stream->size, D_13B798, 0);
+
+            unpackByMethod(compressed, temp, stream->packedSize, stream->size, stream->method);
+            copyChunk((s32) dst, temp + stream->pos, len);
+            freeAllocation(temp);
+        } else {
+            unpackByMethod(compressed, (s32) dst, stream->packedSize, stream->size, stream->method);
+        }
+        if (isLarge) {
+            freePageAllocation(compressed);
+        } else {
+            freeAllocation(compressed);
+        }
+        break;
+    }
+    case 0x81:
+    case 0x82: {
+        s32 offset;
+        s32 rest;
+
+        romAddr = stream->pos / stream->chunkSize;
+        offset = stream->pos % stream->chunkSize;
+        rest = stream->chunkSize - offset;
+
+        if (romAddr == stream->curChunk) {
+            s32 n = len;
+
+            if (rest < len) {
+                n = rest;
+            }
+            romAddr++;
+            copyChunk((s32) dst, (s32) (stream->buffer + offset), n);
+            len -= n;
+            dst += n;
+            offset = 0;
+            stream->pos += n;
+        }
+        if (len != 0) {
+            s32 i;
+            s32 temp = allocFromPool(stream->chunkSize, D_13B798, 0);
+            s32 rom = stream->romAddr;
+            u16 *sizes = stream->chunkSizes;
+
+            for (i = 0; i < romAddr; i++) {
+                rom += (*sizes++ + 1) & ~1;
+            }
+            while (len != 0) {
+                s32 packedLen = (*sizes + 1) & 0xFFFE;
+
+                sendRequestAndWait(rom, temp, packedLen);
+                rom += packedLen;
+                if (len >= stream->chunkSize && offset == 0) {
+                    unpackByMethod(temp, (s32) dst, *sizes, stream->chunkSize, stream->method & 0x7F);
+                    dst += stream->chunkSize;
+                    len -= stream->chunkSize;
+                    stream->pos += stream->chunkSize;
+                } else {
+                    s32 left = stream->chunkSize - offset;
+                    s32 n = len;
+                    u32 cur;
+
+                    if (left < len) {
+                        n = left;
+                    }
+                    unpackByMethod(temp, (s32) stream->buffer, *sizes, stream->chunkSize, stream->method & 0x7F);
+                    copyChunk((s32) dst, (s32) (stream->buffer + offset), n);
+                    cur = (u32) stream->pos / stream->chunkSize;
+                    dst += n;
+                    len -= n;
+                    offset = 0;
+                    stream->pos += n;
+                    stream->curChunk = cur;
+                }
+                sizes++;
+            }
+            freeAllocation(temp);
+        }
+        break;
+    }
+    case 4:
+        copyChunk((s32) dst, romAddr, len);
+        break;
+    case 3:
+        break;
+    }
+    stream->pos += len;
+    return total;
 }

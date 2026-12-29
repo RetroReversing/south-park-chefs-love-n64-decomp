@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,009 / 1,032 functions matched (97.8%)</title>
+<title id="title">1,025 / 1,031 functions matched (99.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,009 / 1,032 functions matched (97.8%)</text>
+<text x="20" y="59" font-size="16">1,025 / 1,031 functions matched (99.4%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="782.171" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="795.344" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,009</text>
+<text x="36" y="118" font-size="13">Matched: 1,025</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 22</text>
+<text x="236" y="118" font-size="13">Attempt: 6</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
-<text x="436" y="118" font-size="13">Open: 1</text>
+<text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
-<text x="636" y="118" font-size="13">Aside: 191</text>
+<text x="636" y="118" font-size="13">Aside: 192</text>
 <text x="20" y="144" font-size="12">Function map: up to 1 function(s) per tile</text>
 <g><title>initMemoryPools: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -848,8 +848,8 @@
 <g><title>func_8010DC5C: {&#x27;aside&#x27;: 1}</title>
 <rect x="380.000" y="190" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>.L8010DC6C: {&#x27;open&#x27;: 1}</title>
-<rect x="390.000" y="190" width="8.000" height="8" fill="#64748b"/>
+<g><title>.L8010DC6C: {&#x27;aside&#x27;: 1}</title>
+<rect x="390.000" y="190" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>func_8010DC70: {&#x27;aside&#x27;: 1}</title>
 <rect x="400.000" y="190" width="8.000" height="8" fill="#b54747"/>
@@ -1652,8 +1652,8 @@
 <g><title>copyElemValues: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011C690: {&#x27;attempt&#x27;: 1}</title>
-<rect x="670.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8011C690: {&#x27;matched&#x27;: 1}</title>
+<rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8011CC48: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1679,8 +1679,8 @@
 <g><title>complexRotate128: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011D8DC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="760.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8011D8DC: {&#x27;matched&#x27;: 1}</title>
+<rect x="760.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fftTransform: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -2282,8 +2282,8 @@
 <g><title>seqProcessNextEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80128DBC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80128DBC: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>seqApplyTempoEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -2306,8 +2306,8 @@
 <g><title>seqpStepEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012A104: {&#x27;attempt&#x27;: 1}</title>
-<rect x="450.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8012A104: {&#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>seqpHandleTempoMeta: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -2627,11 +2627,11 @@
 <g><title>buildVertexBatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012FB24: {&#x27;attempt&#x27;: 1}</title>
-<rect x="720.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8012FB24: {&#x27;matched&#x27;: 1}</title>
+<rect x="720.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801301B0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_801301B0: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setCombineMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="260" width="8.000" height="8" fill="#238636"/>
@@ -2651,8 +2651,8 @@
 <g><title>func_801319BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>loadGlyphTexture: {&#x27;attempt&#x27;: 1}</title>
-<rect x="800.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadGlyphTexture: {&#x27;matched&#x27;: 1}</title>
+<rect x="800.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetRenderState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
@@ -2660,17 +2660,17 @@
 <g><title>func_80132678: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80132CE0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80132CE0: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSpriteQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>drawClippedQuad: {&#x27;attempt&#x27;: 1}</title>
-<rect x="50.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawClippedQuad: {&#x27;matched&#x27;: 1}</title>
+<rect x="50.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80134448: {&#x27;attempt&#x27;: 1}</title>
-<rect x="60.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80134448: {&#x27;matched&#x27;: 1}</title>
+<rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyDisplayMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -2720,8 +2720,8 @@
 <g><title>setDisplayMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>spriteEmitRenderState: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spriteEmitRenderState: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spriteStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -2891,8 +2891,8 @@
 <g><title>swapOddImageRows: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80138510: {&#x27;attempt&#x27;: 1}</title>
-<rect x="800.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80138510: {&#x27;matched&#x27;: 1}</title>
+<rect x="800.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80139110: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -3014,11 +3014,11 @@
 <g><title>func_802004C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802007F8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_802007F8: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8020102C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="420.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8020102C: {&#x27;matched&#x27;: 1}</title>
+<rect x="420.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>calcNodeRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="280" width="8.000" height="8" fill="#238636"/>
@@ -3152,8 +3152,8 @@
 <g><title>func_8020452C: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80204754: {&#x27;attempt&#x27;: 1}</title>
-<rect x="70.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80204754: {&#x27;matched&#x27;: 1}</title>
+<rect x="70.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadOverlayImage: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="290" width="8.000" height="8" fill="#238636"/>
@@ -3329,8 +3329,8 @@
 <g><title>setResourceSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>activateResourceId: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>activateResourceId: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resourcePopTop: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="290" width="8.000" height="8" fill="#238636"/>
