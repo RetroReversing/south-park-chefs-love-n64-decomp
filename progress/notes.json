@@ -3521,15 +3521,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e19db5c6024d91f5fc5690930edd62117dcdc79efcab88d4a4b957873cbbc996"
  },
  {
-  "function": "func_801177F0",
-  "text": "Profile probe: this saved C scores 1334 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 4272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725145.499764,
-  "score_before": 4272,
-  "score_after": 1334,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
- },
- {
   "function": "func_80206B4C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1495 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (140 functions of this project were built with it), 1875 under its own settings (the saved C: 1660); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4865,14 +4856,6 @@
   "score_before": 1805,
   "score_after": 750,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3a77b9cfbd9003ef66c44b0cb371755a9394eee1f42ee8bfc46c6e8975dd0443"
- },
- {
-  "function": "func_801177F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the best C I measured is 1049 (87.9%), via try_compiler: base pointer `base = D_800D3070` with fields at base+0x1C60/0x1C40/0x1C3C, do/while(1) loop, sp18 and sp20[4] as locals. Still differs: stack layout (target puts sp18 at 0x18 and sp20 at 0x20; ours puts the array at 0x18 and sp18 at 0x28; reordering declarations did not change it), and the tail (target jumps to a shared epilogue; `q` is held in $s2 and passed as a2). The saved 1334 C is an ido-7.1 m2c draft and scored worse on my rewrite (1994 with direct field offsets). Next step: try making sp18 and sp20 a single struct or an array of s32 so the stack slots are forced, and try the loop as a while with `return q` in the middle.",
-  "by": "claude-haiku-115",
-  "created_at": 1797813148.41997,
-  "score_before": 4272,
-  "score_after": 4272
  },
  {
   "function": "func_8011E1C0",
@@ -6335,14 +6318,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
  },
  {
-  "function": "func_801177F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not solved; I did not change the candidate (saved 4272 under the function's own profile; the handoff's 1049 is under sn-n64-281 -mfp64 via try_compiler). Probe on revision 4c67539220d66860e03f: all six local repair families gave 4272 or worse (struct-view M2C_FIELD 4272, arg0 copy 4272, late decl 4272, live-register call args 4432). The first mismatch is the frame: target prologue is addiu $sp,-0x50 and its first call-site operands differ, so the struct/stack-array layout (sp18 at 0x18, sp20[4] at 0x20, plus the extra spill slots) is the thing to fix before register tuning. Next step: write the locals as one struct `{ s32 sp18; u8 *sp20[4]; }` at the stack slots the target uses, then compile under -mfp64 via compile_and_diff; the 1049 C is the starting point under that profile.",
-  "by": "claude-haiku-114",
-  "created_at": 1797818499.3359191,
-  "score_before": 4272,
-  "score_after": 4272
- },
- {
   "function": "ldexpDouble",
   "text": "[Released without compiling it once; notes not checked by a compile.] No C compiled yet. Read of the target: ldexp/scalbn-style. Signature is f64 func(f64 x, s32 n), with n in $a2 because the double takes the a0/a1 slots. $a1 is set inside the function to &(stack copy of x), so the high word is read and rewritten through a pointer. Structure: ex=(hi>>20)&0x7ff; ex==0 takes the subnormal path (recursive call with const 0x13A0C8 or 0x13A0D0 and n 0x35, then mul.d, then recursive call with n-0x35); ex==0x7ff returns early; ex+n==0 takes the underflow path; overflow branches on n sign. The constants at 0x13A0C0, 0x13A0C8 and 0x13A0D0 can't be read with read_data (not in a loaded ROM part), but their values don't affect the bytes, only their addresses (lui 0x140000 with offsets -0x5F40, -0x5F38, -0x5F30). Tail block at 0x80101CB4 is not mapped yet. Next step: map the block at 0x80101CB4 and the block at 0x80101CC8 (zero-exponent path) in full, then write a goto-based C that mirrors the labels before cleaning it up.",
   "by": "claude-haiku-115",
@@ -6770,14 +6745,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:29bcbb0aace31558ba35a731a4fc3b052cda1b6248a4edcb904f4f3e92cde516"
  },
  {
-  "function": "func_801177F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-measured the inherited 1049 source under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 via try_compiler: 1049 (87.9%), unchanged. Remaining structure differences: (1) stack slots: target has sp18 at 0x18 and the sp20[4] array at 0x20..0x2C, the callee args are `addiu $a0,$sp,0x18` for func_8012E818 and `addiu $a0,$sp,0x20` for func_8012E808; ours puts sp18 at 0x28 and sp20 at 0x18. (2) Saved registers: target keeps arg0 in s1 and the loop counter/s3 differently (ours uses s3 for arg0 and s2 for the counter). (3) Control flow: target shares an epilogue (`j func_801177F0+0x138`) for the early-return paths and calls func_801266F0 before a shared `addiu v0,zero,-1`; ours duplicates the return paths. Next step (untested): declare sp18 and sp20 in one struct (`struct { s32 sp18; u8 *sp20[4]; }`) or declare sp20 before sp18 so the array lands at 0x20, then restructure the failure path so func_801266F0(q) and the -1 return share one tail. Not yet tried this session.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819911.270339,
-  "score_before": 4272,
-  "score_after": 4272
- },
- {
   "function": "intersectSegmentPlane",
   "text": "Best score 205 (96.9%), revision b753f00946f65545e5a9. The remaining diff is register allocation only (41 rows). Key changes that worked: literal-address constants `*(f64 *)0x13A6C8`/`0x13A6D0`/`*(f32 *)0x13A6D8` (named literals gave 4515 from .rdata link errors); hoisting the plane term `num = -(arg3*x + arg4*y + arg5*z + arg6)` above the deltas (3620 -> 2715); computing the deltas and then `num` before temp_ft3 (2715 -> 205). Tried via try_local_repairs compare: a struct view for the output (score 205, no change), reusing sp0 as temp (205, no change), reusing arg3 as temp (505, worse). Next step: try different sub/mul order for the dot product (e.g. (arg5*temp_ft1 + arg3*temp_fa0) + arg4*temp_ft2), or try the target's f16/f12 register staging with compile_variants.",
   "by": "claude-haiku-115",
@@ -7049,15 +7016,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a58cc46b23a466be570db8c0c0a20c888a32caf209b00c281ccdb754cb34bd66"
  },
  {
-  "function": "func_801177F0",
-  "text": "Profile probe: this saved C scores 1049 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (157 functions of this project were built with it), 4272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797864719.7085671,
-  "score_before": 4272,
-  "score_after": 1049,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
- },
- {
   "function": "func_8011E1C0",
   "text": "Profile probe: this saved C scores 1755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 6165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7306,14 +7264,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:92fc33ac907b65de43bb8248d105fc8a6c7c6afc6228b2d73a7caed7b9739bcc"
  },
  {
-  "function": "func_801177F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler) every variant scores 1049 (87.9%). Variants tried, all identical: swapped sp18/sp20 declaration order; sp20 as s32[4]; explicit s16 local for the truncated arg0. Target facts from full assembly: arg0 lives in $s1 (saved at entry, `addu $s1,$a0,$zero`); it is truncated once (`sll $s4,$s1,16`) and that value feeds func_8012E824 (`sra $a2,$s4,16`) and the loop call (`sra $a3,$s1,16` as s16); $s1 is reassigned from $s4 after the 8012E7AC call. Frame: sp18 at 0x18, sp20[4] at 0x20 (0x1C unused). Mine has sp20 at 0x18 and sp18 at 0x28, and arg0 in $s3. The stub test confirmed the source is read, so the layout variants really compile the same. Open issue is the stack/register assignment, not the control flow.",
-  "by": "claude-haiku-115",
-  "created_at": 1797880113.69385,
-  "score_before": 4272,
-  "score_after": 4272
- },
- {
   "function": "func_802007F8",
   "text": "Not matched. The saved m2c-based draft (score 18229) has unresolved goto/labels and undeclared var_v0_4 in the loop near 0x800E0000 (sp40/sp30 arrays, float math on D_800D90E0..EC). It calls func_80201608 (374 insns, left at 13122 by another agent), so it is not a stub-friendly target. Compiled a stub this session (revision d3e4f21149d72cdc692e, score 52360, 2 of 525 instructions), which is worse than the saved best; the saved best was kept. Next step: fix the loop control flow and undeclared locals in the saved draft first, then match the 0x90 frame prologue; expect a multi-pass job. Also check the 0x20xxxxxx overlay jump-table blocker noted on func_80206720 is not needed here (this function has no switch).",
   "by": "claude-haiku-114",
@@ -7321,23 +7271,6 @@
   "score_before": 18229,
   "score_after": 18229,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7b02d75b14dd550582a986e8eae9d97570fe010e15f02e38cea148b7dd8cc74a"
- },
- {
-  "function": "func_801177F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is 1049 under sn-n64-281 with the project flags (4272 under the function's own profile); the saved C at revision 4c67539220d66860e03f is kept. This session: try_compiler at 1049 (same). try_local_repairs families 1-6 on that revision: none beat 4272 (variant 5 worse at 4432). Remaining diff is structural, not register-only: the target frame is 0x50 with s0-s4 and ra saved, and the locals sit at 0x18/0x20/0x30-0x40, while ours is a smaller frame with arg0 and q in different slots. Next step: add the missing stack locals (the target's 0x50 frame) before tuning registers, e.g. a second local array or the saved-arg copy, then recheck the sp18/sp20 slot order.",
-  "by": "claude-haiku-114",
-  "created_at": 1797880131.193665,
-  "score_before": 4272,
-  "score_after": 4272
- },
- {
-  "function": "func_801177F0",
-  "text": "Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is still 1049 (brief C). Worse there: explicit s16 arg0 local (1654); s32 sp18[2] (1170, stack slots match target); plus s32 temp_s3/var_s2 (1635). Own-profile compile of sp18[2] + single q scored 3530. Target: arg0 saved in $s1; sll $s4,$s1,16 feeds the E824 call; $s1 reused for shifted arg0 before loop; q in $s0. Remaining diff is register allocation of arg0 and q.",
-  "by": "claude-haiku-115",
-  "created_at": 1797881107.1823769,
-  "score_before": 4272,
-  "score_after": 3530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
  },
  {
   "function": "setClampedPair",
@@ -7708,15 +7641,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2f5dc0dadef28632fa6bb396d8be3151b9bb31fac9b19945a5c16de85aca7e95"
  },
  {
-  "function": "func_801177F0",
-  "text": "Call signature test worsened score; splitting nested calls produced identical 3530. The target anchors D_800D3070 in a saved register whereas gcc folds the constant offsets into independent globals, and its branch layout differs. The closer SN profile is 1049, but this function's current compiler is gcc; further progress requires resolving the compiler profile and global base allocation.\nSplit nested E824 and E808 calls.\nIdentical score 3530 and instruction diff.",
-  "by": "codex-gpt-6.1-terra-13",
-  "created_at": 1798072057.40781,
-  "score_before": 3530,
-  "score_after": 3530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
- },
- {
   "function": "func_8011E1C0",
   "text": "The current O2 compiler omits the target's frame pointer, argument spills, and repeated global reloads. MULT_HI is unresolved in the saved candidate. Signed 64-bit multiply/shift compiles without that symbol but scores 6315, and optimization folds the multiply; matching requires the correct unoptimized compiler profile and target arithmetic constant.",
   "by": "codex-gpt-6.1-terra-13",
@@ -7977,15 +7901,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ca55b1b53edacd99ac841d4d694bd9d566a527412f778446f8c9119678918e12"
  },
  {
-  "function": "func_801177F0",
-  "text": "Profile probe: the attempt kept under another profile scores 1049 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (159 functions of this project were built with it), the saved C scores 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112163.816504,
-  "score_before": 3530,
-  "score_after": 1049,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
- },
- {
   "function": "validateSaveSlot",
   "text": "Profile probe: this saved C scores 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 2065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8236,15 +8151,6 @@
   "score_before": 1280,
   "score_after": 1065,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:294527e2ae5559837285529c6d0232b93d17ab68b34534cfeeefeb5d6c0b596b"
- },
- {
-  "function": "func_801177F0",
-  "text": "Profile probe: the attempt kept under another profile scores 1049 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (163 functions of this project were built with it), the saved C scores 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798195829.843661,
-  "score_before": 3530,
-  "score_after": 1049,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
  },
  {
   "function": "func_8012989C",
@@ -9592,5 +9498,99 @@
   "score_before": 4164,
   "score_after": 4164,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4dfcf5d6a1d3b1de0388a4cdf8a1cf69846a18d18c06e86cb042a40833e8220b"
+ },
+ {
+  "function": "func_801177F0",
+  "text": "Profile probe: this saved C scores 1334 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 4272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725145.499764,
+  "score_before": 4272,
+  "score_after": 1334,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
+ },
+ {
+  "function": "func_801177F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the best C I measured is 1049 (87.9%), via try_compiler: base pointer `base = D_800D3070` with fields at base+0x1C60/0x1C40/0x1C3C, do/while(1) loop, sp18 and sp20[4] as locals. Still differs: stack layout (target puts sp18 at 0x18 and sp20 at 0x20; ours puts the array at 0x18 and sp18 at 0x28; reordering declarations did not change it), and the tail (target jumps to a shared epilogue; `q` is held in $s2 and passed as a2). The saved 1334 C is an ido-7.1 m2c draft and scored worse on my rewrite (1994 with direct field offsets). Next step: try making sp18 and sp20 a single struct or an array of s32 so the stack slots are forced, and try the loop as a while with `return q` in the middle.",
+  "by": "claude-haiku-115",
+  "created_at": 1797813148.41997,
+  "score_before": 4272,
+  "score_after": 4272
+ },
+ {
+  "function": "func_801177F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not solved; I did not change the candidate (saved 4272 under the function's own profile; the handoff's 1049 is under sn-n64-281 -mfp64 via try_compiler). Probe on revision 4c67539220d66860e03f: all six local repair families gave 4272 or worse (struct-view M2C_FIELD 4272, arg0 copy 4272, late decl 4272, live-register call args 4432). The first mismatch is the frame: target prologue is addiu $sp,-0x50 and its first call-site operands differ, so the struct/stack-array layout (sp18 at 0x18, sp20[4] at 0x20, plus the extra spill slots) is the thing to fix before register tuning. Next step: write the locals as one struct `{ s32 sp18; u8 *sp20[4]; }` at the stack slots the target uses, then compile under -mfp64 via compile_and_diff; the 1049 C is the starting point under that profile.",
+  "by": "claude-haiku-114",
+  "created_at": 1797818499.3359191,
+  "score_before": 4272,
+  "score_after": 4272
+ },
+ {
+  "function": "func_801177F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-measured the inherited 1049 source under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 via try_compiler: 1049 (87.9%), unchanged. Remaining structure differences: (1) stack slots: target has sp18 at 0x18 and the sp20[4] array at 0x20..0x2C, the callee args are `addiu $a0,$sp,0x18` for func_8012E818 and `addiu $a0,$sp,0x20` for func_8012E808; ours puts sp18 at 0x28 and sp20 at 0x18. (2) Saved registers: target keeps arg0 in s1 and the loop counter/s3 differently (ours uses s3 for arg0 and s2 for the counter). (3) Control flow: target shares an epilogue (`j func_801177F0+0x138`) for the early-return paths and calls func_801266F0 before a shared `addiu v0,zero,-1`; ours duplicates the return paths. Next step (untested): declare sp18 and sp20 in one struct (`struct { s32 sp18; u8 *sp20[4]; }`) or declare sp20 before sp18 so the array lands at 0x20, then restructure the failure path so func_801266F0(q) and the -1 return share one tail. Not yet tried this session.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819911.270339,
+  "score_before": 4272,
+  "score_after": 4272
+ },
+ {
+  "function": "func_801177F0",
+  "text": "Profile probe: this saved C scores 1049 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (157 functions of this project were built with it), 4272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797864719.7085671,
+  "score_before": 4272,
+  "score_after": 1049,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
+ },
+ {
+  "function": "func_801177F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler) every variant scores 1049 (87.9%). Variants tried, all identical: swapped sp18/sp20 declaration order; sp20 as s32[4]; explicit s16 local for the truncated arg0. Target facts from full assembly: arg0 lives in $s1 (saved at entry, `addu $s1,$a0,$zero`); it is truncated once (`sll $s4,$s1,16`) and that value feeds func_8012E824 (`sra $a2,$s4,16`) and the loop call (`sra $a3,$s1,16` as s16); $s1 is reassigned from $s4 after the 8012E7AC call. Frame: sp18 at 0x18, sp20[4] at 0x20 (0x1C unused). Mine has sp20 at 0x18 and sp18 at 0x28, and arg0 in $s3. The stub test confirmed the source is read, so the layout variants really compile the same. Open issue is the stack/register assignment, not the control flow.",
+  "by": "claude-haiku-115",
+  "created_at": 1797880113.69385,
+  "score_before": 4272,
+  "score_after": 4272
+ },
+ {
+  "function": "func_801177F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is 1049 under sn-n64-281 with the project flags (4272 under the function's own profile); the saved C at revision 4c67539220d66860e03f is kept. This session: try_compiler at 1049 (same). try_local_repairs families 1-6 on that revision: none beat 4272 (variant 5 worse at 4432). Remaining diff is structural, not register-only: the target frame is 0x50 with s0-s4 and ra saved, and the locals sit at 0x18/0x20/0x30-0x40, while ours is a smaller frame with arg0 and q in different slots. Next step: add the missing stack locals (the target's 0x50 frame) before tuning registers, e.g. a second local array or the saved-arg copy, then recheck the sp18/sp20 slot order.",
+  "by": "claude-haiku-114",
+  "created_at": 1797880131.193665,
+  "score_before": 4272,
+  "score_after": 4272
+ },
+ {
+  "function": "func_801177F0",
+  "text": "Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is still 1049 (brief C). Worse there: explicit s16 arg0 local (1654); s32 sp18[2] (1170, stack slots match target); plus s32 temp_s3/var_s2 (1635). Own-profile compile of sp18[2] + single q scored 3530. Target: arg0 saved in $s1; sll $s4,$s1,16 feeds the E824 call; $s1 reused for shifted arg0 before loop; q in $s0. Remaining diff is register allocation of arg0 and q.",
+  "by": "claude-haiku-115",
+  "created_at": 1797881107.1823769,
+  "score_before": 4272,
+  "score_after": 3530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
+ },
+ {
+  "function": "func_801177F0",
+  "text": "Call signature test worsened score; splitting nested calls produced identical 3530. The target anchors D_800D3070 in a saved register whereas gcc folds the constant offsets into independent globals, and its branch layout differs. The closer SN profile is 1049, but this function's current compiler is gcc; further progress requires resolving the compiler profile and global base allocation.\nSplit nested E824 and E808 calls.\nIdentical score 3530 and instruction diff.",
+  "by": "codex-gpt-6.1-terra-13",
+  "created_at": 1798072057.40781,
+  "score_before": 3530,
+  "score_after": 3530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
+ },
+ {
+  "function": "func_801177F0",
+  "text": "Profile probe: the attempt kept under another profile scores 1049 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (159 functions of this project were built with it), the saved C scores 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112163.816504,
+  "score_before": 3530,
+  "score_after": 1049,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
+ },
+ {
+  "function": "func_801177F0",
+  "text": "Profile probe: the attempt kept under another profile scores 1049 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (163 functions of this project were built with it), the saved C scores 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798195829.843661,
+  "score_before": 3530,
+  "score_after": 1049,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
  }
 ]
