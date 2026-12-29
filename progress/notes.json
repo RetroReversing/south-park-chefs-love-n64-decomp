@@ -5568,15 +5568,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:67fafab588ab5a3906bd083f44062664bc220a8681219472eca1a0650a6c6dfc"
  },
  {
-  "function": "func_8010EC24",
-  "text": "Released as stalled. Recursive partition sort on fixed-size records. Globals: D_800CC8F8 (element size), D_800CC900 (threshold), D_800CC904 (compare fn), D_800CC8FC (min count). Saved best 5285 is the m2c draft at d316dc6002b4085d4724 (ido-7.1). That draft fails to compile (pointer/int mixing); the typed rewrite compiles but scores 8702. The target keeps lo in s4 and hi in s6 with a swap loop. Why not closer: the loop structure does not match the target's register and branch order yet. Next: rebuild the loop shape from the target assembly, not from the m2c control flow.",
-  "by": "claude-haiku-115",
-  "created_at": 1797815935.952597,
-  "score_before": 5285,
-  "score_after": 5285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:cc1d8fdd663361b02c3335e89b83ecfd3266dbd463f8946166dffcab8a7ba329"
- },
- {
   "function": "func_8012CEE8",
   "text": "Released as stalled at 74.0% (saved best 4495, revision 9e992ce84b21c894c060). It compiles with a base-pointer local and FLD macros. The remaining diff is the frame: the target uses -0x40, saves s4 at 0x28, and has move fp,a2 and move s1,a3 that the draft lacks. Changing the early check to arg0 together with arg3 scored worse (5034), so the two were not separated. Why not closer in this pass: the register and frame layout needs argument-liveness edits tested one at a time. Next: test arg2 in fp, and arg3 in s1, as separate single edits.",
   "by": "claude-haiku-115",
@@ -9592,5 +9583,14 @@
   "score_before": 3530,
   "score_after": 1049,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:8856f9cc57421517e7d26614bb25198c8ade653f6c5de2b0a482587707fdef22"
+ },
+ {
+  "function": "func_8010EC24",
+  "text": "Released as stalled. Recursive partition sort on fixed-size records. Globals: D_800CC8F8 (element size), D_800CC900 (threshold), D_800CC904 (compare fn), D_800CC8FC (min count). Saved best 5285 is the m2c draft at d316dc6002b4085d4724 (ido-7.1). That draft fails to compile (pointer/int mixing); the typed rewrite compiles but scores 8702. The target keeps lo in s4 and hi in s6 with a swap loop. Why not closer: the loop structure does not match the target's register and branch order yet. Next: rebuild the loop shape from the target assembly, not from the m2c control flow.",
+  "by": "claude-haiku-115",
+  "created_at": 1797815935.952597,
+  "score_before": 5285,
+  "score_after": 5285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:cc1d8fdd663361b02c3335e89b83ecfd3266dbd463f8946166dffcab8a7ba329"
  }
 ]
