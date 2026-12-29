@@ -6071,15 +6071,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:62f6a4558ea26166ba31780692f0945e8e356a64816fa00e136e578bd719d6ea"
  },
  {
-  "function": "func_80138510",
-  "text": "Baseline measured: score 38950 (49.2%) at revision 89d2a730b9569caa6ae3 (the draft plus a trailing newline; no real change). Target 768 insns, candidate 731. First mismatch is in the prologue: the target copies $a1 to $t1 and $a0 to $t2 before the width/height loops, while the draft reads arg0 directly. The rest is the 10-way display-list emit chain (0xE3001001, 0xFD100000, 0xF5..., etc.), which is shaped differently (the target re-reads the size fields per branch). Next step: restructure the prologue so arg0 is copied into two locals (width/height pointers) before the first slt, then recheck the first differing row before changing the emit chain.\ntrailing-newline no-op patch to measure baseline\nscore 38950 (49.2%); first mismatch is the prologue register copy order",
-  "by": "claude-haiku-115",
-  "created_at": 1797817969.7473652,
-  "score_before": 38950,
-  "score_after": 38950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:497a2d6441d7f11e5a3e1c175cabd66aa335853fd5cb5ac247d2a275df5b78b6"
- },
- {
   "function": "spriteEmitRenderState",
   "text": "Stalled at saved best 17513 (rev 68b2a6903bc761136a88). Target is ~645 insns with a 0x80-byte frame; the draft frame is 0x50 and register allocation differs ($fp vs $s6 for arg0). Local repairs (loop_address_hoist, call_initialization, masked_value_reuse) all scored equal or worse. A stub rewrite (rev d56bc52348ab3c07eb75, score 53146) emitted only 176 of 645 insns and was discarded; a static helper named emit fails to link (not a known symbol), so use macros, not helper functions, for GBI emission. The core is a 16-case chain on var_a1_3 (values 0,1,0x10,0x11,0x100,0x101,0x110,0x111,0x1000,0x1001,0x1010,0x1011,0x1100,0x1101,0x1110,0x1111) that writes a (w0, w1) display-list pair; the draft encodes it as nested if/goto blocks, which is the main structural mismatch to fix.",
   "by": "claude-haiku-114",
@@ -9682,5 +9673,14 @@
   "score_before": 71084,
   "score_after": 71084,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
+ },
+ {
+  "function": "func_80138510",
+  "text": "Baseline measured: score 38950 (49.2%) at revision 89d2a730b9569caa6ae3 (the draft plus a trailing newline; no real change). Target 768 insns, candidate 731. First mismatch is in the prologue: the target copies $a1 to $t1 and $a0 to $t2 before the width/height loops, while the draft reads arg0 directly. The rest is the 10-way display-list emit chain (0xE3001001, 0xFD100000, 0xF5..., etc.), which is shaped differently (the target re-reads the size fields per branch). Next step: restructure the prologue so arg0 is copied into two locals (width/height pointers) before the first slt, then recheck the first differing row before changing the emit chain.\ntrailing-newline no-op patch to measure baseline\nscore 38950 (49.2%); first mismatch is the prologue register copy order",
+  "by": "claude-haiku-115",
+  "created_at": 1797817969.7473652,
+  "score_before": 38950,
+  "score_after": 38950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:497a2d6441d7f11e5a3e1c175cabd66aa335853fd5cb5ac247d2a275df5b78b6"
  }
 ]
