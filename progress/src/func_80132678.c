@@ -18,9 +18,9 @@ extern void buildVertexBatch(s32);
 extern void setRenderMode(s32);
 extern void setDisplayMatrix(void *);
 extern void setCombineMode(s32);
-extern s32 D_800C4FB8;
-extern s32 D_800C4FBC;
-extern s32 D_800C4FCC;
+extern s32 sGlyphOriginX;
+extern s32 sGlyphOriginY;
+extern s32 sGlyphFlagSet;
 extern s32 curCombineState;
 extern s32 curRenderMode;
 extern s32 vertexBatchMode;
@@ -94,7 +94,7 @@ void func_80132678(PolyVertex *verts, s32 count, s16 *lines, s32 lineCount) {
     if (renderModeFlags.translucent != 0) {
         if (translucent != 0) {
             SET_BLEND(0x15, 0x404A50, 0x104A50, 0x404240, 0x104240)
-        } else if (D_800C4FCC != 0) {
+        } else if (sGlyphFlagSet != 0) {
             SET_BLEND(0x17, 0x443078, 0x113078, 0x443048, 0x113048)
         } else {
             SET_BLEND(0x16, 0x442230, 0x112230, 0x0C084000, 0x03024000)
@@ -117,8 +117,8 @@ void func_80132678(PolyVertex *verts, s32 count, s16 *lines, s32 lineCount) {
             out[i].x = verts[i].x;
             out[i].y = verts[i].y;
             out[i].z = verts[i].z;
-            out[i].s = verts[i].s * (f32)(D_800C4FB8 << 6);
-            out[i].t = verts[i].t * (f32)(D_800C4FBC << 6);
+            out[i].s = verts[i].s * (f32)(sGlyphOriginX << 6);
+            out[i].t = verts[i].t * (f32)(sGlyphOriginY << 6);
             out[i].r = (verts[i].color & 0xFF0000) >> 16;
             out[i].g = (verts[i].color & 0xFF00) >> 8;
             out[i].b = verts[i].color & 0xFF;

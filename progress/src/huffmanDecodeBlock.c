@@ -3,12 +3,12 @@ typedef struct { u8 pad0[0x1AE]; u16 m1AE; u8 pad1B0[8]; } ElemList2;
 typedef struct { u8 pad0[0xE]; u16 mE; u8 pad10[0xC]; ElemList2 *m1C; Node *m20; } Book;
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; Book *f10; } Ent;
 
-s32 func_8011C260(u16 *, u16, u16, s16, s32);
+s32 readPackedBits(u16 *, u16, u16, s16, s32);
 s16 copyElemValues(ElemList2 *, s16 *);
-extern u16 D_800C0AEA;
-extern u16 D_800C0AEC;
+extern u16 sHuffBits;
+extern u16 sHuffBitCount;
 
-s16 func_8011C690(Ent *arg0, s16 *arg1, s16 arg2, u16 *arg3, s32 arg4) {
+s16 huffmanDecodeBlock(Ent *arg0, s16 *arg1, s16 arg2, u16 *arg3, s32 arg4) {
     s16 node = 0;
     u16 bit;
     s16 next;
@@ -27,10 +27,10 @@ s16 func_8011C690(Ent *arg0, s16 *arg1, s16 arg2, u16 *arg3, s32 arg4) {
     tree = book->m20;
     i = 0;
     while (i < arg2) {
-        if (D_800C0AEC != 0) {
-            bit = D_800C0AEA & 0x8000;
-            D_800C0AEA <<= 1;
-            D_800C0AEC--;
+        if (sHuffBitCount != 0) {
+            bit = sHuffBits & 0x8000;
+            sHuffBits <<= 1;
+            sHuffBitCount--;
             if (bit) {
                 next = tree[node].r;
             } else {
@@ -45,12 +45,12 @@ s16 func_8011C690(Ent *arg0, s16 *arg1, s16 arg2, u16 *arg3, s32 arg4) {
                     arg1[i] = code;
                     i++;
                 } else if (code == 0x900) {
-                    code = D_800C0AEA;
-                    if (!(u16)func_8011C260(&D_800C0AEA, book->mE, 1, 0, arg4)) {
+                    code = sHuffBits;
+                    if (!(u16)readPackedBits(&sHuffBits, book->mE, 1, 0, arg4)) {
                         return -1;
                     }
-                    code |= D_800C0AEA >> D_800C0AEC;
-                    D_800C0AEA <<= 0x10 - D_800C0AEC;
+                    code |= sHuffBits >> sHuffBitCount;
+                    sHuffBits <<= 0x10 - sHuffBitCount;
                     arg1[i] = code;
                     i++;
                 } else if ((code & 0xF00) == 0xA00) {
@@ -82,10 +82,10 @@ s16 func_8011C690(Ent *arg0, s16 *arg1, s16 arg2, u16 *arg3, s32 arg4) {
                 }
             }
         } else {
-            if (!(u16)func_8011C260(&D_800C0AEA, 0x10, 1, 0, arg4)) {
+            if (!(u16)readPackedBits(&sHuffBits, 0x10, 1, 0, arg4)) {
                 return -1;
             }
-            D_800C0AEC += 0x10;
+            sHuffBitCount += 0x10;
         }
     }
     return i;

@@ -31,7 +31,7 @@ void getClipBox(s32 *, s32 *, s32 *, s32 *);
 void setClipBox(s32, s32, s32, s32);
 extern s32 textRenderModeSet;
 
-void func_8020102C(Node *, Args10);
+void drawSceneNode(Node *, Args10);
 static __inline__ void drawState(Node *node, Args10 params) {
     s32 o1[4];
     s32 o2[4];
@@ -50,7 +50,7 @@ static __inline__ void drawState(Node *node, Args10 params) {
     if (next != 0) {
         params.x -= (s32) (next->ox * params.scaleX);
         params.y -= (s32) (next->oy * params.scaleY);
-        func_8020102C(next, params);
+        drawSceneNode(next, params);
     }
 }
 
@@ -105,7 +105,8 @@ static __inline__ void drawGroup(Node *node, Args10 params) {
     }
 }
 
-void func_8020102C(Node *node, Args10 params) {
+/* Draws one node of the scene tree, dispatching on its type: glyphs, text batches, state and clip/group nodes, and anything else through the resource handler. */
+void drawSceneNode(Node *node, Args10 params) {
     switch (node->type) {
     case 3:
         drawGlyphNode(node, params);

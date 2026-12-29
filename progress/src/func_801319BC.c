@@ -80,56 +80,56 @@ typedef struct {
 s32 getPixelFormatWord(u8 *);
 s32 isPixelFormatFlagSet(u8 *);
 s32 setTextureImageForMode(s32, s32);
-extern Image *D_800C4FB4;
-extern s32 D_800C4FB8;
-extern s32 D_800C4FBC;
-extern s32 D_800C4FC0;
-extern s32 D_800C4FC4;
-extern s32 D_800C4FC8;
-extern s32 D_800C4FCC;
-extern s32 D_800C4FD0;
+extern Image *sGlyphImage;
+extern s32 sGlyphOriginX;
+extern s32 sGlyphOriginY;
+extern s32 sGlyphIsLarge;
+extern s32 sGlyphLoadState;
+extern s32 sGlyphBitSize;
+extern s32 sGlyphFlagSet;
+extern s32 sGlyphPending;
 extern Gfx_ *gfxDlCursor;
 
 void func_801319BC(Image *image, u32 prim, u32 env) {
     s32 levels;
     s32 size;
     if (image == NULL) {
-        D_800C4FB8 = 0;
-        D_800C4FBC = 0;
-        D_800C4FB4 = NULL;
-        D_800C4FC0 = 0;
-        D_800C4FC4 = 0;
-        D_800C4FCC = 0;
+        sGlyphOriginX = 0;
+        sGlyphOriginY = 0;
+        sGlyphImage = NULL;
+        sGlyphIsLarge = 0;
+        sGlyphLoadState = 0;
+        sGlyphFlagSet = 0;
         return;
     }
-    D_800C4FB4 = image;
-    D_800C4FC4 = 0;
-    D_800C4FB8 = image->h4;
-    D_800C4FBC = image->h6;
-    D_800C4FC8 = getPixelFormatWord((u8 *)image);
-    D_800C4FCC = isPixelFormatFlagSet((u8 *)D_800C4FB4);
+    sGlyphImage = image;
+    sGlyphLoadState = 0;
+    sGlyphOriginX = image->h4;
+    sGlyphOriginY = image->h6;
+    sGlyphBitSize = getPixelFormatWord((u8 *)image);
+    sGlyphFlagSet = isPixelFormatFlagSet((u8 *)sGlyphImage);
     levels = image->levels;
     size = image->size;
-    D_800C4FC0 = 0;
+    sGlyphIsLarge = 0;
     if (levels > 0 && size > 0x800) {
-        D_800C4FC0 = 1;
+        sGlyphIsLarge = 1;
     }
     if (levels == 0 && size > 0x1000) {
-        D_800C4FC0 = 1;
+        sGlyphIsLarge = 1;
     }
-    setTextureImageForMode(D_800C4FC8, D_800C4FB4->palette);
-    D_800C4FD0 = 0;
+    setTextureImageForMode(sGlyphBitSize, sGlyphImage->palette);
+    sGlyphPending = 0;
     gDPSetColor(gfxDlCursor++, 0xFA, (((prim & 0xFF0000) << 8) | ((prim & 0xFF00) << 8) | ((prim & 0xFF) << 8)) | (prim >> 24));
     gDPSetColor(gfxDlCursor++, 0xFB, (((env & 0xFF0000) << 8) | ((env & 0xFF00) << 8) | ((env & 0xFF) << 8)) | (env >> 24));
-    if (D_800C4FB4->format == 0x22) {
-        D_800C4FD0 = 1;
+    if (sGlyphImage->format == 0x22) {
+        sGlyphPending = 1;
         gDPSetTextureLUT(gfxDlCursor++, 0);
-        gDPLoadTextureBlock_4b(gfxDlCursor++, D_800C4FB4->texels, 4, D_800C4FB4->width, D_800C4FB4->height, 0,
+        gDPLoadTextureBlock_4b(gfxDlCursor++, sGlyphImage->texels, 4, sGlyphImage->width, sGlyphImage->height, 0,
                                2, 2, 0, 0, 0, 0);
-    } else if (D_800C4FB4->format == 0x23) {
-        D_800C4FD0 = 1;
+    } else if (sGlyphImage->format == 0x23) {
+        sGlyphPending = 1;
         gDPSetTextureLUT(gfxDlCursor++, 0);
-        gDPLoadTextureBlock_8b(gfxDlCursor++, D_800C4FB4->texels, 4, D_800C4FB4->width, D_800C4FB4->height, 0,
+        gDPLoadTextureBlock_8b(gfxDlCursor++, sGlyphImage->texels, 4, sGlyphImage->width, sGlyphImage->height, 0,
                                2, 2, 0, 0, 0, 0);
     }
 }

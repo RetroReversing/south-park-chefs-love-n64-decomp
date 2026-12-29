@@ -56,10 +56,10 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL((c), 24, 8); _g->words.w1 = (unsigned int)(p0); }
 #define gSPTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12)); _g->words.w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 typedef struct { u8 pad0[4]; s16 w; s16 h; s16 width; u8 padA[14]; u8 *texels; } Texture;
-extern Texture *D_800C4FB4;
-extern s32 D_800C4FC0;
-extern s32 D_800C4FC4;
-extern s32 D_800C4FC8;
+extern Texture *sGlyphImage;
+extern s32 sGlyphIsLarge;
+extern s32 sGlyphLoadState;
+extern s32 sGlyphBitSize;
 extern Gfx *gfxDlCursor;
 #define C(a) (*(const f32 *)(a))
 
@@ -70,12 +70,12 @@ void func_80134448(s32 x0, s32 y0, s32 x1, s32 y1, f32 s0, f32 t0, f32 s1, f32 t
     f32 span;
     u8 *data;
 
-    if (D_800C4FB4->w == 0 || D_800C4FB4->h == 0 || x0 == x1 || y0 == y1) return;
-    w = D_800C4FB4->w;
-    h = D_800C4FB4->h;
+    if (sGlyphImage->w == 0 || sGlyphImage->h == 0 || x0 == x1 || y0 == y1) return;
+    w = sGlyphImage->w;
+    h = sGlyphImage->h;
     span = (t1 - t0) * h;
     iy = y1 - y0 + 1; dtdy = (s32)(span * 1024.0f) / iy;
-    D_800C4FC4 = 0; width = D_800C4FB4->width; bpp = D_800C4FC8; ix = x1 - x0 + 1; iv = span; dsdx = (s32)((s1 - s0) * w * 1024.0f) / ix;
+    sGlyphLoadState = 0; width = sGlyphImage->width; bpp = sGlyphBitSize; ix = x1 - x0 + 1; iv = span; dsdx = (s32)((s1 - s0) * w * 1024.0f) / ix;
     if (iv == 0) scale = 0x400;
     else scale = (iy << 10) / span;
     tstart = t0 * h * 1024.0f;
@@ -85,31 +85,31 @@ void func_80134448(s32 x0, s32 y0, s32 x1, s32 y1, f32 s0, f32 t0, f32 s1, f32 t
     y1 <<= 10;
     switch (bpp) {
     case 4:
-        rows = (0x1000 / D_800C4FB4->width) & ~1;
-        pitch = D_800C4FB4->width / 2;
+        rows = (0x1000 / sGlyphImage->width) & ~1;
+        pitch = sGlyphImage->width / 2;
         break;
     case 8:
-        rows = (0x800 / D_800C4FB4->width) & ~1;
-        pitch = D_800C4FB4->width;
+        rows = (0x800 / sGlyphImage->width) & ~1;
+        pitch = sGlyphImage->width;
         break;
     case 16:
-        rows = (0x800 / D_800C4FB4->width) & ~1;
-        pitch = D_800C4FB4->width * 2;
+        rows = (0x800 / sGlyphImage->width) & ~1;
+        pitch = sGlyphImage->width * 2;
         break;
     case 24:
-        rows = (0x400 / D_800C4FB4->width) & ~1;
-        pitch = D_800C4FB4->width * 4;
+        rows = (0x400 / sGlyphImage->width) & ~1;
+        pitch = sGlyphImage->width * 4;
         break;
     default:
         pitch = 0;
         rows = 0;
         break;
     }
-    if (D_800C4FB4->h < rows) rows = D_800C4FB4->h;
+    if (sGlyphImage->h < rows) rows = sGlyphImage->h;
     sstart = s0 * w * 1024.0f;
-    texH = D_800C4FB4->h;
+    texH = sGlyphImage->h;
     for (row = 0; row <= texH; ) {
-        t = 0; off = row * pitch; u0 = scale * ((row << 10) - tstart);  u1 = scale * (((row + rows) << 10) - tstart); row += rows; data = D_800C4FB4->texels + off; ya = y0 + (u0 >> 10); yb = y0 + (u1 >> 10) - 0x400;
+        t = 0; off = row * pitch; u0 = scale * ((row << 10) - tstart);  u1 = scale * (((row + rows) << 10) - tstart); row += rows; data = sGlyphImage->texels + off; ya = y0 + (u0 >> 10); yb = y0 + (u1 >> 10) - 0x400;
         if (yb < ya) {
             t = ya;
             ya = yb;
@@ -128,7 +128,7 @@ void func_80134448(s32 x0, s32 y0, s32 x1, s32 y1, f32 s0, f32 t0, f32 s1, f32 t
             f32 d = lines;
             dtdy = n * 1024.0f / d + 0.5f; if (dtdy * lines * (1.0f / 1024.0f) > n) { do { d += 1.0f; dtdy = n * 1024.0f / d + 0.5f; } while (dtdy * lines * (1.0f / 1024.0f) > n); }
         }
-        if (D_800C4FC0 == 0) {
+        if (sGlyphIsLarge == 0) {
             switch (bpp) {
             case 4:
                 gDPLoadTextureBlock_4b(gfxDlCursor++, data, 2, width, rows, 0, 2, 2, 0, 0, 0, 0);

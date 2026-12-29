@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK flushTextBatch();                            /* extern */
-extern s32 D_80041158;
-extern s32 D_8004115C;
+extern s32 screenWidth;
+extern s32 screenHeight;
 
 typedef struct {
     s32 m0;
@@ -29,10 +29,10 @@ typedef struct {
 } Rec_func_80208E50_D_8006EF78;
 extern Rec_func_80208E50_D_8006EF78 textDefaultClip;
 
-/* Flushes pending text, then resets the default text clip to origin (0,0) with the two stored extents D_80041158 and D_8004115C. */ void resetTextDefaultClip(void) {
+/* Flushes pending text, then resets the default text clip to origin (0,0) with the two stored extents screenWidth and screenHeight. */ void resetTextDefaultClip(void) {
     flushTextBatch();
     textDefaultClip.m8 = 0;
     textDefaultClip.m0 = 0;
-    textDefaultClip.m4 = (s32) D_80041158;
-    textDefaultClip.mC = (s32) D_8004115C;
+    textDefaultClip.m4 = (s32) screenWidth;
+    textDefaultClip.mC = (s32) screenHeight;
 }

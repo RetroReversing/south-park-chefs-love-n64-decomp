@@ -37,7 +37,7 @@ extern Font *D_800D90E0;
 extern s32 D_800D90E4;
 extern s32 D_800D90E8;
 extern s32 D_800D90EC;
-extern s32 D_80041158;
+extern s32 screenWidth;
 u8 *getOverlayTableValue(s32);
 s32 calcNodeRect(Rect *, Rect *, TextNode *, RectParams *);
 void getClipBox(s32 *, s32 *, s32 *, s32 *);
@@ -210,7 +210,7 @@ void func_802007F8(TextNode *node, RectParams p) {
             letter->y = y + glyph->top * p.scaleY;
             letter->w = glyph->w * p.scaleX;
             letter->h = glyph->h * p.scaleY;
-            if (letter->x < D_80041158 && letter->x + letter->w > 0.0f) {
+            if (letter->x < screenWidth && letter->x + letter->w > 0.0f) {
                 letter++;
                 n++;
             }

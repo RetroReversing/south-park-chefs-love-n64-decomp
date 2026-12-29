@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800C4FB4;
+extern void *sGlyphImage;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -70,10 +70,10 @@ typedef struct {
   x0Copy = x0Scratch;
   x0Scratch = 0;
 
-    _cur1 = D_800C4FB4;
+    _cur1 = sGlyphImage;
     texWidth = (((Rec_func_80134DCC_D_80044FCC *) _cur1)->m4);
     if (texWidth != 0) {
-        _cur2 = D_800C4FB4;
+        _cur2 = sGlyphImage;
         texHeight = (((Rec_func_80134DCC_D_80044FCC *) _cur2)->m6);
         if (texHeight != 0) {
             fTexWidth = (f32) (texWidth << 0xA);

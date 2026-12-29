@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80041158;
-extern s32 D_8004115C;
+extern s32 screenWidth;
+extern s32 screenHeight;
 
 typedef struct {
     s32 m0;
@@ -32,8 +32,8 @@ extern Rec_func_80209AF0_D_8006EF78 textDefaultClip;
 
     
     
-    D_80041158 = (width - 1);
-    D_8004115C = (height - 1);
+    screenWidth = (width - 1);
+    screenHeight = (height - 1);
     textDefaultClip.m8 = 0;
     textDefaultClip.m0 = 0;
     textDefaultClip.m4 = (width - 1);

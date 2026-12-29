@@ -13,8 +13,8 @@ typedef struct {
     u16 aB8[0x100];
 } Blk;
 
-s16 func_8011C260(s32, s32, s32, s32, s32);
-s16 func_8011C690(void *, s32, s32, s16 *, s32);
+s16 readPackedBits(s32, s32, s32, s32, s32);
+s16 huffmanDecodeBlock(void *, s32, s32, s16 *, s32);
 extern s16 D_800C0AEE;
 extern Ent D_800C0B8C;
 extern s16 D_800CCEC8[];
@@ -27,7 +27,7 @@ s32 func_8011CC48(s32 arg0) {
     sp18 = &D_800C0B8C;
     if (D_800C0AEE == 0) {
         D_800C0AEE = 1;
-        if ((sp20[2] = func_8011C260(arg0 + 0x18, 6, 0x10, 0, arg0)) <= 0) {
+        if ((sp20[2] = readPackedBits(arg0 + 0x18, 6, 0x10, 0, arg0)) <= 0) {
             return -1;
         }
         sp18->fC += 0x60;
@@ -42,7 +42,7 @@ s32 func_8011CC48(s32 arg0) {
         }
         }
     } else {
-        if ((sp1c = func_8011C690((void *)sp18, arg0 + 0x18, 0x10, sp20, arg0)) != 0x10) {
+        if ((sp1c = huffmanDecodeBlock((void *)sp18, arg0 + 0x18, 0x10, sp20, arg0)) != 0x10) {
             return -1;
         }
         sp18 += sp20[0];
@@ -53,7 +53,7 @@ s32 func_8011CC48(s32 arg0) {
             sp20[1]++;
         }
     }
-    if ((sp1c = func_8011C690((void *)sp18, arg0 + 0xB8, 0x100, sp20, arg0)) != 0x100) {
+    if ((sp1c = huffmanDecodeBlock((void *)sp18, arg0 + 0xB8, 0x100, sp20, arg0)) != 0x100) {
         return -1;
     }
     sp18 += sp20[0];

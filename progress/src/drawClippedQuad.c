@@ -15,9 +15,9 @@ extern void setRdpColor(u32);
 extern void setDisplayMatrix(void *);
 extern void setCombineMode(s32);
 extern void mtxIdentity(void *);
-extern s32 D_800C4FC0;
-extern s32 D_800C4FCC;
-extern s32 D_800C4FD0;
+extern s32 sGlyphIsLarge;
+extern s32 sGlyphFlagSet;
+extern s32 sGlyphPending;
 extern s32 curCombineState;
 extern s32 curRenderMode;
 extern s32 vertexBatchMode;
@@ -103,7 +103,7 @@ static inline void pickBlend(s32 translucent) {
     if (renderModeFlags.translucent != 0) {
         if (translucent != 0) {
             useBlend(0x15, renderModeFlags.antialias);
-        } else if (D_800C4FCC != 0) {
+        } else if (sGlyphFlagSet != 0) {
             useBlend(0x17, renderModeFlags.antialias);
         } else {
             useBlend(0x16, renderModeFlags.antialias);
@@ -141,7 +141,7 @@ void drawClippedQuad(f32 x, f32 y, f32 z, f32 w, f32 h, f32 s0, f32 t0, f32 s1, 
         useTexture(0xE);
         useVertexBatch(9);
         useMatrix(0x10);
-        setCombineMode(D_800C4FD0 != 0 ? 5 : 4);
+        setCombineMode(sGlyphPending != 0 ? 5 : 4);
         useRenderMode(7);
         pickBlend(translucent);
         D_800C4FF8 = 0x13;
@@ -155,7 +155,7 @@ void drawClippedQuad(f32 x, f32 y, f32 z, f32 w, f32 h, f32 s0, f32 t0, f32 s1, 
         useTexture(0xE);
         setRdpColor(color);
         useRenderMode(8);
-        if (D_800C4FCC != 0) setCombineMode(1); else setCombineMode(2);
+        if (sGlyphFlagSet != 0) setCombineMode(1); else setCombineMode(2);
         pickBlend(translucent);
         D_800C4FF8 = 0x14;
         syncPipe();
@@ -184,7 +184,7 @@ void drawClippedQuad(f32 x, f32 y, f32 z, f32 w, f32 h, f32 s0, f32 t0, f32 s1, 
             if (x0 < cx0) {  n = (f32)(cx0 - x0); d = (s1 - s0); r = n / w; d = mulf(r, d); x0 = cx0; w = x1 - x0 + 1; s0 += d; }
             if (x1 > cx1) {  n = (f32)(cx1 - x0); d = (s1 - s0); r = n / w; d = mulf(r, d); x1 = cx1; s1 = s0 + d; }
 }        }
-        if (s1 < s0 || t1 < t0 || D_800C4FC0 != 0) {
+        if (s1 < s0 || t1 < t0 || sGlyphIsLarge != 0) {
             func_80134448(x0, y0, x1, y1, s0, t0, s1, t1);
         } else {
             drawTextureRect(x0, y0, x1, y1, s0, t0, s1, t1);

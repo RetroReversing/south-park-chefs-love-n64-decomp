@@ -6,7 +6,7 @@ void setClipBox(s32, s32, s32, s32);
 void getClipBox(s32 *, s32 *, s32 *, s32 *);
 s32 intersectRect(s32 *, s32 *);
 s32 calcNodeRect(s32 *, s32 *, void *, Args10 *);
-s32 func_8020102C(void *, Args10);
+s32 drawSceneNode(void *, Args10);
 
 /* Runs the flagged update for an entry whose flag word has 0x8 set. If the entry also has 0x200 set, it saves the current state, moves the entry, and restores the saved state afterwards when the move succeeded. */ void updateFlaggedEntry(void *entry, Args10 params) {
     s32 restore = 0;
@@ -28,7 +28,7 @@ s32 func_8020102C(void *, Args10);
                     return;
                 }
             }
-            func_8020102C(entry, params);
+            drawSceneNode(entry, params);
             if (restore != 0) {
                 setClipBox(saved[0], saved[2], saved[1], saved[3]);
             }

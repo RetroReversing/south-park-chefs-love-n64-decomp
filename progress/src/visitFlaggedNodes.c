@@ -3,16 +3,16 @@ typedef struct {
     s32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9;
 } Args10;
 
-extern s32 func_8020102C(void *node, Args10 args);
+extern s32 drawSceneNode(void *node, Args10 args);
 
-/* Walks the sibling list starting at first (next pointer at +0x04) and calls func_8020102C on each node whose flag 0x08 (at +0x12) is set. */
+/* Walks the sibling list starting at first (next pointer at +0x04) and calls drawSceneNode on each node whose flag 0x08 (at +0x12) is set. */
 void visitFlaggedNodes(void *first, Args10 args) {
     void *node;
     node = first;
     if (node != NULL) {
         do {
             if (*(u16 *)((s8 *)node + 0x12) & 8) {
-                func_8020102C(node, args);
+                drawSceneNode(node, args);
             }
             node = *(void **)((s8 *)node + 4);
         } while (node != NULL);

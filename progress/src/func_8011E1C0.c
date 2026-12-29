@@ -1,6 +1,6 @@
 extern s16 D_800C0AE8;
-extern s16 D_800C0AEA;
-extern s16 D_800C0AEC;
+extern s16 sHuffBits;
+extern s16 sHuffBitCount;
 extern s16 D_800C0AEE;
 extern s16 D_800C0AF0;
 extern s32 D_800CDAF0;
@@ -23,8 +23,8 @@ u32 func_8011E1C0(s32 *data, u32 rate, s32 *out) {
     D_800C0AEE = 0;
     D_800C0AF0 = 0;
     D_800C0AE8 = 0;
-    D_800C0AEA = 0;
-    D_800C0AEC = 0;
+    sHuffBits = 0;
+    sHuffBitCount = 0;
     *out = D_800CDAF0;
     return (u64)((s64)availableBuffers * 0xF424000) / rate;
 }

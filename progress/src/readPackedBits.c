@@ -8,7 +8,7 @@ typedef struct {
     u16 *m14;
 } Rec;
 
-s32 func_8011C260(s16 *arg0, u16 arg1, u16 arg2, s16 arg3, Rec *arg4) {
+s32 readPackedBits(s16 *arg0, u16 arg1, u16 arg2, s16 arg3, Rec *arg4) {
     u16 sp6;
     u16 sp8;
     s16 i;
