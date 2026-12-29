@@ -1758,14 +1758,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f1764c9614c1e43e753cda8bf8b502ff0b1cfab1c47fb14fd310392ac3798fa3"
  },
  {
-  "function": "func_8012AC38",
-  "text": "Profile probe: this saved C scores 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (58 functions of this project were built with it), 3090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796672766.122027,
-  "score_before": 3090,
-  "score_after": 30
- },
- {
   "function": "copyStateSnapshot",
   "text": "Profile probe: this saved C scores 1540 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (58 functions of this project were built with it), 8900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4085,15 +4077,6 @@
   "score_before": 915,
   "score_after": 915,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:6e07e66b69fe6be8d0aadf49c7cd05937a885ce0758f14149f7301e44b337cea"
- },
- {
-  "function": "func_8012AC38",
-  "text": "Best 30 (98.9%), revision a1ecf9016e23135beec9. Fix that matters: the arg1+0x60 field is a pointer that is dereferenced before the byte read at +(arg0->0x31)*0x10+9 (the draft treated it as an integer offset, giving 285). Remaining 6 rows are all register allocation: target produces the first product's mflo into $v1 and computes sra of the other product in $v0/$v1 differently. Tried: inline byte-address helper, split temp for the first product, commuted factors, field struct views (30/50/35/1570), reordering the two groups as factors (1660, worse). Next step: hoist the arg0->0x20 deref into a local declared after the first product so the first mult's destination becomes $v1.",
-  "by": "claude-haiku-115",
-  "created_at": 1797809706.37005,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c2d419616c589f58504d0da0c04c83cf7937f7ab8517f02f8ec347fd0cbe13f6"
  },
  {
   "function": "seqTicksToSeconds",
@@ -7450,15 +7433,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf75dcc99836a794e63adfb6fc73930a2fd3c23b9037fa8b4f7925efa0d2f39"
  },
  {
-  "function": "func_8012AC38",
-  "text": "The saved draft treats the pointer at arg1+0x60 as an integer; use the corrected candidate as the functional starting point. Corrected version scores 30 with six final register differences. The available source and compiler variants did not improve it.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
-  "by": "codex-gpt-6.1-terra-13",
-  "created_at": 1797891794.148567,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c2d419616c589f58504d0da0c04c83cf7937f7ab8517f02f8ec347fd0cbe13f6"
- },
- {
   "function": "allocTlbSlot",
   "text": "Corrected control flow retains original old index on both paths. Correct candidate score 840; saved score 435 uses the incremented/reset index and is not behaviorally equivalent.\n(The best attempt is now C that does what the game does, score 840: the lower-scoring C before it doesn't.)",
   "by": "codex-gpt-6.1-terra-13",
@@ -9682,5 +9656,31 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
+ },
+ {
+  "function": "func_8012AC38",
+  "text": "Profile probe: this saved C scores 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (58 functions of this project were built with it), 3090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796672766.122027,
+  "score_before": 3090,
+  "score_after": 30
+ },
+ {
+  "function": "func_8012AC38",
+  "text": "Best 30 (98.9%), revision a1ecf9016e23135beec9. Fix that matters: the arg1+0x60 field is a pointer that is dereferenced before the byte read at +(arg0->0x31)*0x10+9 (the draft treated it as an integer offset, giving 285). Remaining 6 rows are all register allocation: target produces the first product's mflo into $v1 and computes sra of the other product in $v0/$v1 differently. Tried: inline byte-address helper, split temp for the first product, commuted factors, field struct views (30/50/35/1570), reordering the two groups as factors (1660, worse). Next step: hoist the arg0->0x20 deref into a local declared after the first product so the first mult's destination becomes $v1.",
+  "by": "claude-haiku-115",
+  "created_at": 1797809706.37005,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c2d419616c589f58504d0da0c04c83cf7937f7ab8517f02f8ec347fd0cbe13f6"
+ },
+ {
+  "function": "func_8012AC38",
+  "text": "The saved draft treats the pointer at arg1+0x60 as an integer; use the corrected candidate as the functional starting point. Corrected version scores 30 with six final register differences. The available source and compiler variants did not improve it.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
+  "by": "codex-gpt-6.1-terra-13",
+  "created_at": 1797891794.148567,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c2d419616c589f58504d0da0c04c83cf7937f7ab8517f02f8ec347fd0cbe13f6"
  }
 ]
