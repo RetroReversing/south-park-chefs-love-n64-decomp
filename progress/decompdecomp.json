@@ -7067,6 +7067,22 @@
    "timeout": 20,
    "function": "applyScreenGridVi",
    "vram": 2148758368
+  },
+  "16934192:2148682032": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80124930",
+   "vram": 2148682032
   }
  },
  "instructions": "",
@@ -7268,7 +7284,8 @@
   "local_source_1073741824239": "common_local_source_1073741824239.h",
   "local_source_1073741824278": "common_local_source_1073741824278.h",
   "local_source_1073741824806": "common_local_source_1073741824806.h",
-  "local_source_1073741824298": "common_local_source_1073741824298.h"
+  "local_source_1073741824298": "common_local_source_1073741824298.h",
+  "code_80100400_1026530": "common_code_80100400_1026530.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -10348,8 +10365,8 @@
   },
   "func_80124930": {
    "vram": 2148682032,
-   "best_score": 7779,
-   "best_by": "permuter"
+   "matched_by": "manual-4cd7f68a166a4f20",
+   "readable": false
   },
   "bindPageRange": {
    "vram": 2148683016,

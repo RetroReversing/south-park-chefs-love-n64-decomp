@@ -5609,14 +5609,6 @@
   "score_after": 2674
  },
  {
-  "function": "func_80124930",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft is a 984-byte boot/init routine: clears D_800D16E8 (0x1977 bytes), fills D_800D29B0 and D_800D1F10 with 0xFF, a loop over 0x1FU entries, a 0x40U loop calling func_80125FE4, several func_8010A650 calls, a DMA-like path via func_8012E934 / func_80139600 / func_801394B8, and a final loop calling func_8010CD80 over D_800D27C0 entries of 0x1C. The draft is not valid C: it has a cast `(s8 * *)` that does not parse, undeclared labels, and misuses of sp slots. Next step: read the struct at D_800D16E8 (offsets 0x12C0, 0x1548-0x156C) with guess_struct, then rewrite from the assembly. Low yield on a first pass; the first useful step is to type the global block.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817138.03107,
-  "score_before": 8284,
-  "score_after": 8284
- },
- {
   "function": "func_80114AD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. The draft is a float matrix routine (1012 bytes): a 3-element pass that builds a 3x3 result with func_80104C0C and func_801148F0/func_80105794, then writes 12 f32 outputs. The draft does not compile: `unset_f0` and `temp_fs1_2` are used before assignment, and `temp_fs0`/`temp_fv1` are assigned from an undeclared `func_8010513C` path. Saved score 9680 under sn-n64-281 -mfp32 (profile probe note). Next step: try_compiler on the saved C under sn-n64-281 as the probe suggests, then fix the float locals (declare f32 temps for the 0x13AE18/0x13AE1C/0x13AE20 constants with read_data) before tuning registers.",
   "by": "claude-haiku-115",
@@ -6182,15 +6174,6 @@
   "score_before": 3900,
   "score_after": 2240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:843866120f4092a954437692c6fdfaa188b95fcf003fd51f0be6a79effabc447"
- },
- {
-  "function": "func_80124930",
-  "text": "Not matched. Saved best 8284 is still the best. My rewrites score 18203 and 18303. Their bodies are simpler than the target, so it is not a near-match.\n\nFrame finding: a u8 buf[0x400] local gives addiu $sp,-0x428. The target is -0x458, so the local is about 0x430 bytes, not 0x400. The target saves $ra, $fp, $s7..$s0 at 0x454..0x43c. Set the buffer to about 0x430 and check the saves.\n\nThe saved handoff C does not compile (invalid `(s8 * *)` casts). Fix that before tuning.\n\nNext step: take the loop shapes from the target asm (a0 as the pointer, v1 as the counter, 33 `move $v0,$v1` and 19 `jal osUnmapTLBAll`), not from the draft.\nAdded a u8 buf[0x400] local to the rewrite body (frame -0x428).\nFrame is now -0x428 (target -0x458); score 18303, still worse than the saved 8284.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819285.235452,
-  "score_before": 8284,
-  "score_after": 8284,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c617964d2de0dc265d33fd04d8a450cc3b5f74d8b3b557e56c046274c121b9b5"
  },
  {
   "function": "updateFrameStats",
@@ -9592,5 +9575,22 @@
   "score_before": 12345,
   "score_after": 6315,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f5a14d13005e1ae9f23383c78c884a93a8b765de52812f2ae3794f460689615e"
+ },
+ {
+  "function": "func_80124930",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft is a 984-byte boot/init routine: clears D_800D16E8 (0x1977 bytes), fills D_800D29B0 and D_800D1F10 with 0xFF, a loop over 0x1FU entries, a 0x40U loop calling func_80125FE4, several func_8010A650 calls, a DMA-like path via func_8012E934 / func_80139600 / func_801394B8, and a final loop calling func_8010CD80 over D_800D27C0 entries of 0x1C. The draft is not valid C: it has a cast `(s8 * *)` that does not parse, undeclared labels, and misuses of sp slots. Next step: read the struct at D_800D16E8 (offsets 0x12C0, 0x1548-0x156C) with guess_struct, then rewrite from the assembly. Low yield on a first pass; the first useful step is to type the global block.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817138.03107,
+  "score_before": 8284,
+  "score_after": 8284
+ },
+ {
+  "function": "func_80124930",
+  "text": "Not matched. Saved best 8284 is still the best. My rewrites score 18203 and 18303. Their bodies are simpler than the target, so it is not a near-match.\n\nFrame finding: a u8 buf[0x400] local gives addiu $sp,-0x428. The target is -0x458, so the local is about 0x430 bytes, not 0x400. The target saves $ra, $fp, $s7..$s0 at 0x454..0x43c. Set the buffer to about 0x430 and check the saves.\n\nThe saved handoff C does not compile (invalid `(s8 * *)` casts). Fix that before tuning.\n\nNext step: take the loop shapes from the target asm (a0 as the pointer, v1 as the counter, 33 `move $v0,$v1` and 19 `jal osUnmapTLBAll`), not from the draft.\nAdded a u8 buf[0x400] local to the rewrite body (frame -0x428).\nFrame is now -0x428 (target -0x458); score 18303, still worse than the saved 8284.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819285.235452,
+  "score_before": 8284,
+  "score_after": 8284,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c617964d2de0dc265d33fd04d8a450cc3b5f74d8b3b557e56c046274c121b9b5"
  }
 ]

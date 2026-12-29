@@ -73120,6 +73120,110 @@
    "vram": 2148758368,
    "unit": "code_801311CC",
    "mode": "rom"
+  },
+  "func_80124930": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "0344b569e8410a860cd54165bc33130e80760896"
+   },
+   "symbols_sha256": "5f4388d02b737215e09ec782a8ec79e3788387e24a893c6041ceb3fc7f8c45ac",
+   "recorded_at": 1798572370.27333,
+   "attempt_id": 1073741840874,
+   "source_sha256": "404f64546e144fba746f1195d3d1d332dfecf3e9de5a04c888e999d83c354551",
+   "header_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c",
+   "context_version": 161,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "da89a208474416a51658568ae87426d0b5d3755466362bb21f0e19649a9e0568",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "0344b569e8410a860cd54165bc33130e80760896",
+     "game_code": "NCYE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--native-cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c"
+   },
+   "target_sha256": "6f746aedafb7bfa438dd6da381d3485d9dcee6fce9d4a0baca8b0db3417b86e6",
+   "relocations_sha256": "d045ac3f531ebf3dd83d64684959ebd3c62ec14514fc2951090d7e7cc7c8f0e2",
+   "vram": 2148682032,
+   "unit": "code_80100400_1026530",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -74096,7 +74200,8 @@
   "a4e4d5182387f081fb0e56e5e7dcdb550f08f5ea86aa6e12a3a2d3205b83ace4": "typedef union { f64 d; struct { u32 sign:1; u32 exp:11; u32 mhi:20; u32 mlo; } s; u32 w[2]; } DU;\nstatic inline void setsign(DU *d, DU *s) { d->s.sign = s->s.sign; }\nstatic inline void signbits(DU *d, u32 v) { d->s.sign = v; }\nstatic inline f64 copysignD(f64 a, f64 b) { ((DU *)&a)->s.sign = ((DU *)&b)->s.sign; return a; }\nstatic inline void sg2(DU *d) { u32 v = d->s.sign; d->s.sign = v; }\nstatic inline void sg3(DU *d, f64 y) { d->s.sign = ((DU *)&y)->s.sign; }\nstatic inline f64 cs(f64 a, f64 b) { DU p, q; p.d = a; q.d = b; p.s.sign = q.s.sign; return p.d; }\nstatic inline f64 cs2(f64 a, u32 w) { DU p; p.d = a; p.s.sign = w >> 31; return p.d; }\nstatic inline f64 cs3(f64 a, f64 b) { ((DU *)&a)->s.sign = ((DU *)&b)->s.sign; return a; }\nf64 ldexpDouble(f64 x, s32 n) {\n    DU *u = (DU *)&x;\n    u32 hx = u->w[0];\n    u32 k;\n\n    k = hx >> 20;\n    k &= 0x7FF;\n\n    if (k != 0) {\n        if (k < 0x7FF) {\n            k += n;\n            if (k != 0) {\n                if (k < 0x7FF) {\n                    u->s.exp = k;\n                    return x;\n                }\n                if (n >= 0) {\n                huge:\n                    { u32 sg = u->s.sign; x = *(f64 *) 0x13A0C0; u->s.sign = sg; }\n                    return x;\n                }\n                if (k < -53) {\n                    x = 0;\n                    u->s.sign = hx >> 31;\n                    return x;\n                }\n            }\n            u->s.exp = 1;\n            x *= ldexpDouble(*(f64 *) 0x13A0C8, k - 1);\n            return x;\n        }\n        if (u->s.mhi == 0 && u->w[1] == 0) {\n            if (n >= 0) {\n                goto huge;\n            }\n            u->s.sign = hx >> 31;\n        }\n        return x;\n    }\n    if (u->s.mhi == 0 && u->w[1] == 0) {\n        return x;\n    }\n    return ldexpDouble(x * ldexpDouble(*(f64 *) 0x13A0D0, 53), n - 53);\n}\n",
   "fa1dee315b74a2e805fd5e0d74f2289369608ef6c6fffe638cf63dc0211d6312": "typedef struct {\n    u32 cmd;\n    s32 slot;\n    char reply[0x1C];\n    union { s32 i; f32 f; } f24;\n    f32 f28;\n    char pad2C[8];\n    s32 f34;\n} SaveReq;\n\ntypedef struct {\n    char pad0[8];\n    char data[0x6C];\n    s32 f74;\n    s32 f78;\n    s32 pad7C;\n    f32 f80;\n    s32 f84;\n    s32 status;\n    s32 f8C;\n    s32 *f90;\n} SaveSlotRec_;\n\nextern SaveSlotRec_ saveSlots[];\nvoid validateSaveSlot(SaveReq *);\nvoid readSaveEntry(SaveReq *);\nvoid refreshSaveSlotStatus(SaveReq *);\nvoid initFileSlot(SaveReq *);\nvoid checkSaveSlot(SaveReq *);\ns32 func_8021E000(void *);\ns32 osSendMesg(void *, void *, s32);\n\nvoid func_8011F61C(SaveReq *req) {\n    s32 i;\n\n    switch (req->cmd) {\n    case 0:\n        break;\n    case 16:\n        saveSlots[req->slot].f84 = 0;\n        saveSlots[req->slot].f78 = req->f28 * *(f32 *) 0x13B1C8;\n        saveSlots[req->slot].f80 = req->f24.f;\n        break;\n    case 17:\n        saveSlots[req->slot].f84 = 0;\n        saveSlots[req->slot].f74 = 0;\n        saveSlots[req->slot].f78 = 0;\n        break;\n    case 18:\n        saveSlots[req->slot].f84 = 1;\n        break;\n    case 19:\n        saveSlots[req->slot].f84 = 0;\n        break;\n    case 1:\n        for (i = 0; i < 4; i++) {\n            if (saveSlots[i].status == 0) {\n                saveSlots[i].status = -1;\n            }\n        }\n        break;\n    case 2:\n        validateSaveSlot(req);\n        break;\n    case 3:\n        readSaveEntry(req);\n        break;\n    case 4:\n        refreshSaveSlotStatus(req);\n        break;\n    case 5:\n        initFileSlot(req);\n        break;\n    case 6:\n        checkSaveSlot(req);\n        break;\n    case 7:\n        if (saveSlots[req->slot].status == -2) {\n            if (func_8021E000(saveSlots[req->slot].data) == 0) {\n                saveSlots[req->slot].status = -1;\n            }\n        }\n        if (saveSlots[req->slot].status == -1) {\n            req->f24.i = 0;\n        } else {\n            req->f24.i = saveSlots[req->slot].status;\n        }\n        break;\n    case 8:\n        if (saveSlots[req->slot].status == 0) {\n            req->f34 = saveSlots[req->slot].f8C;\n        }\n        req->f24.i = saveSlots[req->slot].status;\n        break;\n    }\n    osSendMesg(req->reply, 0, 1);\n}\n",
   "ed031c9908d96893d7a0fdb3b8fea4643f964fa835e26de6903f6ac506f2d2a1": "typedef struct { f32 x, y, z; } V3;\ntypedef struct { V3 v; f32 w; } Row;\nf32 sqrtf(f32);\nextern f32 D_0013A508, D_0013A50C, D_0013A510, D_0013A514;\nstatic inline f32 safeSqrt(f32 m) {\n    if (m <= 0.0f) {\n        return 0.0f;\n    }\n    return sqrtf(m);\n}\nstatic inline void normalize(V3 *v) {\n    f32 mag;\n    f32 inv;\n    mag = v->x * v->x + v->y * v->y + v->z * v->z;\n    if (mag == 0.0f) {\n        mag = D_0013A508;\n    }\n    inv = D_0013A50C / safeSqrt(mag);\n    v->x *= inv;\n    v->y *= inv;\n    v->z *= inv;\n}\nstatic inline void cross(V3 *o, V3 *a, V3 *b) {\n    V3 t;\n    t.x = a->y * b->z - a->z * b->y;\n    t.y = a->z * b->x - a->x * b->z;\n    t.z = a->x * b->y - a->y * b->x;\n    *o = t;\n}\nstatic inline void copy(V3 *d, V3 *s) {\n    d->x = s->x;\n    d->y = s->y;\n    d->z = s->z;\n}\nvoid func_80104270(Row *m) {\n    V3 a;\n    V3 b;\n    V3 c;\n    f32 mag;\n    f32 inv;\n    a.x = m[0].v.x;\n    a.y = m[0].v.y;\n    a.z = m[0].v.z;\n    b.x = m[1].v.x;\n    b.y = m[1].v.y;\n    b.z = m[1].v.z;\n    normalize(&a);\n    mag = b.x * b.x + b.y * b.y + b.z * b.z;\n    if (mag == 0.0f) {\n        mag = D_0013A510;\n    }\n    inv = D_0013A514 / safeSqrt(mag);\n    b.x *= inv;\n    b.y *= inv;\n    b.z *= inv;\n    cross(&c, &a, &b);\n    cross(&b, &c, &a);\n    copy(&m[0].v, &a);\n    m[1].v.x = b.x;\n    m[1].v.y = b.y;\n    m[1].v.z = b.z;\n    m[2].v.x = c.x;\n    m[2].v.y = c.y;\n    m[2].v.z = c.z;\n}\n",
-  "3e02ea5093c11dd304222a7ea6efbcc746410b0591be93acbd57a3a98d05467d": "typedef struct { s16 start; s16 end; } __attribute__((aligned(4))) Span;\ntypedef union { s32 w; struct { s16 start; s16 end; } h; } Vert;\ntypedef struct { u32 offset : 16; u32 scale : 16; } Scale;\ntypedef struct {\n    u32 origin;\n    Scale yScale;\n    Vert vStart;\n    u32 vBurst;\n    u32 vIntr;\n} FieldRegs;\ntypedef struct {\n    u8 type;\n    u32 ctrl;\n    u32 width;\n    u32 burst;\n    u32 vSync;\n    u32 hSync;\n    u32 leap;\n    Span hStart;\n    u32 xScale;\n    u32 vCurrent;\n    FieldRegs fld[2];\n} ViMode;\ntypedef struct {\n    s32 width;\n    s32 height;\n    u8 pad8[0x110];\n    s32 modeIndex;\n    ViMode mode;\n    s32 adjustX;\n    s32 adjustY;\n    s32 adjustW;\n    s32 adjustH;\n} Screen;\n\nextern s32 osTvType;\nextern ViMode D_800C5170[];\nextern Screen screenGrid;\n\nvoid audioPeekFrameMsg(void);\nvoid copyChunk(void *, void *, s32);\nvoid osViSetMode(void *);\nvoid osViSetSpecialFeatures(u32);\n\nvoid applyScreenGridVi(s32 x, s32 y, s32 w, s32 h) {\n    Vert vs[2];\n    Vert orig[2];\n    Span hStart;\n    Span origH;\n    Scale yScale;\n    u32 xScale;\n    s32 lines;\n    s32 half;\n    s16 top;\n    s16 bottom;\n    s32 width = screenGrid.width;\n    s32 height = screenGrid.height;\n\n    x = -(x + screenGrid.adjustX);\n    y = -(y + screenGrid.adjustY);\n    w = -(w + screenGrid.adjustW);\n    h = -(h + screenGrid.adjustH);\n    audioPeekFrameMsg();\n    copyChunk(&screenGrid.mode, &D_800C5170[screenGrid.modeIndex], 0x50);\n    half = h / 2;\n    h *= 2;\n//{\n    hStart = screenGrid.mode.hStart;\n    { Span tmp = hStart; origH = tmp; }\n    hStart.start = origH.start + w / 2 - x;\n    yScale = screenGrid.mode.fld[0].yScale;\n    hStart.end = origH.end - w * 2 - x;\n    vs[0] = screenGrid.mode.fld[0].vStart;\n    orig[0] = vs[0];\n    bottom = orig[0].h.end - h - y;\n    vs[1] = screenGrid.mode.fld[1].vStart;\n    top = orig[0].h.start + half - y;\n    vs[0].h.start = top;\n    orig[1] = vs[1];\n    vs[0].h.end = bottom;\n    vs[1].h.start = orig[1].h.start + half - y;\n    vs[1].h.end = orig[1].h.end - h - y;\n//}\n    xScale = (width << 10) / (hStart.end - hStart.start);\n    if (osTvType == 1) {\n        yScale.scale = ((height - 6) << 11) / (bottom - top);\n    } else {\n        yScale.scale = (height << 11) / (bottom - top);\n    }\n    vs[0].h.end -= 3;\n    vs[1].h.end -= 3;\n    if (vs[0].h.end > orig[0].h.end) {\n        vs[0].h.end = orig[0].h.end;\n    }\n    if (vs[1].h.end > orig[1].h.end) {\n        vs[1].h.end = orig[1].h.end;\n    }\n    if (hStart.end > origH.end) {\n        hStart.end = origH.end;\n    }\n    screenGrid.mode.fld[0].yScale = yScale;\n    screenGrid.mode.fld[1].yScale = yScale;\n    screenGrid.mode.fld[0].origin = 0;\n    screenGrid.mode.fld[1].origin = width * 2;\n    screenGrid.mode.width = width;\n    screenGrid.mode.xScale = xScale;\n    screenGrid.mode.hStart = hStart;\n    screenGrid.mode.fld[0].vStart = vs[0];\n    screenGrid.mode.fld[1].vStart = vs[1];\n    osViSetMode(&screenGrid.mode);\n    osViSetSpecialFeatures(0x42);\n    if (osTvType == 1) {\n        screenGrid.mode.leap = 0x0C420C42;\n        screenGrid.mode.hSync = 0xC0C;\n    }\n}\n"
+  "3e02ea5093c11dd304222a7ea6efbcc746410b0591be93acbd57a3a98d05467d": "typedef struct { s16 start; s16 end; } __attribute__((aligned(4))) Span;\ntypedef union { s32 w; struct { s16 start; s16 end; } h; } Vert;\ntypedef struct { u32 offset : 16; u32 scale : 16; } Scale;\ntypedef struct {\n    u32 origin;\n    Scale yScale;\n    Vert vStart;\n    u32 vBurst;\n    u32 vIntr;\n} FieldRegs;\ntypedef struct {\n    u8 type;\n    u32 ctrl;\n    u32 width;\n    u32 burst;\n    u32 vSync;\n    u32 hSync;\n    u32 leap;\n    Span hStart;\n    u32 xScale;\n    u32 vCurrent;\n    FieldRegs fld[2];\n} ViMode;\ntypedef struct {\n    s32 width;\n    s32 height;\n    u8 pad8[0x110];\n    s32 modeIndex;\n    ViMode mode;\n    s32 adjustX;\n    s32 adjustY;\n    s32 adjustW;\n    s32 adjustH;\n} Screen;\n\nextern s32 osTvType;\nextern ViMode D_800C5170[];\nextern Screen screenGrid;\n\nvoid audioPeekFrameMsg(void);\nvoid copyChunk(void *, void *, s32);\nvoid osViSetMode(void *);\nvoid osViSetSpecialFeatures(u32);\n\nvoid applyScreenGridVi(s32 x, s32 y, s32 w, s32 h) {\n    Vert vs[2];\n    Vert orig[2];\n    Span hStart;\n    Span origH;\n    Scale yScale;\n    u32 xScale;\n    s32 lines;\n    s32 half;\n    s16 top;\n    s16 bottom;\n    s32 width = screenGrid.width;\n    s32 height = screenGrid.height;\n\n    x = -(x + screenGrid.adjustX);\n    y = -(y + screenGrid.adjustY);\n    w = -(w + screenGrid.adjustW);\n    h = -(h + screenGrid.adjustH);\n    audioPeekFrameMsg();\n    copyChunk(&screenGrid.mode, &D_800C5170[screenGrid.modeIndex], 0x50);\n    half = h / 2;\n    h *= 2;\n//{\n    hStart = screenGrid.mode.hStart;\n    { Span tmp = hStart; origH = tmp; }\n    hStart.start = origH.start + w / 2 - x;\n    yScale = screenGrid.mode.fld[0].yScale;\n    hStart.end = origH.end - w * 2 - x;\n    vs[0] = screenGrid.mode.fld[0].vStart;\n    orig[0] = vs[0];\n    bottom = orig[0].h.end - h - y;\n    vs[1] = screenGrid.mode.fld[1].vStart;\n    top = orig[0].h.start + half - y;\n    vs[0].h.start = top;\n    orig[1] = vs[1];\n    vs[0].h.end = bottom;\n    vs[1].h.start = orig[1].h.start + half - y;\n    vs[1].h.end = orig[1].h.end - h - y;\n//}\n    xScale = (width << 10) / (hStart.end - hStart.start);\n    if (osTvType == 1) {\n        yScale.scale = ((height - 6) << 11) / (bottom - top);\n    } else {\n        yScale.scale = (height << 11) / (bottom - top);\n    }\n    vs[0].h.end -= 3;\n    vs[1].h.end -= 3;\n    if (vs[0].h.end > orig[0].h.end) {\n        vs[0].h.end = orig[0].h.end;\n    }\n    if (vs[1].h.end > orig[1].h.end) {\n        vs[1].h.end = orig[1].h.end;\n    }\n    if (hStart.end > origH.end) {\n        hStart.end = origH.end;\n    }\n    screenGrid.mode.fld[0].yScale = yScale;\n    screenGrid.mode.fld[1].yScale = yScale;\n    screenGrid.mode.fld[0].origin = 0;\n    screenGrid.mode.fld[1].origin = width * 2;\n    screenGrid.mode.width = width;\n    screenGrid.mode.xScale = xScale;\n    screenGrid.mode.hStart = hStart;\n    screenGrid.mode.fld[0].vStart = vs[0];\n    screenGrid.mode.fld[1].vStart = vs[1];\n    osViSetMode(&screenGrid.mode);\n    osViSetSpecialFeatures(0x42);\n    if (osTvType == 1) {\n        screenGrid.mode.leap = 0x0C420C42;\n        screenGrid.mode.hSync = 0xC0C;\n    }\n}\n",
+  "404f64546e144fba746f1195d3d1d332dfecf3e9de5a04c888e999d83c354551": "typedef struct LruNode { u8 pad0[0xA]; u8 slot; u8 padB[5]; } LruNode;\ntypedef struct { u16 key; u8 a; u8 b; } Slot;\ntypedef struct Region {\n    struct Region *next;\n    u16 base;\n    u16 count;\n    s32 type;\n    s32 rom;\n    u8 *table;\n    s32 pad14;\n} Region;\ntypedef struct {\n    u8 pad0[0x2C];\n    u8 q0[0x18];\n    s32 m0[0x21];\n    u8 padC8[0x828 - 0xC8];\n    LruNode nodes[0x40];\n    u8 padC28[0x10D8 - 0xC28];\n    u8 q1[0x18];\n    s32 m1[8];\n    u8 q2[0x18];\n    s32 m2[8];\n    u8 q3[0x18];\n    s32 m3[0x20];\n    u8 pad11E0[0x12C0 - 0x11E0];\n    s32 lru[2];\n    u8 pageTable[0x200];\n    Slot slots[0x1F];\n    u8 pad1544[0x1544 - 0x1544];\n    Region regions[2];\n} Block;\ntypedef struct { u16 pad0[6]; u16 count; u16 padE[2]; } Header;\ntypedef struct { u8 pad0[0x48]; s32 start; s32 end; } NmiBuffer;\ntypedef struct { u8 pad0[0x1C]; } Msg;\ntypedef struct { u8 pad0[0x108]; Msg msgs[8]; } QueueBlock;\n\nextern Block blockTemplate;\nextern u8 D_800D29B0[];\nextern u8 pageSlotTable[];\nextern u8 D_8000031C[];\nextern s32 D_800D2C58[];\nextern u16 D_800D305C;\nextern QueueBlock D_800D27C0;\nvoid initMesgQueue(void *, void *, s32);\nvoid lruAppend(void *, void *);\nvoid osUnmapTLBAll(void);\nvoid sendRequestAndWait(s32, void *, s32);\nvoid buildOffsetTable(s32 *, s32, u16 *, s32);\ns32 getOsMemSize(void);\nvoid func_80139600(void *, void *, s32, s32);\nvoid func_801394B8(s32, u32, void *, u32, u32, s32);\nvoid osWritebackDCacheAll(void);\nvoid osInvalDCache(void *, s32);\nvoid func_8010B470(void *, s32);\ns32 osSendMesg(void *, void *, s32);\nvoid startSystemThreads(void);\n\nstatic inline void clear(u8 *p, u32 n) {\n    while (n-- > 0) {\n        *p++ = 0;\n    }\n}\nstatic inline void fill(s32 c, u8 *p, u32 n) {\n    while (n-- > 0) {\n        *p++ = c;\n    }\n}\n\nvoid func_80124930(void) {\n    Header header;\n    NmiBuffer *nmi;\n    u16 sizes[0x200];\n    s32 start;\n    s32 end;\n    u32 pages;\n    s32 mapped;\n    s32 count;\n    s32 offset;\n    u32 i;\n\n    clear((u8 *)&blockTemplate, 0x1978);\n    fill(0xFF, D_800D29B0, 0x200);\n    fill(0xFF, pageSlotTable, 0x400);\n    osUnmapTLBAll();\n    for (i = 0; i < 0x1F; i++) {\n        blockTemplate.slots[i].key = 0xFFFF;\n        blockTemplate.slots[i].a = 0xFF;\n        blockTemplate.slots[i].b = 0xFF;\n    }\n    blockTemplate.lru[1] = 0;\n    blockTemplate.lru[0] = 0;\n    for (i = 0; i < 0x40; i++) {\n        lruAppend(blockTemplate.lru, &blockTemplate.nodes[i]);\n        blockTemplate.nodes[i].slot = i;\n    }\n    initMesgQueue(blockTemplate.q0, blockTemplate.m0, 0x21);\n    initMesgQueue(blockTemplate.q1, blockTemplate.m1, 8);\n    initMesgQueue(blockTemplate.q2, blockTemplate.m2, 8);\n    initMesgQueue(blockTemplate.q3, blockTemplate.m3, 0x20);\n    nmi = (NmiBuffer *)D_8000031C;\n    start = nmi->start;\n    end = nmi->end;\n    if (start == 0 || start == end) {\n        pages = 0;\n        count = 0;\n        mapped = 0;\n    } else {\n        pages = (u32)(end - start + 0xFFF) >> 12;\n        mapped = (pages + 1) & ~1;\n        sendRequestAndWait(end, &header, 0x14);\n        count = header.count;\n    }\n    blockTemplate.regions[0].base = 0x200;\n    blockTemplate.regions[0].rom = start;\n    blockTemplate.regions[0].count = pages;\n    blockTemplate.regions[0].table = blockTemplate.pageTable;\n    blockTemplate.regions[0].type = 0;\n    if (count != 0) {\n        blockTemplate.regions[0].next = &blockTemplate.regions[1];\n        blockTemplate.regions[1].base = mapped + 0x200;\n        blockTemplate.regions[1].type = 1;\n        blockTemplate.regions[1].rom = end;\n        blockTemplate.regions[1].count = count;\n        blockTemplate.regions[1].table = blockTemplate.pageTable + mapped;\n        blockTemplate.regions[1].next = 0;\n    } else {\n        blockTemplate.regions[0].next = 0;\n    }\n    offset = 0;\n    if (count != 0) {\n        sendRequestAndWait(end, &header, 0x14);\n        { char *base = (char *)(&header - 1); offset = end + ((char *)&header - base); }\n        sendRequestAndWait(offset, sizes, header.count * 2);\n        offset += header.count * 2;\n        buildOffsetTable(D_800D2C58, offset, sizes, header.count);\n    }\n    if (pages != 0 && getOsMemSize() > 0x5FFFFF) {\n        sendRequestAndWait(blockTemplate.regions[0].rom, (void *)0x80600000, blockTemplate.regions[0].count << 12);\n        if (count != 0) {\n            u8 *dst = (u8 *)(((mapped << 12) + 0x600000) | 0x80000000);\n            s32 src = offset;\n            u16 *p = sizes;\n            for (i = 0; i < blockTemplate.regions[1].count; i++) {\n                s32 size = *p;\n                s32 n = (size + 1) & ~1;\n                sendRequestAndWait(src, dst + 0x1000, n);\n                func_80139600(dst + 0x1000, dst, size, 0x1000);\n                p++;\n                src += n;\n                dst += 0x1000;\n            }\n        }\n        func_801394B8(0, 0x1FE000, (void *)0x200000, 0x600000, 0x700000, 7);\n        D_800D305C = 1;\n    }\n    osWritebackDCacheAll();\n    osInvalDCache((void *)0x80000000, 0x800000);\n    func_8010B470((void *)0x80000000, 0x800000);\n    for (i = 0; i < 8; i++) {\n        osSendMesg(&D_800D27C0, &D_800D27C0.msgs[i], 1);\n    }\n    startSystemThreads();\n}\n"
  },
  "headers": {
   "6dae1afb6e768c6dd2b6130afce91a5fec90fdea8a790d79d413975ffc715ba8": "/* context.h for South Park: Chef's L: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Music sequencer states (musicState). */\n#define MUSIC_STATE_IDLE          0x10\n#define MUSIC_STATE_STOP_WAIT     0x20\n#define MUSIC_STATE_STOPPING      0x40\n#define MUSIC_STATE_LOAD          0x80\n#define MUSIC_STATE_FADE_WAIT     0x100\n#define MUSIC_STATE_CHANGE        0x200\n\ntypedef struct {\n    char pad0[0x1C10];\n    f32 baseX;          /* 0x1C10: rest position used by the wobble */\n    f32 baseY;\n    f32 baseZ;\n    f32 orbitPhase;     /* 0x1C1C: phase of the orbit wobble */\n} SwayState;\n\n/* Virtual page cache for the TLB fault handler (handleTlbFault). */\ntypedef struct PageSlot {\n    struct PageSlot *next;\n    struct PageSlot **prev;\n    u16 page;           /* 0x08: virtual page held here, 0xFFFF if none */\n    u8 index;           /* 0x0A: physical slot number */\n    u8 owner;           /* 0x0B: 0xFF when the slot is unbound */\n    u8 pad_0C[4];\n} PageSlot;\n\ntypedef struct PageEntry {\n    u8 pad0[4];\n    u16 firstPage;\n    u8 pad6[2];\n    s32 compressed;\n    u32 romBase;\n    u8 *slotIndex;      /* one byte per page: physical slot, 0xFF if not resident */\n    u32 pageOffsets[1]; /* compressed-data offsets, indexed from firstPage - 1 */\n} PageEntry;\n\ntypedef struct PageMsg {\n    s32 unk0;\n    u32 src;\n    s32 size;\n    s16 type;           /* 1 = compressed, 0 = raw */\n    s16 page;\n    PageSlot *slot;\n    struct FaultThread *thread;\n    u8 *entry;\n} PageMsg;\n\ntypedef struct FaultThread {\n    u8 pad0[0x12];\n    u16 flags;\n    u8 pad14[3];\n    u8 id;\n    u8 pad18[0x108];\n    u32 cause;\n    u32 badvaddr;\n} FaultThread;\n\ntypedef struct PageCache {\n    s32 unk0;\n    s32 faults;\n    s32 packed;\n    s32 raw;\n    u32 addr;\n    u8 pad14[0x828 - 0x14];\n    PageSlot slots[139];\n    u8 msgQueue[0x1E8];\n    u8 lru[8];          /* head/tail of the slot LRU list: head is reclaimed first */\n} PageCache;\n\nextern PageCache pageCache;\n",
