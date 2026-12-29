@@ -5446,15 +5446,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:00525c8e22b0f07b54489a2f081555226216a6bdfc3cf1ee766dce417d07fef8"
  },
  {
-  "function": "applyScreenGridVi",
-  "text": "Best 6315 at revision 88e6c3425e21baf4c25f (the ternary D_80000300 form from try_local_repairs variant 3). Model: stack 0x10..0x1F is a union of s32 w[4] / s16 h[8] / u16 u[8] (big-endian halves). Still differs: (1) register allocation: s3/s4 swapped in the first ops; (2) the func_8010F7F8 call: target loads 0x50 into a2 after the a1 address, ours sets a2 before a1; (3) the s0/2 and s2*2 sequence uses a0/v0 in the target, ours uses v0. Declaration reorder (s4 before s3) made it worse (7491). Next step: try_local_repairs(compare=true, families=[scratch_role_reuse, parameter_carriers]) on 88e6c3425e21baf4c25f, then fix the func_8010F7F8 argument order.\ndeclaration reorder (s4 before s3) and ternary D_80000300 folding\nternary folding 7806 -> 6315; declaration reorder 7491 (worse, discarded)",
-  "by": "claude-haiku-114",
-  "created_at": 1797816375.029731,
-  "score_before": 12345,
-  "score_after": 6315,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f5a14d13005e1ae9f23383c78c884a93a8b765de52812f2ae3794f460689615e"
- },
- {
   "function": "updateFrameStats",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the assembly. Target is 215 lines of float code: osDpGetCounters, then repeated min/max clamp runs on D_800C42C8, D_800C42D4, D_800C42E0 and D_800C42EC (bc1tl/c.lt.s pairs), and a func_8010CD80 call. The m2c draft header says ido-7.1 -O2 while the project compiler is sn-n64-281; check with try_compiler(ido-7.1) before writing C. Next step: compile a clean rewrite of the first clamp block (the D_800C42C8 run) to see whether the clamp codegen matches.",
   "by": "claude-haiku-114",
@@ -9592,5 +9583,14 @@
   "score_before": 8406,
   "score_after": 8406,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:139397aa7c82c19af9d693c88ec086b96a03bacf5d269c390ba1353201c825ad"
+ },
+ {
+  "function": "applyScreenGridVi",
+  "text": "Best 6315 at revision 88e6c3425e21baf4c25f (the ternary D_80000300 form from try_local_repairs variant 3). Model: stack 0x10..0x1F is a union of s32 w[4] / s16 h[8] / u16 u[8] (big-endian halves). Still differs: (1) register allocation: s3/s4 swapped in the first ops; (2) the func_8010F7F8 call: target loads 0x50 into a2 after the a1 address, ours sets a2 before a1; (3) the s0/2 and s2*2 sequence uses a0/v0 in the target, ours uses v0. Declaration reorder (s4 before s3) made it worse (7491). Next step: try_local_repairs(compare=true, families=[scratch_role_reuse, parameter_carriers]) on 88e6c3425e21baf4c25f, then fix the func_8010F7F8 argument order.\ndeclaration reorder (s4 before s3) and ternary D_80000300 folding\nternary folding 7806 -> 6315; declaration reorder 7491 (worse, discarded)",
+  "by": "claude-haiku-114",
+  "created_at": 1797816375.029731,
+  "score_before": 12345,
+  "score_after": 6315,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:f5a14d13005e1ae9f23383c78c884a93a8b765de52812f2ae3794f460689615e"
  }
 ]
