@@ -45,11 +45,11 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x801278D0` | `func_801278D0` |  | Calls alSndpPlay | Matched C |
 | `0x80127AD8` | `func_80127AD8` |  | Calls alSndpDelete | Matched C |
 | `0x801285D0` | `func_801285D0` |  | Calls alEvtqNew, alSynAddPlayer | Matched C |
-| `0x80128740` | `func_80128740` |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
+| `0x80128740` | [func\_80128740](../progress/src/func_80128740.c "[[func_80128740]]") |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
 | `0x80128DBC` | `func_80128DBC` |  | Calls __mapVoice | Not matched yet |
 | `0x80129648` | `func_80129648` |  | Calls alLink, alUnlink | Matched C |
 | `0x8012989C` | `func_8012989C` |  | Calls alEvtqNew, alSynAddPlayer | Not matched yet |
-| `0x80129A24` | `func_80129A24` |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
+| `0x80129A24` | [func\_80129A24](../progress/src/func_80129A24.c "[[func_80129A24]]") |  | Calls __seqpStopOsc, alEvtqFlushType, alEvtqNextEvent and 2 more | Not matched yet |
 | `0x80129F60` | `func_80129F60` |  | Calls __alSeqNextDelta | Matched C |
 | `0x8012A104` | `func_8012A104` |  | Calls __mapVoice | Not matched yet |
 | `0x8012AD08` | `func_8012AD08` |  | Calls alLink, alUnlink | Matched C |
