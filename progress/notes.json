@@ -6097,15 +6097,6 @@
   "score_after": 27052
  },
  {
-  "function": "loadGlyphTexture",
-  "text": "Not matched. Saved best (1946e93b9324ea8fc368) stays at 21785 (316 differing rows). try_local_repairs compare: narrow_widening 21825 (worse), symbol_address_local 28276 (worse), temporary_hoist 21785 (no change). Compile check of the unchanged candidate: 21785, 381 vs 393 insns. First mismatch is a register-only difference at the NULL check: the target branches on $a0 before the arg0 copy, while the candidate branches on $s1. The larger problem is the output pattern: the target keeps the display-list write pointer in a register (addiu $v1,$v1,8 x12, sw $v1 via %lo(D_800C5040) x9, move $a1,$v1 x9), while the candidate re-reads the global D_800C5040 and shifts/masks with sll/lhu on the arg0 record (lhu 8($a3) x6). Next step: make a single local write pointer (`Gfx *p = D_800C5040;`) that advances by 8 per command and is stored back once per case, then re-diff.",
-  "by": "claude-haiku-114",
-  "created_at": 1797817776.571158,
-  "score_before": 21785,
-  "score_after": 21785,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:79b28f3cb1a3f74b01c0fb0623825fdb8d0d231f17e2023e4fbc628d3dfc027d"
- },
- {
   "function": "func_802007F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read, not compiled. 2100-byte function with a rough machine draft: it calls func_80201608 (the 374-insn function another agent left at 13122), func_80112278 (the allocator), and several matched helpers. The draft has unresolved goto/label structure and undeclared locals in the loop around 0x800E0000, so it cannot compile as written. Next step: first clean the control flow around the func_80112278 allocation and the per-glyph loop, then compile.",
   "by": "claude-haiku-115",
@@ -9682,5 +9673,14 @@
   "score_before": 23777,
   "score_after": 20794,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
+ },
+ {
+  "function": "loadGlyphTexture",
+  "text": "Not matched. Saved best (1946e93b9324ea8fc368) stays at 21785 (316 differing rows). try_local_repairs compare: narrow_widening 21825 (worse), symbol_address_local 28276 (worse), temporary_hoist 21785 (no change). Compile check of the unchanged candidate: 21785, 381 vs 393 insns. First mismatch is a register-only difference at the NULL check: the target branches on $a0 before the arg0 copy, while the candidate branches on $s1. The larger problem is the output pattern: the target keeps the display-list write pointer in a register (addiu $v1,$v1,8 x12, sw $v1 via %lo(D_800C5040) x9, move $a1,$v1 x9), while the candidate re-reads the global D_800C5040 and shifts/masks with sll/lhu on the arg0 record (lhu 8($a3) x6). Next step: make a single local write pointer (`Gfx *p = D_800C5040;`) that advances by 8 per command and is stored back once per case, then re-diff.",
+  "by": "claude-haiku-114",
+  "created_at": 1797817776.571158,
+  "score_before": 21785,
+  "score_after": 21785,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:79b28f3cb1a3f74b01c0fb0623825fdb8d0d231f17e2023e4fbc628d3dfc027d"
  }
 ]
