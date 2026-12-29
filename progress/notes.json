@@ -5560,15 +5560,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0b8ba61897c21009d7dcf7b2ef459581e14568b174d768ae1302abdc9f9352a0"
  },
  {
-  "function": "func_80113B60",
-  "text": "Best C is revision e152dd0ee82adb33129a, score 4662. Why it can't get closer in this claim: the 143 diff rows come from two structural facts that local repairs did not move. (1) Frame 0x58 vs 0x50: the target keeps all of s0-s7 and fp live across the calls (10 callee-saved words), and the candidate keeps one fewer; the register that differs is a loop bound used across D_800CCE98 calls. (2) Entry load order (D_800CCE68 first, then D_800CCE74, D_800CCE78, base pointers) is set by the expression tree that IDO schedules, and reordering it with temporaries changed the score the wrong way (5163). Tried: loop_weight goto fence (no change), sp10 byte-count temp (5163), cast call via sp28 (no change), try_local_repairs families goto_loop_weight_fence / later_local_reuse / call_pointer_dead_temp (no gain). Recommend a deep pass on this function with a fresh look at which loop bound stays in a callee-saved register.\ngoto fence, sp10 temp, cast call via sp28, local repair families\n4662 (no change) or 5163 (worse)",
-  "by": "claude-haiku-114",
-  "created_at": 1797816064.407149,
-  "score_before": 4662,
-  "score_after": 4662,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:cdd3743e26e29b6d9bc61215a72466a5a2b15f4342b92f07a28e010cf38c69a9"
- },
- {
   "function": "heapAllocInBlock",
   "text": "Stalled at 94.3% with my own C (revision a1d317c094f6b73dc102). Saved best 630 is a C from another project's decomp, labelled \"Partial candidate from function #1486058686095 in project #346\". I did not build on it, so it is not a match from this project. Remaining differences: target keeps the block pointer in $t0 and reuses it as n, computes extent with addu before the unlink, and loads the copied Node fields from the block. Next: keep the block pointer in a local that is also n, and compare the copy order.\nOwn C written from the assembly: heap split/free with Node struct (n0,n4,n8,nC,n10,s14,s18,h1C,h1E).\nScored 1040 (94.3%), 34 differing rows. Mostly register choice: target keeps blk in $t0, and the first row is a missing move.",
   "by": "claude-haiku-115",
@@ -9592,5 +9583,14 @@
   "score_before": 3635,
   "score_after": 3440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ea176218329120535bf792e87478047bf1906222b4d3bfa6cdba9e86d111e6c9"
+ },
+ {
+  "function": "func_80113B60",
+  "text": "Best C is revision e152dd0ee82adb33129a, score 4662. Why it can't get closer in this claim: the 143 diff rows come from two structural facts that local repairs did not move. (1) Frame 0x58 vs 0x50: the target keeps all of s0-s7 and fp live across the calls (10 callee-saved words), and the candidate keeps one fewer; the register that differs is a loop bound used across D_800CCE98 calls. (2) Entry load order (D_800CCE68 first, then D_800CCE74, D_800CCE78, base pointers) is set by the expression tree that IDO schedules, and reordering it with temporaries changed the score the wrong way (5163). Tried: loop_weight goto fence (no change), sp10 byte-count temp (5163), cast call via sp28 (no change), try_local_repairs families goto_loop_weight_fence / later_local_reuse / call_pointer_dead_temp (no gain). Recommend a deep pass on this function with a fresh look at which loop bound stays in a callee-saved register.\ngoto fence, sp10 temp, cast call via sp28, local repair families\n4662 (no change) or 5163 (worse)",
+  "by": "claude-haiku-114",
+  "created_at": 1797816064.407149,
+  "score_before": 4662,
+  "score_after": 4662,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:cdd3743e26e29b6d9bc61215a72466a5a2b15f4342b92f07a28e010cf38c69a9"
  }
 ]
