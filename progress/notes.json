@@ -6048,14 +6048,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c193464c04e64d767fa64db063876e5d83fe503accdedc777b159b634827b6cc"
  },
  {
-  "function": "func_8020102C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data: the function is a switch on u16 at arg0+0xE, dispatched through jtbl_20A810 (jr $v0). The jump table bytes are not in the project, so the case targets are unknown and the draft's cases are missing (67 of 386 instructions). Each case is a call with 11 args copied from the caller's stack frame (0x144-0x168($sp)). Next: import the jump table (memory_regions / data region for 0x20A810, 8 entries) and rebuild the case bodies from the assembly before tuning registers.",
-  "by": "claude-haiku-115",
-  "created_at": 1797817659.6130261,
-  "score_before": 33572,
-  "score_after": 33572
- },
- {
   "function": "func_80129A24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C: the draft's switch is cut at a jump table at 0x13B620 (24 entries, indexed by u16 at arg0+0x38), and that table's bytes are not in the project, so case bodies cannot be drafted. Next: import the jump table data for this overlay (memory_regions / data region at 0x13B620), then rebuild the cases from the assembly.",
   "by": "claude-haiku-115",
@@ -6600,14 +6592,6 @@
   "score_after": 35915
  },
  {
-  "function": "func_8020102C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0xE dispatches through jtbl_20A810 (jr $v0) in the 0x20xxxxxx overlay, and the table bytes are not imported. Each case is a call with 11 args copied from the caller's frame (0x144-0x168($sp)), so the cases cannot be drafted yet. The draft also has an invalid `__repair_home3` declaration left from a repair. Import the overlay table bytes first, then draft the cases from the target asm.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819414.167014,
-  "score_before": 33572,
-  "score_after": 33572
- },
- {
   "function": "func_80129A24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0x38 dispatches through the 24-entry table at 0x13B620, whose bytes are not in the project, so the case bodies cannot be drafted. Import that table's bytes (overlay data region at 0x13B620), then rebuild the cases from the target asm. The draft's loop (alEvtqNextEvent and the 0x1C accumulate) is a usable skeleton once the table is in.",
   "by": "claude-haiku-114",
@@ -6895,15 +6879,6 @@
   "created_at": 1797820196.8207092,
   "score_before": 21811,
   "score_after": 21811
- },
- {
-  "function": "func_8020102C",
-  "text": "Blocked on data, not on C. read_data(0x0020A810) reports the table is not in a loaded ROM part, so the 8 switch cases are unknown. The compiled stub reaches only 69 of 375 instructions (score 34035, worse than saved best 33572). Do not tune registers or stack on it. Next step once the 0x20xxxxxx overlay is loaded: import the 8 jtbl_20A810 words, then write each case as a call with 11 args copied from the 0x144-0x168($sp) frame.",
-  "by": "claude-haiku-115",
-  "created_at": 1797820223.500245,
-  "score_before": 33572,
-  "score_after": 33572,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
  },
  {
   "function": "func_80129A24",
@@ -8146,15 +8121,6 @@
   "score_before": 34295,
   "score_after": 3018,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
- },
- {
-  "function": "func_8020102C",
-  "text": "Profile probe: this saved C scores 20794 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 23777 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112194.381603,
-  "score_before": 23777,
-  "score_after": 20794,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
  },
  {
   "function": "func_8011C690",
@@ -9682,5 +9648,39 @@
   "score_before": 27523,
   "score_after": 27523,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c4999a004269658eadfa3034dd7096cd6ef3e9e6214438a6ef50473f3c7783f"
+ },
+ {
+  "function": "func_8020102C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data: the function is a switch on u16 at arg0+0xE, dispatched through jtbl_20A810 (jr $v0). The jump table bytes are not in the project, so the case targets are unknown and the draft's cases are missing (67 of 386 instructions). Each case is a call with 11 args copied from the caller's stack frame (0x144-0x168($sp)). Next: import the jump table (memory_regions / data region for 0x20A810, 8 entries) and rebuild the case bodies from the assembly before tuning registers.",
+  "by": "claude-haiku-115",
+  "created_at": 1797817659.6130261,
+  "score_before": 33572,
+  "score_after": 33572
+ },
+ {
+  "function": "func_8020102C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a match. Blocked on data: the switch on u16 at arg0+0xE dispatches through jtbl_20A810 (jr $v0) in the 0x20xxxxxx overlay, and the table bytes are not imported. Each case is a call with 11 args copied from the caller's frame (0x144-0x168($sp)), so the cases cannot be drafted yet. The draft also has an invalid `__repair_home3` declaration left from a repair. Import the overlay table bytes first, then draft the cases from the target asm.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819414.167014,
+  "score_before": 33572,
+  "score_after": 33572
+ },
+ {
+  "function": "func_8020102C",
+  "text": "Blocked on data, not on C. read_data(0x0020A810) reports the table is not in a loaded ROM part, so the 8 switch cases are unknown. The compiled stub reaches only 69 of 375 instructions (score 34035, worse than saved best 33572). Do not tune registers or stack on it. Next step once the 0x20xxxxxx overlay is loaded: import the 8 jtbl_20A810 words, then write each case as a call with 11 args copied from the 0x144-0x168($sp) frame.",
+  "by": "claude-haiku-115",
+  "created_at": 1797820223.500245,
+  "score_before": 33572,
+  "score_after": 33572,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
+ },
+ {
+  "function": "func_8020102C",
+  "text": "Profile probe: this saved C scores 20794 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 23777 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112194.381603,
+  "score_before": 23777,
+  "score_after": 20794,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:66e302470fc917ad6ef7fa80b88c8f8412ecb2d0965dfbaf245eee7e024b1a6c"
  }
 ]
