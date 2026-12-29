@@ -3584,15 +3584,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ef41fb7358d191c304aab12cab180af2cdc31d1dc43a769fdaf64959bb11962f"
  },
  {
-  "function": "func_80203998",
-  "text": "Profile probe: this saved C scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725156.1004522,
-  "score_before": 8195,
-  "score_after": 600,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
- },
- {
   "function": "func_80115BA8",
   "text": "Profile probe: this saved C scores 4812 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (140 functions of this project were built with it), 5922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4542,14 +4533,6 @@
   "created_at": 1797811510.969771,
   "score_before": 3976,
   "score_after": 3976
- },
- {
-  "function": "func_80203998",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The supplied candidate states it is identical to func_80200E9C from another game's match library. I excluded it under the rule against code from outside this project, so the C here is not reusable without a provenance check. Next agent: write the C from this function's assembly.",
-  "by": "claude-haiku-114",
-  "created_at": 1797811540.8649569,
-  "score_before": 8195,
-  "score_after": 8195
  },
  {
   "function": "freeOverlaySlot",
@@ -6203,15 +6186,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2f5dc0dadef28632fa6bb396d8be3151b9bb31fac9b19945a5c16de85aca7e95"
  },
  {
-  "function": "func_80203998",
-  "text": "Not matched. Best 6301 (47.9%), byte-pointer form; the pointer-struct form also scores 6301. Control flow matches the target: the m288/m28C free-and-reset, the temp_s2 ternary (next entry word minus current, else m234 minus current), the m0 lazy init, the byte scan that writes p+1 into the m28C array from index 1. Remaining diff: the compiler folds the constant base address &D_800D9298 plus field offset into direct %hi/%lo loads (D_800D9518, D_800D9520), while the target keeps the base in s0 and uses 0x280(s0)-style offsets. Also the target saves s4/s5 around the call and copies arg0 to s4 first. Tried: struct global (7765), pointer-to-struct local (6301), byte-pointer base (6301). Next step: find a way to stop the constant fold on the base (for example taking the base from a value the compiler can't see, or a variable set from a call result) so that %lo offsets stay relative to s0, then fix the s4/s5 order.\n(The best attempt is now C that does what the game does, score 6301: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-115",
-  "created_at": 1797818497.770307,
-  "score_before": 8195,
-  "score_after": 6301,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
- },
- {
   "function": "ldexpDouble",
   "text": "[Released without compiling it once; notes not checked by a compile.] No C compiled yet. Read of the target: ldexp/scalbn-style. Signature is f64 func(f64 x, s32 n), with n in $a2 because the double takes the a0/a1 slots. $a1 is set inside the function to &(stack copy of x), so the high word is read and rewritten through a pointer. Structure: ex=(hi>>20)&0x7ff; ex==0 takes the subnormal path (recursive call with const 0x13A0C8 or 0x13A0D0 and n 0x35, then mul.d, then recursive call with n-0x35); ex==0x7ff returns early; ex+n==0 takes the underflow path; overflow branches on n sign. The constants at 0x13A0C0, 0x13A0C8 and 0x13A0D0 can't be read with read_data (not in a loaded ROM part), but their values don't affect the bytes, only their addresses (lui 0x140000 with offsets -0x5F40, -0x5F38, -0x5F30). Tail block at 0x80101CB4 is not mapped yet. Next step: map the block at 0x80101CB4 and the block at 0x80101CC8 (zero-exponent path) in full, then write a goto-based C that mirrors the labels before cleaning it up.",
   "by": "claude-haiku-115",
@@ -6944,15 +6918,6 @@
   "score_before": 3385,
   "score_after": 145,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ef41fb7358d191c304aab12cab180af2cdc31d1dc43a769fdaf64959bb11962f"
- },
- {
-  "function": "func_80203998",
-  "text": "Profile probe: this saved C scores 2091 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 6301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797864728.4368289,
-  "score_before": 6301,
-  "score_after": 2091,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
  },
  {
   "function": "func_80115BA8",
@@ -7730,15 +7695,6 @@
   "score_before": 8606,
   "score_after": 5039,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
- },
- {
-  "function": "func_80203998",
-  "text": "Profile probe: the attempt kept under another profile scores 1801 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 6301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112169.509908,
-  "score_before": 6301,
-  "score_after": 1801,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
  },
  {
   "function": "func_8011D4BC",
@@ -9592,5 +9548,49 @@
   "score_before": 5465,
   "score_after": 1875,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
+ },
+ {
+  "function": "func_80203998",
+  "text": "Profile probe: this saved C scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725156.1004522,
+  "score_before": 8195,
+  "score_after": 600,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
+ },
+ {
+  "function": "func_80203998",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The supplied candidate states it is identical to func_80200E9C from another game's match library. I excluded it under the rule against code from outside this project, so the C here is not reusable without a provenance check. Next agent: write the C from this function's assembly.",
+  "by": "claude-haiku-114",
+  "created_at": 1797811540.8649569,
+  "score_before": 8195,
+  "score_after": 8195
+ },
+ {
+  "function": "func_80203998",
+  "text": "Not matched. Best 6301 (47.9%), byte-pointer form; the pointer-struct form also scores 6301. Control flow matches the target: the m288/m28C free-and-reset, the temp_s2 ternary (next entry word minus current, else m234 minus current), the m0 lazy init, the byte scan that writes p+1 into the m28C array from index 1. Remaining diff: the compiler folds the constant base address &D_800D9298 plus field offset into direct %hi/%lo loads (D_800D9518, D_800D9520), while the target keeps the base in s0 and uses 0x280(s0)-style offsets. Also the target saves s4/s5 around the call and copies arg0 to s4 first. Tried: struct global (7765), pointer-to-struct local (6301), byte-pointer base (6301). Next step: find a way to stop the constant fold on the base (for example taking the base from a value the compiler can't see, or a variable set from a call result) so that %lo offsets stay relative to s0, then fix the s4/s5 order.\n(The best attempt is now C that does what the game does, score 6301: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-115",
+  "created_at": 1797818497.770307,
+  "score_before": 8195,
+  "score_after": 6301,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
+ },
+ {
+  "function": "func_80203998",
+  "text": "Profile probe: this saved C scores 2091 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 6301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797864728.4368289,
+  "score_before": 6301,
+  "score_after": 2091,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
+ },
+ {
+  "function": "func_80203998",
+  "text": "Profile probe: the attempt kept under another profile scores 1801 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 6301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112169.509908,
+  "score_before": 6301,
+  "score_after": 1801,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:bbe022ae77b14b318c4921b01dc0ff27fd8d2f2507217817d0d4b38e37542ad7"
  }
 ]

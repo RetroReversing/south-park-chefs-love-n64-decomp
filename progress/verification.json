@@ -71684,6 +71684,110 @@
    "vram": 2148655552,
    "unit": "local_source_1073741824789",
    "mode": "rom"
+  },
+  "func_80203998": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "0344b569e8410a860cd54165bc33130e80760896"
+   },
+   "symbols_sha256": "5f4388d02b737215e09ec782a8ec79e3788387e24a893c6041ceb3fc7f8c45ac",
+   "recorded_at": 1798570236.302808,
+   "attempt_id": 1073741840838,
+   "source_sha256": "78baf2cbc9a75b54217fdb4c203d6b42d64606b3b65ec4998b8a4d290409f960",
+   "header_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c",
+   "context_version": 186,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "da89a208474416a51658568ae87426d0b5d3755466362bb21f0e19649a9e0568",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "0344b569e8410a860cd54165bc33130e80760896",
+     "game_code": "NCYE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--native-cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1073741824113",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fd754d30a437d8533d6b24b191702cedfd95ba720d99d8d503db61bf73a8f40c"
+   },
+   "target_sha256": "8820185e18a682a981e6d2132c7b32ee82f8cb0af3c458550679c5fefd6ccd5e",
+   "relocations_sha256": "f0a797e8e6931c72ef04f375ae56bf9ec6cf226a684322e5af12c1d7d2bf0f52",
+   "vram": 2149595544,
+   "unit": "local_source_1073741824113",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -72646,7 +72750,8 @@
   "b4fad1e099c49df9b5b5b00ac07624dada80b1fa963864d3b694a716b4e1c92f": "#define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))\ntypedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;\n#define gDPNoParam(pkt, cmd) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(cmd, 24, 8); _g->words.w1 = 0; }\n#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)\n#define gSPSetOtherMode(pkt, cmd, sft, len, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(cmd, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8)); _g->words.w1 = (unsigned int)(data); }\n#define gSPGeometryMode(pkt, c, s) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xD9, 24, 8) | _SHIFTL(~(u32)(c), 0, 24); _g->words.w1 = (u32)(s); }\n#define gDPSetRenderMode(pkt, c0, c1) gSPSetOtherMode(pkt, 0xE2, 3, 29, (c0) | (c1))\n\nvoid mtxIdentity(void *);\nvoid setThreeFloatFields(void *, f32);\nvoid setTemporaryView(s32);\ns32 getRenderMode(void);\nvoid resetRenderCache(void);\nextern s32 renderCacheDirty;\nextern s32 curCombineState;\nextern s32 renderModeId;\nextern s32 pipeSyncEmitted;\nextern Gfx *gfxDlCursor;\ntypedef struct { s32 f[5]; } RenderFlags;\nextern RenderFlags renderModeFlags;\nextern f32 D_800D6130[];\ntypedef struct { s32 x, y, z; } Vec3i;\nextern Vec3i D_800D6170;\n\nstatic inline void pipeSync(void) {\n    if (pipeSyncEmitted == 0) {\n        pipeSyncEmitted = 1;\n        gDPPipeSync(gfxDlCursor++);\n    }\n}\n\nstatic inline void setRenderState(s32 state, s32 alt, u32 a0, u32 a1, u32 b0, u32 b1) {\n    u32 c0, c1;\n\n    if (curCombineState != state) {\n        curCombineState = state;\n        pipeSync();\n        if (alt) {\n            c0 = a0;\n            c1 = a1;\n        } else {\n            c0 = b0;\n            c1 = b1;\n        }\n        gDPSetRenderMode(gfxDlCursor++, c0, c1);\n    }\n}\n\nvoid emitRenderMode(s32 flags) {\n    RenderFlags f;\n\n    f.f[0] = (flags & 5) == 5;\n    f.f[1] = (flags & 0x30) == 0x30;\n    f.f[2] = (flags & 0x300) == 0x300;\n    f.f[3] = (flags & 0x3000) == 0x3000;\n    f.f[4] = (flags & 0x30000) == 0x30000;\n    resetRenderCache();\n    pipeSyncEmitted = 0;\n    gDPPipeSync(gfxDlCursor++);\n    pipeSyncEmitted = 1;\n    if (f.f[1] == 0) {\n        renderModeId = 0xC;\n        setTemporaryView(1);\n    } else {\n        renderModeId = 0xD;\n    }\n    gSPSetOtherMode(gfxDlCursor++, 0xE3, 20, 2, 0);\n    gSPGeometryMode(gfxDlCursor++, 0x2F0605, 0);\n    gSPGeometryMode(gfxDlCursor++, 0, 0x200004);\n    if (f.f[4] != 0) {\n        gSPGeometryMode(gfxDlCursor++, 0, 1);\n    }\n    if (f.f[3] != 0) {\n        setRenderState(0x15, f.f[4], 0x404A50, 0x104A50, 0x404240, 0x104240);\n    } else {\n        setRenderState(0x16, f.f[4], 0x442230, 0x112230, 0x0C084000, 0x03024000);\n    }\n    if (getRenderMode() != 0) {\n        gSPSetOtherMode(gfxDlCursor++, 0xE3, 12, 2, 0x2000);\n    } else {\n        gSPSetOtherMode(gfxDlCursor++, 0xE3, 12, 2, 0);\n    }\n    D_800D6170.x = 0;\n    D_800D6170.y = 0;\n    D_800D6170.z = 0;\n    mtxIdentity(D_800D6130);\n    setThreeFloatFields(D_800D6130, 0.125f);\n    renderModeFlags = f;\n    renderCacheDirty = 1;\n}\n",
   "527d80f4ec7d11e6f4248dea130da6fe0f8e012fdb3058bbf8472f469658a7b6": "typedef struct { f32 x, y, z; } Vec3;\n\ns32 func_80103604(Vec3 *out, s32 *outCount, Vec3 *in, s32 n, f32 a, f32 b, f32 c, f32 d) {\n    Vec3 dir;\n    Vec3 *prev;\n    Vec3 *p;\n    s32 prevInside;\n    s32 inside;\n    s32 count;\n    s32 crossed;\n    s32 i;\n    f32 denom;\n    f32 dist;\n    f32 t;\n\n    count = 0;\n    crossed = 0;\n    *outCount = 0;\n    if (n == 0) {\n        return 0;\n    }\n    prev = &in[n - 1];\n    prevInside = prev->x * a + prev->y * b + prev->z * c + d >= 0.0f;\n    for (i = 0; i < n; i++, in++) {\n        inside = in->x * a + in->y * b + in->z * c + d >= 0.0f;\n        if (prevInside) {\n            *out++ = *prev;\n            count++;\n        }\n        if (prevInside != inside) {\n            p = out;\n            dir.x = in->x - prev->x;\n            dir.y = in->y - prev->y;\n            dir.z = in->z - prev->z;\n            dist = -(a * prev->x + b * prev->y + c * prev->z + d);\n            denom = a * dir.x + b * dir.y + c * dir.z;\n            crossed = 1;\n            out++;\n            count++;\n            if (denom < 0.001 && denom > -0.001) {\n                t = 0.5f;\n            } else {\n                t = dist / denom;\n            }\n            p->x = prev->x + t * dir.x;\n            p->y = prev->y + t * dir.y;\n            p->z = prev->z + t * dir.z;\n        }\n        prev = in;\n        prevInside = inside;\n    }\n    *outCount = count;\n    return crossed;\n}\n",
   "0841dc431ddcb0638ae60375584d1b524fee420190ebb65a18f3380a47f4f282": "typedef struct {\n    s32 pad0;\n    s32 time;\n    u16 flags;\n    u16 padA;\n    char image[0x20];\n} OvImage;\ntypedef struct {\n    char pad0[0xE];\n    s16 count;\n} OvInfo;\ntypedef struct {\n    s32 used;\n    char pad4[0x480];\n    OvImage **tables;\n    char pad488[4];\n    OvInfo *info;\n    u8 live;\n    char pad491[0xB];\n} OvSlot;\ntypedef struct {\n    s32 pad0;\n    s32 flags;\n    char pad8[0x14];\n} ResourceDesc;\ntypedef struct {\n    s32 releaseTime;\n    s16 refs;\n} ResourceRef;\ntypedef struct {\n    char pad0[0x25C];\n    s16 numResources;\n    char pad25E[2];\n    ResourceDesc *descs;\n    char pad264[4];\n    ResourceRef *refs;\n    char pad26C[4];\n    s16 numSlots;\n    char pad272[6];\n    OvSlot *slots;\n    char pad27C[0x28];\n    s32 busy;\n} OvState;\nextern OvState gOverlayState;\nextern s32 D_8004116C;\ns32 getAudioFrameCount(void);\nvoid releaseResourceEntry(s32);\nvoid freeImageDescTail(void *);\nvoid freeOverlaySlot(s32);\n\nvoid func_8020452C(void) {\n    s32 now = getAudioFrameCount();\n    s32 i;\n    s32 j;\n    s32 k;\n    OvImage *table;\n\n    if (gOverlayState.busy != 0) {\n        return;\n    }\n    for (i = 0; i < gOverlayState.numResources; i++) {\n        if (gOverlayState.descs[i].flags & 1) {\n            ResourceRef *ref = gOverlayState.refs + i;\n            if (ref->releaseTime != -1 && ref->refs == 0 && ref->releaseTime < now) {\n                releaseResourceEntry(i);\n                return;\n            }\n        }\n    }\n    for (i = 0; i < gOverlayState.numSlots; i++) {\n        if (gOverlayState.slots[i].live != 0 && gOverlayState.slots[i].used != 0) {\n            for (j = 0; j < gOverlayState.slots[i].info->count; j++) {\n                table = gOverlayState.slots[i].tables[j];\n                for (k = 0; k < 0x60; k++) {\n                    if ((table[k].flags & 1) && table[k].time < now) {\n                        freeImageDescTail(table[k].image);\n                        table[k].time = 0;\n                        table[k].flags &= ~1;\n                        gOverlayState.slots[i].live--;\n                        if (gOverlayState.slots[i].live != 0) {\n                            return;\n                        }\n                    }\n                }\n            }\n            if (gOverlayState.slots[i].live == 0 && D_8004116C == 0) {\n                freeOverlaySlot(i);\n                gOverlayState.slots[i].used = 0;\n            }\n        }\n    }\n}\n",
-  "5d1d9f03632b7621b5d1090c2a0f852cc72b4a1edbedb0f893b09f12f39a9085": "extern s16 D_800C0AE8;\nextern s16 D_800C0AEA;\nextern s16 D_800C0AEC;\nextern s16 D_800C0AEE;\nextern s16 D_800C0AF0;\nextern s32 D_800CDAF0;\nextern s32 D_800CDAF4;\nextern s32 *D_800CDAF8;\nextern s32 D_800CDAFC;\nextern s32 availableBuffers;\nextern s32 *D_800CDB04;\n\nu32 func_8011E1C0(s32 *data, u32 rate, s32 *out) {\n    D_800CDAF8 = data;\n    D_800CDB04 = D_800CDAF8;\n    D_800CDAF0 = *D_800CDB04;\n    D_800CDB04++;\n    availableBuffers = *D_800CDB04;\n    D_800CDAFC = *D_800CDB04;\n    D_800CDB04++;\n    D_800CDAF4 = *D_800CDB04;\n    D_800CDB04++;\n    D_800C0AEE = 0;\n    D_800C0AF0 = 0;\n    D_800C0AE8 = 0;\n    D_800C0AEA = 0;\n    D_800C0AEC = 0;\n    *out = D_800CDAF0;\n    return (u64)((s64)availableBuffers * 0xF424000) / rate;\n}\n"
+  "5d1d9f03632b7621b5d1090c2a0f852cc72b4a1edbedb0f893b09f12f39a9085": "extern s16 D_800C0AE8;\nextern s16 D_800C0AEA;\nextern s16 D_800C0AEC;\nextern s16 D_800C0AEE;\nextern s16 D_800C0AF0;\nextern s32 D_800CDAF0;\nextern s32 D_800CDAF4;\nextern s32 *D_800CDAF8;\nextern s32 D_800CDAFC;\nextern s32 availableBuffers;\nextern s32 *D_800CDB04;\n\nu32 func_8011E1C0(s32 *data, u32 rate, s32 *out) {\n    D_800CDAF8 = data;\n    D_800CDB04 = D_800CDAF8;\n    D_800CDAF0 = *D_800CDB04;\n    D_800CDB04++;\n    availableBuffers = *D_800CDB04;\n    D_800CDAFC = *D_800CDB04;\n    D_800CDB04++;\n    D_800CDAF4 = *D_800CDB04;\n    D_800CDB04++;\n    D_800C0AEE = 0;\n    D_800C0AF0 = 0;\n    D_800C0AE8 = 0;\n    D_800C0AEA = 0;\n    D_800C0AEC = 0;\n    *out = D_800CDAF0;\n    return (u64)((s64)availableBuffers * 0xF424000) / rate;\n}\n",
+  "78baf2cbc9a75b54217fdb4c203d6b42d64606b3b65ec4998b8a4d290409f960": "typedef struct { s32 offset; s32 count; } Chunk;\ntypedef struct {\n    s32 file;\n    char path[0x200];\n    char pad204[0x2C];\n    s32 m230;\n    s32 m234;\n    char pad238[0x44];\n    s16 numChunks;\n    char pad27E[2];\n    Chunk *chunks;\n    char pad284[4];\n    char *text;\n    char **strings;\n} OvState;\nextern OvState gOverlayState;\nextern s32 D_20A840;\nextern s32 sReadBinaryMode;\nextern s32 openStream(char *path, void *mode);\nextern void closeStream(s32 file);\nextern void seekStream(s32 file, s32 offset, s32 whence);\nextern s32 readStreamItems(void *dst, s32 size, s32 count, s32 file);\nextern void *allocFromPool(s32 size, void *pool, s32 flags);\nextern void freeAllocation(void *ptr);\n\nvoid func_80203998(s32 index) {\n    s32 opened = 0;\n    s32 count = gOverlayState.chunks[index].count;\n    s32 size;\n    s32 i;\n    char *p;\n\n    if (gOverlayState.text != NULL) {\n        freeAllocation(gOverlayState.text);\n    }\n    gOverlayState.text = NULL;\n    if (gOverlayState.strings != NULL) {\n        freeAllocation(gOverlayState.strings);\n    }\n    gOverlayState.strings = NULL;\n    if (count == 0) {\n        return;\n    }\n    if (index < gOverlayState.numChunks - 1) {\n        size = gOverlayState.chunks[index + 1].offset - gOverlayState.chunks[index].offset;\n    } else {\n        size = gOverlayState.m234 - gOverlayState.chunks[index].offset;\n    }\n    gOverlayState.text = allocFromPool(size, &D_20A840, 0);\n    if (gOverlayState.file == 0) {\n        gOverlayState.file = openStream(gOverlayState.path, &sReadBinaryMode);\n        opened = 1;\n    }\n    seekStream(gOverlayState.file, gOverlayState.chunks[index].offset + gOverlayState.m230, 0);\n    readStreamItems(gOverlayState.text, size, 1, gOverlayState.file);\n    if (opened) {\n        closeStream(gOverlayState.file);\n        gOverlayState.file = 0;\n    }\n    gOverlayState.strings = allocFromPool(count * 4, &D_20A840, 0);\n    gOverlayState.strings[0] = gOverlayState.text;\n    i = 1;\n    for (p = gOverlayState.text + 1; p < gOverlayState.text + size; p++) {\n        if (i >= count) {\n            break;\n        }\n        if (*p == 0) {\n            gOverlayState.strings[i++] = p + 1;\n        }\n    }\n}\n"
  },
  "headers": {
   "6dae1afb6e768c6dd2b6130afce91a5fec90fdea8a790d79d413975ffc715ba8": "/* context.h for South Park: Chef's L: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Music sequencer states (musicState). */\n#define MUSIC_STATE_IDLE          0x10\n#define MUSIC_STATE_STOP_WAIT     0x20\n#define MUSIC_STATE_STOPPING      0x40\n#define MUSIC_STATE_LOAD          0x80\n#define MUSIC_STATE_FADE_WAIT     0x100\n#define MUSIC_STATE_CHANGE        0x200\n\ntypedef struct {\n    char pad0[0x1C10];\n    f32 baseX;          /* 0x1C10: rest position used by the wobble */\n    f32 baseY;\n    f32 baseZ;\n    f32 orbitPhase;     /* 0x1C1C: phase of the orbit wobble */\n} SwayState;\n\n/* Virtual page cache for the TLB fault handler (handleTlbFault). */\ntypedef struct PageSlot {\n    struct PageSlot *next;\n    struct PageSlot **prev;\n    u16 page;           /* 0x08: virtual page held here, 0xFFFF if none */\n    u8 index;           /* 0x0A: physical slot number */\n    u8 owner;           /* 0x0B: 0xFF when the slot is unbound */\n    u8 pad_0C[4];\n} PageSlot;\n\ntypedef struct PageEntry {\n    u8 pad0[4];\n    u16 firstPage;\n    u8 pad6[2];\n    s32 compressed;\n    u32 romBase;\n    u8 *slotIndex;      /* one byte per page: physical slot, 0xFF if not resident */\n    u32 pageOffsets[1]; /* compressed-data offsets, indexed from firstPage - 1 */\n} PageEntry;\n\ntypedef struct PageMsg {\n    s32 unk0;\n    u32 src;\n    s32 size;\n    s16 type;           /* 1 = compressed, 0 = raw */\n    s16 page;\n    PageSlot *slot;\n    struct FaultThread *thread;\n    u8 *entry;\n} PageMsg;\n\ntypedef struct FaultThread {\n    u8 pad0[0x12];\n    u16 flags;\n    u8 pad14[3];\n    u8 id;\n    u8 pad18[0x108];\n    u32 cause;\n    u32 badvaddr;\n} FaultThread;\n\ntypedef struct PageCache {\n    s32 unk0;\n    s32 faults;\n    s32 packed;\n    s32 raw;\n    u32 addr;\n    u8 pad14[0x828 - 0x14];\n    PageSlot slots[139];\n    u8 msgQueue[0x1E8];\n    u8 lru[8];          /* head/tail of the slot LRU list: head is reclaimed first */\n} PageCache;\n\nextern PageCache pageCache;\n",
