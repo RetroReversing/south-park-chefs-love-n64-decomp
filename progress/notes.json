@@ -6149,15 +6149,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:fbaf53c72360fedf030e23cc8a4d437ffafab733a2f4ad0dba938adedf650c51"
  },
  {
-  "function": "func_80128DBC",
-  "text": "Not matched. Best 27523 (revision 698d4a496e5ba75ce0f4). Stopping here for effort reasons: the m2c draft is about 50% match with a structural frame gap (target -0x70 with saves at 0x40-0x64, draft -0x60 with saves at 0x30-0x54) and a different status-byte dispatch shape. Local tweaks won't close this; it needs a hand rewrite of the top-level dispatch. Next step: rebuild the dispatch from the branch tree in get_assembly, then widen the frame.\ncompile_patch removing unused unksp29/unksp2A stores\nscore 27523, frame still -0x60 vs target -0x70",
-  "by": "claude-haiku-115",
-  "created_at": 1797817879.670466,
-  "score_before": 27523,
-  "score_after": 27523,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c4999a004269658eadfa3034dd7096cd6ef3e9e6214438a6ef50473f3c7783f"
- },
- {
   "function": "activateResourceId",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The only candidate is the raw m2c draft, and it does not compile: func.sn.i:521 'too few arguments to function' (a call to a 5-argument extern is given fewer), and func.sn.i:608 passes a pointer as an integer argument. It is also heavily tangled (goto loop labels, block_N labels, and many temp_s0_N variables for the function-pointer slots in D_800D9548). Getting a match needs a full hand rewrite from get_assembly, which this session's budget is not set up for. Next step: fix the two call-arity errors first (func_80207548 and func_80208378 arities), then compile, then rebuild the control flow from the assembly.",
   "by": "claude-haiku-114",
@@ -9682,5 +9673,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
+ },
+ {
+  "function": "func_80128DBC",
+  "text": "Not matched. Best 27523 (revision 698d4a496e5ba75ce0f4). Stopping here for effort reasons: the m2c draft is about 50% match with a structural frame gap (target -0x70 with saves at 0x40-0x64, draft -0x60 with saves at 0x30-0x54) and a different status-byte dispatch shape. Local tweaks won't close this; it needs a hand rewrite of the top-level dispatch. Next step: rebuild the dispatch from the branch tree in get_assembly, then widen the frame.\ncompile_patch removing unused unksp29/unksp2A stores\nscore 27523, frame still -0x60 vs target -0x70",
+  "by": "claude-haiku-115",
+  "created_at": 1797817879.670466,
+  "score_before": 27523,
+  "score_after": 27523,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c4999a004269658eadfa3034dd7096cd6ef3e9e6214438a6ef50473f3c7783f"
  }
 ]
