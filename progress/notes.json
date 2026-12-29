@@ -5093,15 +5093,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:020ddd0b677884f30919cd9625d17c73804e1e00c704e8cce6cce2a80d64aee0"
  },
  {
-  "function": "heapAllocBestFit",
-  "text": "Heap-block search (ido-7.1 -O2 profile). Current C (revision b44adf1d74a899589a9e) scores 5075 (52%), worse than the saved 4164 from the old draft. The structure is right but the frame and loop shape are not.\nTarget facts: frame 0x40; saves s0-s5 and ra; sp+0x18 (node) and sp+0x1C (aligned data pointer) are written through s1/s2 (= &sp18/&sp1C) and reloaded (lw a0,0x18(sp) four times); outgoing args at 0x10/0x14 (arg2, arg3 of func_801074F4). Level computation: half = ((size+0xF)&~0xF)+0x20 >> 1, shifted while level < 0x14 (blez at entry, slti/beqz/sra/bgtz with the level increment in the delay slot). Search: levels off = level*8 over D_800C8168 (8-byte stride list heads) against sentinel D_800C8218+off, bound D_800C8218+0xA8. Candidate test: (node->size - 0x20) >= aligned; a1 = (node+0x20+0xF)&~0xF; (node->0x10 + size) >= a1+aligned (unsigned); and (size < bestSize || bestA1 == 0) then best = {size, a1, node}.\nTried: plain locals (5469); pointer-taken sp18/sp1C (5075); while-form level loop (5075, no change).\nNext step (untested): the frame and the first differing rows are saves and argument moves: try declaring arg1 as u32 for the size (the aligned computations are unsigned in the target: addiu/and, sra only for the half), and keep sp18/sp1C as a single struct local so both stores are one frame slot pair. Compare against the saved 4164 draft before adopting anything.",
-  "by": "claude-haiku-115",
-  "created_at": 1797814508.9484642,
-  "score_before": 4164,
-  "score_after": 4164,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4dfcf5d6a1d3b1de0388a4cdf8a1cf69846a18d18c06e86cb042a40833e8220b"
- },
- {
   "function": "sinFloat",
   "text": "Best candidate scores 1155 (88.8%). Structure matches the target: float-bit test via *(s32 *)&arg0 >> 22 & 0x1FF, ix<0xFF / ix<0xE6 / ix<0x136 branches, double range reduction with constants 0x13BC60/80/88/68/70, 4-term polynomial on f64 constants 0x13BC58..40, NaN check 0x13BC28 vs 0x13BC78. Remaining diff: target spills arg0 with swc1 $f12 then reloads it; mine copies via mov.s $f0,$f12 first, so register and temporary order differs through the reduction block. Tried and worse: x=arg0 hoisted above the bit test (1185); inline (f64)arg0 in the reduction (1805). try_local_repairs families branch_orientation, signedness, declaration_order gave no gain. Next step: write the reduction block so arg0 is read directly from the stack copy with no separate x local before the bit test, and check the first branch returns arg0 without an intermediate float copy.\n(The best attempt is now C that does what the game does, score 1155: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-114",
@@ -9592,5 +9583,14 @@
   "score_before": 4086,
   "score_after": 2850,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:928a91f80b69697fabfdafb99aaf39734f3cd9db062c277b547301de97a9f933"
+ },
+ {
+  "function": "heapAllocBestFit",
+  "text": "Heap-block search (ido-7.1 -O2 profile). Current C (revision b44adf1d74a899589a9e) scores 5075 (52%), worse than the saved 4164 from the old draft. The structure is right but the frame and loop shape are not.\nTarget facts: frame 0x40; saves s0-s5 and ra; sp+0x18 (node) and sp+0x1C (aligned data pointer) are written through s1/s2 (= &sp18/&sp1C) and reloaded (lw a0,0x18(sp) four times); outgoing args at 0x10/0x14 (arg2, arg3 of func_801074F4). Level computation: half = ((size+0xF)&~0xF)+0x20 >> 1, shifted while level < 0x14 (blez at entry, slti/beqz/sra/bgtz with the level increment in the delay slot). Search: levels off = level*8 over D_800C8168 (8-byte stride list heads) against sentinel D_800C8218+off, bound D_800C8218+0xA8. Candidate test: (node->size - 0x20) >= aligned; a1 = (node+0x20+0xF)&~0xF; (node->0x10 + size) >= a1+aligned (unsigned); and (size < bestSize || bestA1 == 0) then best = {size, a1, node}.\nTried: plain locals (5469); pointer-taken sp18/sp1C (5075); while-form level loop (5075, no change).\nNext step (untested): the frame and the first differing rows are saves and argument moves: try declaring arg1 as u32 for the size (the aligned computations are unsigned in the target: addiu/and, sra only for the half), and keep sp18/sp1C as a single struct local so both stores are one frame slot pair. Compare against the saved 4164 draft before adopting anything.",
+  "by": "claude-haiku-115",
+  "created_at": 1797814508.9484642,
+  "score_before": 4164,
+  "score_after": 4164,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4dfcf5d6a1d3b1de0388a4cdf8a1cf69846a18d18c06e86cb042a40833e8220b"
  }
 ]
