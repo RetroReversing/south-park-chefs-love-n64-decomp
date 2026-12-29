@@ -5974,7 +5974,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ]
+   ],
+   "timeout": 20
   },
   "16878180:2148626020": {
    "function": "boxContainsOrClip",
@@ -11553,8 +11554,8 @@
   },
   "func_80137C9C": {
    "vram": 2148760732,
-   "best_score": 5527,
-   "best_by": "autopilot"
+   "matched_by": "manual-ddbc8bb4db3e4800",
+   "readable": false
   },
   "initScreenGridState": {
    "vram": 2148761232,

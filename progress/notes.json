@@ -5180,15 +5180,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ac12ac590e821765eadd1de354bff5f4af300b95677b8e0f3bef8514b1f6ee83"
  },
  {
-  "function": "func_80137C9C",
-  "text": "Released without a match because I can't get closer this session. My stub draft (score 11610) emitted 12 of 125 instructions and is not a usable base; the saved best (5717) is the start (get_candidate base=saved_best). The target is loop-free clip-and-fill: it saves s0-s3, clamps four coordinates against D_800D61E0 (fields at 0, 4, 0x18, 0x1C*0x78), computes a fill colour from arg4 * *(f32*)0x13B9C4, and emits Gfx words through D_800C5040 (gDPPipeSync, gSPSetOtherMode, gDPSetColorImage, gDPSetFillColor, gDPFillRectangle). Next step: compile the saved best and fix the control flow to match the target's branch order before tuning registers.",
-  "by": "claude-haiku-114",
-  "created_at": 1797814859.857576,
-  "score_before": 5717,
-  "score_after": 5717,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:32e146781e5682f8d63ecbb831a13fdd476fa391327fc5c119b53d6975f85764"
- },
- {
   "function": "qsortBytes",
   "text": "Released because I can't get closer this session. My draft failed to compile (undefined M2C_UNK in the prototype), so it is not a usable base; use the machine draft (get_candidate base=saved_best). Shape: a sort-style routine with a comparator in D_800CC904 (called as D_800CC904(a, b) > 0), an element size in D_800CC8F8 (arg2), and a block-move loop using D_800CC8FC/D_800CC900 and func_8010EC24 when arg1 >= 4. Next step: fix the prototype with a plain type (u32 func_8010EC24(u32)), compile the machine draft, and match the outer if/do-while structure before the inner move loops.",
   "by": "claude-haiku-114",
@@ -9592,5 +9583,14 @@
   "score_before": 4295,
   "score_after": 3075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ca55b1b53edacd99ac841d4d694bd9d566a527412f778446f8c9119678918e12"
+ },
+ {
+  "function": "func_80137C9C",
+  "text": "Released without a match because I can't get closer this session. My stub draft (score 11610) emitted 12 of 125 instructions and is not a usable base; the saved best (5717) is the start (get_candidate base=saved_best). The target is loop-free clip-and-fill: it saves s0-s3, clamps four coordinates against D_800D61E0 (fields at 0, 4, 0x18, 0x1C*0x78), computes a fill colour from arg4 * *(f32*)0x13B9C4, and emits Gfx words through D_800C5040 (gDPPipeSync, gSPSetOtherMode, gDPSetColorImage, gDPSetFillColor, gDPFillRectangle). Next step: compile the saved best and fix the control flow to match the target's branch order before tuning registers.",
+  "by": "claude-haiku-114",
+  "created_at": 1797814859.857576,
+  "score_before": 5717,
+  "score_after": 5717,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:32e146781e5682f8d63ecbb831a13fdd476fa391327fc5c119b53d6975f85764"
  }
 ]
