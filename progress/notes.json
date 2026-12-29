@@ -5585,14 +5585,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:959400d7c32533e49c7f7d0e24bbe12ea54f72299e6636a0a1b86047c03a9ec8"
  },
  {
-  "function": "bindPageToSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is a 784-byte function with table-indexed slots (D_800D16E8, stride 0x10 and 4) and a linked-list update on D_800D29A8. It calls func_80125A10, func_801394B8 and passes &func_80106000 masked to 0x03FFFFFF. Start by reading the assembly and checking the draft's branch structure.",
-  "by": "claude-haiku-114",
-  "created_at": 1797816719.80786,
-  "score_before": 8120,
-  "score_after": 8120
- },
- {
   "function": "buildFileTree",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is a 796-byte function: it calls func_801083DC and func_8010840C with a 0x24-byte node list, parses a path string (0x5C and 0x2F separators, lowercase folding), and uses the 0xDEADBEEF sentinel. Start by reading the assembly and checking the list-node struct layout.",
   "by": "claude-haiku-114",
@@ -6445,15 +6437,6 @@
   "created_at": 1797819515.74531,
   "score_before": 71084,
   "score_after": 71084
- },
- {
-  "function": "bindPageToSlot",
-  "text": "Stalled at 8120 (58.5% match, 196 target insns vs 194 mine). Compiled candidate 2b89501ed11a957c860f and the try_local_repairs families: best stays 8120; variants 2 and 3 are worse (8190, 8385). The main difference is structural: the target keeps the D_800D16E8 base in $v0 and does a lbu of arg3[0] before the first 0x14CA/0x14CB store chain; the candidate computes temp_a1/temp_a0 as separate bases and reads u8 at 0x14CA with andi $v1 masks. The target also has sll $v0,$t0,0x10 + sra 0xe x5 and lui $v1,0x8010 x2 that the candidate lacks, so the var_t0 index math is written differently. Warnings: incompatible pointer types on lines 363-423 (the void*/s32** temps). Next step: rewrite the index as `((s32)(var_t0 << 16) >> 14)` once per block and use a single base pointer, then compile.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819567.09968,
-  "score_before": 8120,
-  "score_after": 8120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:90ae1af10fe4669a74f90c98753500c9eeff64295b695714676447a6752c985b"
  },
  {
   "function": "buildFileTree",
@@ -9592,5 +9575,22 @@
   "score_before": 5717,
   "score_after": 5717,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:32e146781e5682f8d63ecbb831a13fdd476fa391327fc5c119b53d6975f85764"
+ },
+ {
+  "function": "bindPageToSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is a 784-byte function with table-indexed slots (D_800D16E8, stride 0x10 and 4) and a linked-list update on D_800D29A8. It calls func_80125A10, func_801394B8 and passes &func_80106000 masked to 0x03FFFFFF. Start by reading the assembly and checking the draft's branch structure.",
+  "by": "claude-haiku-114",
+  "created_at": 1797816719.80786,
+  "score_before": 8120,
+  "score_after": 8120
+ },
+ {
+  "function": "bindPageToSlot",
+  "text": "Stalled at 8120 (58.5% match, 196 target insns vs 194 mine). Compiled candidate 2b89501ed11a957c860f and the try_local_repairs families: best stays 8120; variants 2 and 3 are worse (8190, 8385). The main difference is structural: the target keeps the D_800D16E8 base in $v0 and does a lbu of arg3[0] before the first 0x14CA/0x14CB store chain; the candidate computes temp_a1/temp_a0 as separate bases and reads u8 at 0x14CA with andi $v1 masks. The target also has sll $v0,$t0,0x10 + sra 0xe x5 and lui $v1,0x8010 x2 that the candidate lacks, so the var_t0 index math is written differently. Warnings: incompatible pointer types on lines 363-423 (the void*/s32** temps). Next step: rewrite the index as `((s32)(var_t0 << 16) >> 14)` once per block and use a single base pointer, then compile.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819567.09968,
+  "score_before": 8120,
+  "score_after": 8120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:90ae1af10fe4669a74f90c98753500c9eeff64295b695714676447a6752c985b"
  }
 ]
