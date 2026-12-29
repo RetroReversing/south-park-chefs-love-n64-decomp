@@ -4716,15 +4716,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:51a66ff8de2e523ca4da98d2e14d742b6f2961f4006afe67c8ef47a83ace0923"
  },
  {
-  "function": "func_80136758",
-  "text": "single temp local for the zero-store reload plus local v for all compares (score 1525); operand-swapped hi compares (also 1525)\nno change from 1525; remaining diff is the copy register ($f6 vs $f4), the temp_ft1 register, and bc1f vs bc1tl on each if-body",
-  "by": "claude-haiku-114",
-  "created_at": 1797812666.573417,
-  "score_before": 3075,
-  "score_after": 1525,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:76239e34a1c8003dbce8f9fa9527c30c5433d7c37fe8def506daf76f07b1e6f4"
- },
- {
   "function": "updateSaveSlots",
   "text": "Own profile (ido-7.1 -O2 -mips2 -G 0) best 2870 (64.5%), worse than saved 2720; saved best kept. The control flow is recovered from the asm and is correct as a structure: loop of 4 records of 0x94 bytes from D_800CEBD0 (loop bound rec < base+0x250); q = base+8 + idx is the pointer passed to func_80120868/func_80120A28. Per record: if flag@0x84 != 0 { if @0x70 != 0 { func_80120868(q); @0x70=0 } } else { on=0; if @0x78>0 { fv=@0x7C+@0x80; @0x78--; @0x7C=fv; if (thr<=fv) { on=1; @0x7C=fv-thr } } @0x74=on; if on != @0x70 { if on { if @4==2 {func_80120A28(q); @0x70=1} else @0x70=0 } else { if @4==2 func_80120868(q); @0x70=0 } } }. thr = *(f32*)0x13B174. Remaining diff: ido keeps constants 1 and 2 in $s5/$s4 and base/base+8 in $s3/$s6 for the whole loop; the candidate's register roles and frame (0x38, six saved regs plus $f20 double) differ. Next step: force the constants into loop-live locals (e.g. s32 one = 1, two = 2 used in the stores and compares) and keep base+0x250 as a loop-invariant pointer; check the frame with the ido profile.",
   "by": "claude-haiku-115",
@@ -7087,15 +7078,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9ef43ebc3f44c2054c494f2d336887d801a5e7849097295095b05bd71f8d09f0"
  },
  {
-  "function": "func_80136758",
-  "text": "The direct reload of v worsened 1525 to 2795; using temp for D_800C5010.val scored 1525. The remaining three mov.s and branch-likely mismatches need a broader lifetime rewrite, with no established local fix.\nUsed temp instead of v for D_800C5010.val\nScore remains 1525",
-  "by": "codex-gpt-6.1-terra-13",
-  "created_at": 1798070221.2827342,
-  "score_before": 1525,
-  "score_after": 1525,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:76239e34a1c8003dbce8f9fa9527c30c5433d7c37fe8def506daf76f07b1e6f4"
- },
- {
   "function": "renormalizeObjAxes",
   "text": "Saved best 695 uses an uninitialized float for square-root results; corrected float return and three divisions score 715 and contain all target instructions, with register and scheduling differences. Reordering first two loads did not alter output; loop-counter repairs also unchanged.\n(The best attempt is now C that does what the game does, score 715: the lower-scoring C before it doesn't.)\nExplicit backedges improved 922 to 695; corrected return values and deferred constant load scored 715.\nTarget and corrected candidate both have 80 instructions; 19 differing rows involve registers and scheduling.",
   "by": "codex-gpt-6.1-terra-13",
@@ -8447,15 +8429,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2e07bc52828f7ed99628ce6413008c5c514c90ac4cc104f9bba42a3b40194d3e"
  },
  {
-  "function": "func_80136758",
-  "text": "Small-model attempt at func_80136758: 9 tries.\n  best 340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\n  best 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 6625 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2\n  best 10795 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 12405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nBest 340 (own, mfp32): pointer p=&global per block, store val from s copy (s=v after the first lo check), compares on v. Remaining rows: copy register f4 vs f2 in stores (s coalesces with v in gcc 2.7.2), ft1 load register f6 vs f4; 17 rows unseen. Tried: v=s after each store (coalesced, no change), moving temp_ft1 load late (715, worse).",
-  "by": "manual-4ee92182c12b4af5",
-  "created_at": 1798553221.36857,
-  "score_before": 700,
-  "score_after": 340,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:76239e34a1c8003dbce8f9fa9527c30c5433d7c37fe8def506daf76f07b1e6f4"
- },
- {
   "function": "openFileEntry",
   "text": "Small-model attempt at func_8012EB00: 6 tries.\n  best 20 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 20 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\n  best 1340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2042 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2\n  best 12761 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nTries 1-6. Best 20 (sn-n64-281 -mfp64 own profile, -O2). Wins: loop switches on *a1-0x41 directly (710->505); func_801083DC prototype takes s32 not u16 (505->345, removes andi 0xfffe); stores 0<-func_8012F3B0 0x1C then 4<-0x20 right after (345->20). Left: 2 rows, the a0/s0 move order before the two func_80124D08 calls (target: move a0,s1 then move s0,v0; C-level order and a (u32) cast change did not flip it).",
   "by": "manual-63cf0962a5a04265",
@@ -8635,14 +8608,6 @@
   "created_at": 1798560541.286678,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_80136758",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 340 (saved best). Target shape: spriteX.val = 0.0f; read back into f2; a value copy v (f4) made in the first branch delay slot; every later block stores f4 and compares a separate copy (mov.s f2,f4). In ours cse sees compare copy == v and drops it. Tried, none exact: static inline statSet/statCheck helpers in many forms (2020-3350), one reused block local or per-block locals, reads through p->val after storing via symbol or pointer (grid of 2000, best 340; 495 gets the copy for spriteY only), do-while(0) fences, -g/-O1/cse flags, SN 2.8.1 fp32/fp64, SN 2.7.2 0001/0004/0006, KMC 2.7.2 (none better than 340). Do not repeat those. Open idea: what source makes f2 and f4 conflict (one value assigned twice with different values while v is live).",
-  "by": "manual-fd13a0a18de24b64",
-  "created_at": 1798561759.205195,
-  "score_before": 340,
-  "score_after": 340
  },
  {
   "function": "func_80139B30",
@@ -9610,5 +9575,40 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:3479e0224e503ee6539a62c87967491d226b6423db984b15b672ea5187091d1d"
+ },
+ {
+  "function": "func_80136758",
+  "text": "single temp local for the zero-store reload plus local v for all compares (score 1525); operand-swapped hi compares (also 1525)\nno change from 1525; remaining diff is the copy register ($f6 vs $f4), the temp_ft1 register, and bc1f vs bc1tl on each if-body",
+  "by": "claude-haiku-114",
+  "created_at": 1797812666.573417,
+  "score_before": 3075,
+  "score_after": 1525,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:76239e34a1c8003dbce8f9fa9527c30c5433d7c37fe8def506daf76f07b1e6f4"
+ },
+ {
+  "function": "func_80136758",
+  "text": "The direct reload of v worsened 1525 to 2795; using temp for D_800C5010.val scored 1525. The remaining three mov.s and branch-likely mismatches need a broader lifetime rewrite, with no established local fix.\nUsed temp instead of v for D_800C5010.val\nScore remains 1525",
+  "by": "codex-gpt-6.1-terra-13",
+  "created_at": 1798070221.2827342,
+  "score_before": 1525,
+  "score_after": 1525,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:76239e34a1c8003dbce8f9fa9527c30c5433d7c37fe8def506daf76f07b1e6f4"
+ },
+ {
+  "function": "func_80136758",
+  "text": "Small-model attempt at func_80136758: 9 tries.\n  best 340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\n  best 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 6625 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2\n  best 10795 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 12405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nBest 340 (own, mfp32): pointer p=&global per block, store val from s copy (s=v after the first lo check), compares on v. Remaining rows: copy register f4 vs f2 in stores (s coalesces with v in gcc 2.7.2), ft1 load register f6 vs f4; 17 rows unseen. Tried: v=s after each store (coalesced, no change), moving temp_ft1 load late (715, worse).",
+  "by": "manual-4ee92182c12b4af5",
+  "created_at": 1798553221.36857,
+  "score_before": 700,
+  "score_after": 340,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:76239e34a1c8003dbce8f9fa9527c30c5433d7c37fe8def506daf76f07b1e6f4"
+ },
+ {
+  "function": "func_80136758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 340 (saved best). Target shape: spriteX.val = 0.0f; read back into f2; a value copy v (f4) made in the first branch delay slot; every later block stores f4 and compares a separate copy (mov.s f2,f4). In ours cse sees compare copy == v and drops it. Tried, none exact: static inline statSet/statCheck helpers in many forms (2020-3350), one reused block local or per-block locals, reads through p->val after storing via symbol or pointer (grid of 2000, best 340; 495 gets the copy for spriteY only), do-while(0) fences, -g/-O1/cse flags, SN 2.8.1 fp32/fp64, SN 2.7.2 0001/0004/0006, KMC 2.7.2 (none better than 340). Do not repeat those. Open idea: what source makes f2 and f4 conflict (one value assigned twice with different values while v is live).",
+  "by": "manual-fd13a0a18de24b64",
+  "created_at": 1798561759.205195,
+  "score_before": 340,
+  "score_after": 340
  }
 ]
