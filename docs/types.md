@@ -62,7 +62,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800BF4C0` | 3 | 12 bytes | 0 | 5: `func_80100400`, `func_80100628`, `func_80137E90`, `func_80139BEC`, `func_80139C7C` |
 | `S_D_800C050C` | 3 | 12 bytes | 0 | 5: `func_80111F08`, `func_80112040`, `func_80112150`, `func_80112278`, `func_80112580` |
 | `S_func_8020591C_ret` | 3 | 12 bytes | 0 | 5: `func_802030BC`, [func\_80203B7C](../progress/src/func_80203B7C.c "[[func_80203B7C]]"), `func_8020571C`, `func_8020591C`, `func_80205E48` |
-| `S_D_800CCE58` | 2 | 8 bytes | 0 | 5: `func_80113758`, `func_80113A84`, `func_80113B60`, `func_80114070`, `func_8011441C` |
+| `S_D_800CCE58` | 2 | 8 bytes | 0 | 5: `func_80113758`, `func_80113A84`, [func\_80113B60](../progress/src/func_80113B60.c "[[func_80113B60]]"), `func_80114070`, `func_8011441C` |
 | `S___setInstChanState_arg1` | 14 | 20 bytes | 0 | 4: `func_80128DBC`, `func_8012A104`, `func_8012AB04`, `__setInstChanState` |
 | `S_D_800C5210` | 13 | 60 bytes | 0 | 4: `__osViInit`, `func_80123C88`, `osViSetMode`, `osViSetSpecialFeatures` |
 | `S_func_80118D14_arg0` | 11 | 28 bytes | 0 | 4: `func_80118860`, `__allocParam`, `func_80118D14`, `func_80119768` |
@@ -78,7 +78,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80200290_arg0_44` | 3 | 48 bytes | 0 | 4: `func_80206EE0`, `func_802080DC`, `func_80208584`, `func_802091AC` |
 | `S_D_800C6064` | 2 | 4 bytes | 0 | 4: `func_801010F0`, `func_80101254`, `func_8010197C`, `func_801019A4` |
 | `S_D_800C0504` | 2 | 8 bytes | 0 | 4: `func_80111F08`, `func_80112388`, `func_80112418`, `func_80112478` |
-| `S_D_800CCE60` | 2 | 8 bytes | 0 | 4: `func_80113758`, `func_80113A84`, `func_80113B60`, `func_8011441C` |
+| `S_D_800CCE60` | 2 | 8 bytes | 0 | 4: `func_80113758`, `func_80113A84`, [func\_80113B60](../progress/src/func_80113B60.c "[[func_80113B60]]"), `func_8011441C` |
 | `S_type3618` | 2 | 10 bytes | 0 | 4: [func\_80203530](../progress/src/func_80203530.c "[[func_80203530]]"), `func_8020452C`, `func_80204FA4`, `func_80205558` |
 | `S_func_80114AD8_arg0` | 31 | 456 bytes | 0 | 3: `func_80114AD8`, `func_801151B0`, `func_80116E64` |
 | `S_D_80305238` | 18 | 304 bytes | 0 | 3: `func_80301790`, `func_80302530`, `func_80303530` |
@@ -104,12 +104,12 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800C0524` | 3 | 12 bytes | 0 | 3: `func_80111F08`, `func_80112278`, `func_80112580` |
 | `S_D_800D2C2C` | 3 | 8 bytes | 0 | 3: `func_801250B8`, `func_80125100`, `func_801251E0` |
 | `S_D_800D1F10` | 3 | 12 bytes | 0 | 3: `func_80124930`, `func_801251E0`, `func_80125D9C` |
-| `S_D_800D5AB0` | 3 | 16 bytes | 0 | 3: `func_8012DE20`, `func_8012E008`, `func_8012E414` |
+| `S_D_800D5AB0` | 3 | 16 bytes | 0 | 3: [func\_8012DE20](../progress/src/func_8012DE20.c "[[func_8012DE20]]"), `func_8012E008`, `func_8012E414` |
 | `S_D_800D55C8` | 3 | 12 bytes | 0 | 3: `func_8012E15C`, `func_8012E2D8`, `audioNodeListInit` |
 | `S_D_800D60A8` | 3 | 36 bytes | 0 | 3: `func_8012F3B0`, `func_8012F4C8`, `func_8012F7E4` |
 | `S_func_8012F8AC_arg0` | 3 | 36 bytes | 0 | 3: `func_8012F3B0`, `func_8012F4C8`, `func_8012F8AC` |
 | `S_D_800D6170` | 3 | 12 bytes | 0 | 3: `func_8010648C`, `func_8012FB24`, `func_80131538` |
-| `S_D_800CEBA0` | 2 | 4 bytes | 0 | 3: `func_8011E7F0`, `func_8011EB1C`, `func_8011F94C` |
+| `S_D_800CEBA0` | 2 | 4 bytes | 0 | 3: `func_8011E7F0`, `func_8011EB1C`, [func\_8011F94C](../progress/src/func_8011F94C.c "[[func_8011F94C]]") |
 | `S_func_80122DA8_arg0` | 2 | 8 bytes | 0 | 3: `func_80122DA8`, `func_80122DFC`, `func_80123064` |
 | `S_D_800D29A8` | 2 | 8 bytes | 0 | 3: `func_80125A8C`, `func_80125FE4`, `func_80126014` |
 | `S_func_80202348_arg0` | 2 | 14 bytes | 0 | 3: `func_8020220C`, `func_80202348`, `func_80202408` |
