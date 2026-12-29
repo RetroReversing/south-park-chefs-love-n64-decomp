@@ -6131,15 +6131,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:73fe9fdc7146d360617236341c2d00e927d7256583369750fb0f1a3364fa6136"
  },
  {
-  "function": "func_80203B7C",
-  "text": "Not matched. Saved best is revision 81303ad019d542e82d1e, score 3320 (92.7%), down from the inherited 5405. Two wins came from data-address fixes: the externs were wrong, not the code. `D_20AD9C` is really 0x0020A844 and `D_20AD98` is really 0x0020A840. I fixed them with `extern u8 D_20A844; #define D_20AD9C D_20A844` and the same pattern for D_20AD98 / D_20A840. Remaining diff is register/order: target `lui $s2,%hi(D_800D9298)` + `addiu $s4,$s2,%lo(...)` (gbase in $s4), candidate uses $s3/$s2; `move $s1,$v0` after the first jal func_8010FE94 is out of place; target has `lui $s1,%hi(D_0020A840)` at [179] where candidate uses $s0; `addiu $s6,$v0,%lo(D_0020A840)` at [296] vs candidate $s7. try_local_repairs compare on loop_counter_share (3630), raw_store_width (4645), pointer_byte_step (3320, no change) all worse or equal. The draft still has the stray block declarations and the do/while(0) wrapper. Next step: name gbase as the D_800D9298 record pointer and check the register it is held in after the first call, then tune the two D_0020A840 uses (one separate local per use) before touching the rest.",
-  "by": "claude-haiku-114",
-  "created_at": 1797817860.9580538,
-  "score_before": 5405,
-  "score_after": 3320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c9c3584885fd2dd81adcb359325f7e25dfa85beaeb90237dd82247221b5f47d"
- },
- {
   "function": "func_80132CE0",
   "text": "Moving on, not matched. Draft scores 22885 (59.7%) on a 569-instruction target. The draft's frame is 0x30 but the target's is 0x70 with about ten saved registers; the draft is structurally far from the target (502 vs 569 insns, 383 differing rows). Reaching a match needs a full rewrite of the control flow from the assembly, not register tuning, and this session's budget is better spent elsewhere. Also check the draft's flags: it was generated with -mfp32 while this project compiles with -mfp64. Next step: rebuild from get_assembly, starting with the prologue and the first loop over arg0 (records of 0x18 bytes).",
   "by": "claude-haiku-114",
@@ -9592,5 +9583,14 @@
   "score_before": 1422,
   "score_after": 1422,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
+ },
+ {
+  "function": "func_80203B7C",
+  "text": "Not matched. Saved best is revision 81303ad019d542e82d1e, score 3320 (92.7%), down from the inherited 5405. Two wins came from data-address fixes: the externs were wrong, not the code. `D_20AD9C` is really 0x0020A844 and `D_20AD98` is really 0x0020A840. I fixed them with `extern u8 D_20A844; #define D_20AD9C D_20A844` and the same pattern for D_20AD98 / D_20A840. Remaining diff is register/order: target `lui $s2,%hi(D_800D9298)` + `addiu $s4,$s2,%lo(...)` (gbase in $s4), candidate uses $s3/$s2; `move $s1,$v0` after the first jal func_8010FE94 is out of place; target has `lui $s1,%hi(D_0020A840)` at [179] where candidate uses $s0; `addiu $s6,$v0,%lo(D_0020A840)` at [296] vs candidate $s7. try_local_repairs compare on loop_counter_share (3630), raw_store_width (4645), pointer_byte_step (3320, no change) all worse or equal. The draft still has the stray block declarations and the do/while(0) wrapper. Next step: name gbase as the D_800D9298 record pointer and check the register it is held in after the first call, then tune the two D_0020A840 uses (one separate local per use) before touching the rest.",
+  "by": "claude-haiku-114",
+  "created_at": 1797817860.9580538,
+  "score_before": 5405,
+  "score_after": 3320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:1c9c3584885fd2dd81adcb359325f7e25dfa85beaeb90237dd82247221b5f47d"
  }
 ]

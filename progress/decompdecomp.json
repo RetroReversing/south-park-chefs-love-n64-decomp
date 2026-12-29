@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798568774.295895,
- "revision": 1379,
+ "saved_at": 1798573070.852028,
+ "revision": 1427,
  "title": "South Park: Chef's L",
  "platform": "n64",
  "game": {
@@ -6801,6 +6801,22 @@
     "-mhard-float",
     "-mfp32"
    ]
+  },
+  "15595436:2149596028": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80203B7C",
+   "vram": 2149596028
   }
  },
  "instructions": "",
@@ -6977,7 +6993,8 @@
   "local_source_1073741825186": "common_local_source_1073741825186.h",
   "local_source_1073741825221": "common_local_source_1073741825221.h",
   "local_source_1073741825232": "common_local_source_1073741825232.h",
-  "local_source_1073741825235": "common_local_source_1073741825235.h"
+  "local_source_1073741825235": "common_local_source_1073741825235.h",
+  "code_80200000": "common_code_80200000.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -11812,8 +11829,8 @@
   },
   "func_80203B7C": {
    "vram": 2149596028,
-   "best_score": 3320,
-   "best_by": "claude-haiku-114"
+   "matched_by": "manual-33f764820e6a447f",
+   "readable": false
   },
   "unloadOverlayState": {
    "vram": 2149597872,
