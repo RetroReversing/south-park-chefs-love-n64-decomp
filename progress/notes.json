@@ -5928,15 +5928,6 @@
   "score_after": 10712
  },
  {
-  "function": "func_80204754",
-  "text": "Not matched. Best stays the saved 14385 (rev ced01af65b160b4dab7a). My rewrite (rev 7c05d19ef114c369e617, score 21446) is worse: 212 insns vs target 297, so it lost the shared tails and extra argument setup. Facts from the target: record stride 0x1C at D_800D9298.m260 (integer base, not a typed pointer); m268 is an 8-byte-stride table; the m4 flag bit 0 gates the big branch; func_8010FE94 is called with (&D_800D9298+4, &D_20A844) and its return is stored in D_800D9298.m0, which conflicts with the header's void(void) declaration; func_8010FF68 and func_8010FEDC get arguments (D_800D9298.m248 + rec.m14 and D_800D9298.m0), which my version omitted. Several branches jump into shared tails inside this function (0x80204BA8/BAC/9C, 0x802049F0, 0x80204A88), so the return path is duplicated and merged.\nfrom-scratch C with pointer-integer record access (score 21446, 212 insns vs 297)\nfewer instructions than target: the arg1 switch tails and the func_8010FF68/FEDC argument setup are missing",
-  "by": "claude-haiku-114",
-  "created_at": 1797817300.8495958,
-  "score_before": 14385,
-  "score_after": 14385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
- },
- {
   "function": "func_8012B974",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The function is a 9-case switch: `sltiu 9`, then `jr` through a jump table at 0x140000-0x4940 relative to $at. The table's bytes are not in the project, so the cases cannot be drafted. The draft's only body is the bounds check and a load from 0x13B6C0, which does not match the target. Next step: import the jump table data (memory_regions or the overlay data), regenerate the draft, then compile the cases. Do not compile the current draft; it cannot match.",
   "by": "claude-haiku-114",
@@ -9563,24 +9554,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:0a1a44baae2b97b0ffd65408ccac547d22bbb40468589300682b0e0ebc0339bd"
  },
  {
-  "function": "func_80204754",
-  "text": "spck-g44: typed rewrite takes 9945 -> 820 (submitted). Records Rec28 table at +0x260, 8-byte slots at +0x268, separate externs textureEntries/paletteColors, static inline setMode switch used twice, `do { return ...; } while (0)` fixes the return order, sp order desc, desc2, pixels. Left: (1) the palette `if (colors > 0)` branch is `blez; li a1,-1` / nop where the target has annulled `blezl v0,L; li a1,-1` jumping to the else arm (reorg steal from the second if`s slot; no do-while/goto/inline/default-placement form made SN 2.8.1 annul it; SN 2.7.2-0006 does annul with a single -1 before the second if (965) but has the wrong epilogue); (2) with -1 before both ifs the branch is right except the annul bit, and then only the order of the four zero moves (palette, paletteBytes, rowBytes, hasTransparent) differs. prove_chain all families: no gain at 820.",
-  "by": "manual-963d3eed23684967",
-  "created_at": 1798577032.726619,
-  "score_before": 9945,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
- },
- {
-  "function": "func_80204754",
-  "text": "best 820, one annulled branch and zero-move order left",
-  "by": "manual-963d3eed23684967",
-  "created_at": 1798577087.476525,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
- },
- {
   "function": "func_80128DBC",
   "text": "Not matched. Best 27523 (revision 698d4a496e5ba75ce0f4). Stopping here for effort reasons: the m2c draft is about 50% match with a structural frame gap (target -0x70 with saves at 0x40-0x64, draft -0x60 with saves at 0x30-0x54) and a different status-byte dispatch shape. Local tweaks won't close this; it needs a hand rewrite of the top-level dispatch. Next step: rebuild the dispatch from the branch tree in get_assembly, then widen the frame.\ncompile_patch removing unused unksp29/unksp2A stores\nscore 27523, frame still -0x60 vs target -0x70",
   "by": "claude-haiku-115",
@@ -9682,5 +9655,32 @@
   "score_before": 34295,
   "score_after": 3018,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d8d38da93fb6fe35fa6d3bd30c8bbf8453da1f7de93cb1e61a6587d14b4a7f51"
+ },
+ {
+  "function": "func_80204754",
+  "text": "Not matched. Best stays the saved 14385 (rev ced01af65b160b4dab7a). My rewrite (rev 7c05d19ef114c369e617, score 21446) is worse: 212 insns vs target 297, so it lost the shared tails and extra argument setup. Facts from the target: record stride 0x1C at D_800D9298.m260 (integer base, not a typed pointer); m268 is an 8-byte-stride table; the m4 flag bit 0 gates the big branch; func_8010FE94 is called with (&D_800D9298+4, &D_20A844) and its return is stored in D_800D9298.m0, which conflicts with the header's void(void) declaration; func_8010FF68 and func_8010FEDC get arguments (D_800D9298.m248 + rec.m14 and D_800D9298.m0), which my version omitted. Several branches jump into shared tails inside this function (0x80204BA8/BAC/9C, 0x802049F0, 0x80204A88), so the return path is duplicated and merged.\nfrom-scratch C with pointer-integer record access (score 21446, 212 insns vs 297)\nfewer instructions than target: the arg1 switch tails and the func_8010FF68/FEDC argument setup are missing",
+  "by": "claude-haiku-114",
+  "created_at": 1797817300.8495958,
+  "score_before": 14385,
+  "score_after": 14385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
+ },
+ {
+  "function": "func_80204754",
+  "text": "spck-g44: typed rewrite takes 9945 -> 820 (submitted). Records Rec28 table at +0x260, 8-byte slots at +0x268, separate externs textureEntries/paletteColors, static inline setMode switch used twice, `do { return ...; } while (0)` fixes the return order, sp order desc, desc2, pixels. Left: (1) the palette `if (colors > 0)` branch is `blez; li a1,-1` / nop where the target has annulled `blezl v0,L; li a1,-1` jumping to the else arm (reorg steal from the second if`s slot; no do-while/goto/inline/default-placement form made SN 2.8.1 annul it; SN 2.7.2-0006 does annul with a single -1 before the second if (965) but has the wrong epilogue); (2) with -1 before both ifs the branch is right except the annul bit, and then only the order of the four zero moves (palette, paletteBytes, rowBytes, hasTransparent) differs. prove_chain all families: no gain at 820.",
+  "by": "manual-963d3eed23684967",
+  "created_at": 1798577032.726619,
+  "score_before": 9945,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
+ },
+ {
+  "function": "func_80204754",
+  "text": "best 820, one annulled branch and zero-move order left",
+  "by": "manual-963d3eed23684967",
+  "created_at": 1798577087.476525,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
  }
 ]

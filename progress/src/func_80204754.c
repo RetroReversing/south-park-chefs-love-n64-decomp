@@ -73,9 +73,9 @@ s32 func_80204754(s32 index, s32 mode) {
     if (gOverlayState.table[index].flags & 1) {
         setMode(index, mode);
     } else {
+        do { palette = 0; } while (0);
         paletteBytes = 0;
         rowBytes = 0;
-        palette = 0;
         desc = gOverlayState.table[index].offset;
         getAudioElapsedSeconds();
         gOverlayState.file = openStream(gOverlayState.path, &sReadBinaryMode);
@@ -94,7 +94,6 @@ s32 func_80204754(s32 index, s32 mode) {
         pixels = allocFromPool(pixelBytes, &gDefaultPool, 0);
         seekStream(gOverlayState.file, gOverlayState.base + info->dataOffset, 0);
         readStreamItems(pixels, pixelBytes, 1, gOverlayState.file);
-        gfxFormat = -1;
         if (info->colors > 0) {
             paletteBytes = info->colors << 1;
             palette = allocFromPool(paletteBytes, &gDefaultPool, 0);
@@ -111,15 +110,19 @@ s32 func_80204754(s32 index, s32 mode) {
                 hasTransparent = 0;
                 paletteColors[index] = 0xFF000000;
             }
-        }
-        gfxFormat = -1;
-        if (info->colors > 0) {
+            gfxFormat = -1;
+            if (info->colors > 0) {
             if (info->bits == 8) {
                 gfxFormat = hasTransparent ? 0x1E : 0x20;
             } else {
                 gfxFormat = hasTransparent ? 0x14 : 0x16;
             }
+            } else {
+                goto other;
+            }
         } else {
+            gfxFormat = -1;
+other:
             if (info->bits == 16) {
                 gfxFormat = 5;
             } else if (info->bits == 24) {
