@@ -5471,15 +5471,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:96552e341cf77524c6144d7b2cfc42923c36115dbf442521e2db7919dbabf2bf"
  },
  {
-  "function": "func_80114ECC",
-  "text": "Stalled. Best saved is 6363 (the m2c draft). My own C (revision 979446897f74a23ac26f) scores 8248 and differs in stack layout: the target frame is 0x70 with sdc1 of $f24-$f20 at 0x58-0x68 and sw of the integer saves at 0x30-0x54. My frame is 0x68 and the saved slots are one word lower. Once the frame matches, the remaining differences are register choice for the s-registers and the order of the func_801148F0 calls. Next: match the frame first, then the call order.\nOwn C from the assembly: camera/matrix update that fills four output vectors, with the fs0-fs2 scale and three func_801148F0 passes.\nScored 8248 (55.4%). Frame is 0x68 against the target's 0x70, and the saved fs registers are stored at different offsets.",
-  "by": "claude-haiku-115",
-  "created_at": 1797816153.246342,
-  "score_before": 6363,
-  "score_after": 6363,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:914cac2c1afe7b00384552adbdb9e85cbef8759de85aa2754df89983a15be1f4"
- },
- {
   "function": "func_8011DEF4",
   "text": "Profile finding: the target is -O0 style (every local reloaded from its frame slot, frame 0x830, `move $fp,$sp`, lui/addu/lwc1 %lo indexing of data arrays). Project flags -O1 -fschedule-insns -fschedule-insns2 give 16563 best. gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 gives 8196 with the rewrite below (declarations: s16 sp10; f32 sp18[256]; f32 sp418[256]; f32 sp818/sp81C/sp820; char-typed extern data with *(f32*)(D + i*4) access; loop as for or while). Best -O0 variant 7296. Still not an exact match: 25 missing, 19 extra, 15 operand diffs. Array accesses compile as addiu+lwc1 ($v0) rather than lui/addu/lwc1 %lo(D)($at). Store is *(s16*) to arg0 + i*4 and arg0 + (0xFF-2i)*2. Next step: if the user switches this unit to -O0, retest the rewrite with compile_and_diff; otherwise fix the array addressing under -O0 first.\ngcc-2.7.2-kmc -O0 with char extern arrays and *(f32*)(D + i*4) access\nscore 7296 at -O0 (project -O1 gives 19334 on this revision)",
   "by": "claude-haiku-114",
@@ -9592,5 +9583,14 @@
   "score_before": 5215,
   "score_after": 4495,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c215ea1d54bbca2c6823b5aa7a3670e054f29f60fe0c783892f77732141f64d8"
+ },
+ {
+  "function": "func_80114ECC",
+  "text": "Stalled. Best saved is 6363 (the m2c draft). My own C (revision 979446897f74a23ac26f) scores 8248 and differs in stack layout: the target frame is 0x70 with sdc1 of $f24-$f20 at 0x58-0x68 and sw of the integer saves at 0x30-0x54. My frame is 0x68 and the saved slots are one word lower. Once the frame matches, the remaining differences are register choice for the s-registers and the order of the func_801148F0 calls. Next: match the frame first, then the call order.\nOwn C from the assembly: camera/matrix update that fills four output vectors, with the fs0-fs2 scale and three func_801148F0 passes.\nScored 8248 (55.4%). Frame is 0x68 against the target's 0x70, and the saved fs registers are stored at different offsets.",
+  "by": "claude-haiku-115",
+  "created_at": 1797816153.246342,
+  "score_before": 6363,
+  "score_after": 6363,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:914cac2c1afe7b00384552adbdb9e85cbef8759de85aa2754df89983a15be1f4"
  }
 ]

@@ -4523,7 +4523,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ]
+   ],
+   "timeout": 20
   },
   "15612024:2149612616": {
    "vram": 2149612616,
@@ -7194,7 +7195,8 @@
   "code_80100400_102DAF0_102768C": "common_code_80100400_102DAF0_102768C.h",
   "local_source_1073741824746": "common_local_source_1073741824746.h",
   "code_80100400_10144C4": "common_code_80100400_10144C4.h",
-  "code_80100400_102EAE8": "common_code_80100400_102EAE8.h"
+  "code_80100400_102EAE8": "common_code_80100400_102EAE8.h",
+  "code_80100400_1016ACC": "common_code_80100400_1016ACC.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -9114,8 +9116,8 @@
   },
   "func_80114ECC": {
    "vram": 2148617932,
-   "best_score": 6076,
-   "best_by": "autopilot"
+   "matched_by": "manual-8172245d190944ad",
+   "readable": false
   },
   "isPointVisible": {
    "vram": 2148618672,
