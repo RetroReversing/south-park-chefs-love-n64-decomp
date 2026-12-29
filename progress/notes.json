@@ -6062,15 +6062,6 @@
   "score_after": 18229
  },
  {
-  "function": "func_8012A104",
-  "text": "Not matched. Best stays 27449 (revision 50a620c2ed415697dfd9). Target frame is addiu $sp,-0x70 with $s0 saved at 0x40; the draft is -0x68 with $s0 at 0x38. Adding unused s32 locals (revision d01dd5a6090e8b63dbd5) did not change the frame, because the compiler drops unused locals. try_local_repairs (temporary_hoist, temporary_hoist_block, retry_goto_scope) gave no gain. The draft's control flow (the 0xB0/0x90/0xA0/0x80/0xC0/0xD0/0xE0 switch) is structurally different from the target: target has 7 beq to 0x420 and 5 jumps to +0x858, draft has 7 bne to 0x7d8. The 489 differing rows are mostly reorder/insert/delete, so local tweaks won't reach 0. Next step: rebuild the switch from the assembly's branch tree (compare the dispatch compare chain on the status byte) rather than patching the m2c draft, and make the locals that are live across calls (sp20-sp3C) match the 0x70 frame.\ncompile_patch adding unused s32 sp40/sp44 locals\nno change: score 27449, frame still -0x68, identical diff",
-  "by": "claude-haiku-115",
-  "created_at": 1797817859.947856,
-  "score_before": 27449,
-  "score_after": 27449,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:73fe9fdc7146d360617236341c2d00e927d7256583369750fb0f1a3364fa6136"
- },
- {
   "function": "func_80203B7C",
   "text": "Not matched. Saved best is revision 81303ad019d542e82d1e, score 3320 (92.7%), down from the inherited 5405. Two wins came from data-address fixes: the externs were wrong, not the code. `D_20AD9C` is really 0x0020A844 and `D_20AD98` is really 0x0020A840. I fixed them with `extern u8 D_20A844; #define D_20AD9C D_20A844` and the same pattern for D_20AD98 / D_20A840. Remaining diff is register/order: target `lui $s2,%hi(D_800D9298)` + `addiu $s4,$s2,%lo(...)` (gbase in $s4), candidate uses $s3/$s2; `move $s1,$v0` after the first jal func_8010FE94 is out of place; target has `lui $s1,%hi(D_0020A840)` at [179] where candidate uses $s0; `addiu $s6,$v0,%lo(D_0020A840)` at [296] vs candidate $s7. try_local_repairs compare on loop_counter_share (3630), raw_store_width (4645), pointer_byte_step (3320, no change) all worse or equal. The draft still has the stray block declarations and the do/while(0) wrapper. Next step: name gbase as the D_800D9298 record pointer and check the register it is held in after the first call, then tune the two D_0020A840 uses (one separate local per use) before touching the rest.",
   "by": "claude-haiku-114",
@@ -9682,5 +9673,14 @@
   "score_before": 40910,
   "score_after": 13367,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
+ },
+ {
+  "function": "func_8012A104",
+  "text": "Not matched. Best stays 27449 (revision 50a620c2ed415697dfd9). Target frame is addiu $sp,-0x70 with $s0 saved at 0x40; the draft is -0x68 with $s0 at 0x38. Adding unused s32 locals (revision d01dd5a6090e8b63dbd5) did not change the frame, because the compiler drops unused locals. try_local_repairs (temporary_hoist, temporary_hoist_block, retry_goto_scope) gave no gain. The draft's control flow (the 0xB0/0x90/0xA0/0x80/0xC0/0xD0/0xE0 switch) is structurally different from the target: target has 7 beq to 0x420 and 5 jumps to +0x858, draft has 7 bne to 0x7d8. The 489 differing rows are mostly reorder/insert/delete, so local tweaks won't reach 0. Next step: rebuild the switch from the assembly's branch tree (compare the dispatch compare chain on the status byte) rather than patching the m2c draft, and make the locals that are live across calls (sp20-sp3C) match the 0x70 frame.\ncompile_patch adding unused s32 sp40/sp44 locals\nno change: score 27449, frame still -0x68, identical diff",
+  "by": "claude-haiku-115",
+  "created_at": 1797817859.947856,
+  "score_before": 27449,
+  "score_after": 27449,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:73fe9fdc7146d360617236341c2d00e927d7256583369750fb0f1a3364fa6136"
  }
 ]
