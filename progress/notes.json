@@ -3485,15 +3485,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:652e48839552233219252cee5facb28a1504712424b152252b511025bcd1927c"
  },
  {
-  "function": "func_80103B2C",
-  "text": "Profile probe: this saved C scores 2510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 3682 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725144.840563,
-  "score_before": 3682,
-  "score_after": 2510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
- },
- {
   "function": "drawGridString",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 2975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6615,15 +6606,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a58cc46b23a466be570db8c0c0a20c888a32caf209b00c281ccdb754cb34bd66"
  },
  {
-  "function": "func_80103B2C",
-  "text": "Profile probe: this saved C scores 371 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (9 of its 12 nearest matched neighbours were built with it), 1492 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797864720.785169,
-  "score_before": 1492,
-  "score_after": 371,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
- },
- {
   "function": "memmoveBytes",
   "text": "Profile probe: this saved C scores 1235 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1605 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7345,15 +7327,6 @@
   "score_before": 1425,
   "score_after": 2130,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a2e8df146fd54b3ce9b69a34c6800a84724bf7ed28c68d34d8115bab9a8ee51a"
- },
- {
-  "function": "func_80103B2C",
-  "text": "Profile probe: the attempt kept under another profile scores 371 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1488 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112158.881078,
-  "score_before": 1488,
-  "score_after": 371,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
  },
  {
   "function": "drawGridString",
@@ -8110,15 +8083,6 @@
   "score_before": 1330,
   "score_after": 1055,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a2e8df146fd54b3ce9b69a34c6800a84724bf7ed28c68d34d8115bab9a8ee51a"
- },
- {
-  "function": "func_80103B2C",
-  "text": "Small-model attempt at func_80103B2C: 13 tries.\n  best 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\n  best 1422 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 2957 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2957 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2\n  best 8810 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 kept as compiler trial 152ce299e1786b2ddbad (not applied).\nStart: near-miss (fp32 371). Moved temp_fa0/temp_fa1 products to top in target order and added temp_fa2=sp1C*sp24, temp_fa3=sp20*sp1C for the m0/m10 terms; operand flips of m20 and m0 sum helped. Best fp32 95, own fp64 1422 (submitted). Left: 19 regalloc rows; sp10 is $f6 in target but $f8 here, sp14 swapped. Tried: declaration order, operand flips of temp_fa0/temp_fa1/m4/m14/m10/m28 (no gain).",
-  "by": "manual-d2449558e21a4238",
-  "created_at": 1798551210.932308,
-  "score_before": 1488,
-  "score_after": 1422,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
  },
  {
   "function": "drawTextureRect",
@@ -8919,15 +8883,6 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:aec3cfcb4a480e5db4b2b6bede706c405f4d790ad412dcf426399535e131c867"
  },
  {
-  "function": "func_80103B2C",
-  "text": "spck-g19: now 55 under sn-n64-281 -G0 -mips3 -O2 -mfp32 (compiler trial 8827320c494b53b8b538, revision be5578b9b82c73ecf79c). Form: copy each of sp10..sp24 into locals (sx,cx,sy,cy,sz,cz), one named local per product (all before the stores), zeros through a 0.0f local, mtx[15] = *(f32*)0x13A4A8. Only rows left: sx/cx in f6/f8 swapped (11 rows); local-alloc takes cx first (qty priority about 0.24 vs 0.22 for sx). Tried without gain: copy order and subsets, negation in place, reusing locals to make them global (changes schedule; cx*cy written into cx puts sp10 in f6 but moves loads), do-while fences, store positions, plain expressions without product locals (700+), inline builder helper, other SN builds (272-0006 335 on this form), flags.",
-  "by": "manual-83b2345508b0407b",
-  "created_at": 1798568380.101284,
-  "score_before": 1422,
-  "score_after": 1422,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
- },
- {
   "function": "func_80203B7C",
   "text": "Not matched. Saved best is revision 81303ad019d542e82d1e, score 3320 (92.7%), down from the inherited 5405. Two wins came from data-address fixes: the externs were wrong, not the code. `D_20AD9C` is really 0x0020A844 and `D_20AD98` is really 0x0020A840. I fixed them with `extern u8 D_20A844; #define D_20AD9C D_20A844` and the same pattern for D_20AD98 / D_20A840. Remaining diff is register/order: target `lui $s2,%hi(D_800D9298)` + `addiu $s4,$s2,%lo(...)` (gbase in $s4), candidate uses $s3/$s2; `move $s1,$v0` after the first jal func_8010FE94 is out of place; target has `lui $s1,%hi(D_0020A840)` at [179] where candidate uses $s0; `addiu $s6,$v0,%lo(D_0020A840)` at [296] vs candidate $s7. try_local_repairs compare on loop_counter_share (3630), raw_store_width (4645), pointer_byte_step (3320, no change) all worse or equal. The draft still has the stray block declarations and the do/while(0) wrapper. Next step: name gbase as the D_800D9298 record pointer and check the register it is held in after the first call, then tune the two D_0020A840 uses (one separate local per use) before touching the rest.",
   "by": "claude-haiku-114",
@@ -9592,5 +9547,50 @@
   "score_before": 9775,
   "score_after": 8825,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2d0ef7ace955aefbd3dc4f7d2dee8564f7bdae2db2527ce4fbda572efa1046b8"
+ },
+ {
+  "function": "func_80103B2C",
+  "text": "Profile probe: this saved C scores 2510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 3682 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725144.840563,
+  "score_before": 3682,
+  "score_after": 2510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
+ },
+ {
+  "function": "func_80103B2C",
+  "text": "Profile probe: this saved C scores 371 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (9 of its 12 nearest matched neighbours were built with it), 1492 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797864720.785169,
+  "score_before": 1492,
+  "score_after": 371,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
+ },
+ {
+  "function": "func_80103B2C",
+  "text": "Profile probe: the attempt kept under another profile scores 371 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1488 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112158.881078,
+  "score_before": 1488,
+  "score_after": 371,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
+ },
+ {
+  "function": "func_80103B2C",
+  "text": "Small-model attempt at func_80103B2C: 13 tries.\n  best 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\n  best 1422 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 2957 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2957 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2\n  best 8810 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 kept as compiler trial 152ce299e1786b2ddbad (not applied).\nStart: near-miss (fp32 371). Moved temp_fa0/temp_fa1 products to top in target order and added temp_fa2=sp1C*sp24, temp_fa3=sp20*sp1C for the m0/m10 terms; operand flips of m20 and m0 sum helped. Best fp32 95, own fp64 1422 (submitted). Left: 19 regalloc rows; sp10 is $f6 in target but $f8 here, sp14 swapped. Tried: declaration order, operand flips of temp_fa0/temp_fa1/m4/m14/m10/m28 (no gain).",
+  "by": "manual-d2449558e21a4238",
+  "created_at": 1798551210.932308,
+  "score_before": 1488,
+  "score_after": 1422,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
+ },
+ {
+  "function": "func_80103B2C",
+  "text": "spck-g19: now 55 under sn-n64-281 -G0 -mips3 -O2 -mfp32 (compiler trial 8827320c494b53b8b538, revision be5578b9b82c73ecf79c). Form: copy each of sp10..sp24 into locals (sx,cx,sy,cy,sz,cz), one named local per product (all before the stores), zeros through a 0.0f local, mtx[15] = *(f32*)0x13A4A8. Only rows left: sx/cx in f6/f8 swapped (11 rows); local-alloc takes cx first (qty priority about 0.24 vs 0.22 for sx). Tried without gain: copy order and subsets, negation in place, reusing locals to make them global (changes schedule; cx*cy written into cx puts sp10 in f6 but moves loads), do-while fences, store positions, plain expressions without product locals (700+), inline builder helper, other SN builds (272-0006 335 on this form), flags.",
+  "by": "manual-83b2345508b0407b",
+  "created_at": 1798568380.101284,
+  "score_before": 1422,
+  "score_after": 1422,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:512be1050e0176a3050b13fb0d1b5e6dc3006ed4546418577938e313a6ced2b8"
  }
 ]
