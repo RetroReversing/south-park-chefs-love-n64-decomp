@@ -3485,15 +3485,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:652e48839552233219252cee5facb28a1504712424b152252b511025bcd1927c"
  },
  {
-  "function": "func_8011E1C0",
-  "text": "Profile probe: this saved C scores 2115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 6580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725143.788466,
-  "score_before": 6580,
-  "score_after": 2115,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
- },
- {
   "function": "func_80103B2C",
   "text": "Profile probe: this saved C scores 2510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 3682 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4838,15 +4829,6 @@
   "score_before": 1805,
   "score_after": 750,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3a77b9cfbd9003ef66c44b0cb371755a9394eee1f42ee8bfc46c6e8975dd0443"
- },
- {
-  "function": "func_8011E1C0",
-  "text": "Target is -O0 style: frame pointer, a0-a2 spilled to 0x18/0x1c/0x20($fp), every global reloaded with lui/lw, frame size 0x18. Under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the saved candidate (literal 0xF424000 in the mult) scores 1830 (79.2%): the compiler strength-reduces MULT_HI(x, 0xF424000) into shifts/subs; the target uses one mult with the constant loaded by lui/ori into a register, then mfhi/mflo feeding a call. A version with a local `s32 k` scores 2740: the extra local grows the frame to 0x30, so no locals may be added. Under the function's own profile the saved C is 6165 (MULT_HI is an unknown symbol; the link fails). Next step: express the 64-bit product without a local and without strength-reduction, e.g. use the hi/lo product directly in the call expression so the constant stays a literal in one mult; also remove the fifth halfword store order check. Not matched.",
-  "by": "claude-haiku-115",
-  "created_at": 1797813203.363416,
-  "score_before": 6580,
-  "score_after": 6165,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
  },
  {
   "function": "mathLog",
@@ -6910,15 +6892,6 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a58cc46b23a466be570db8c0c0a20c888a32caf209b00c281ccdb754cb34bd66"
  },
  {
-  "function": "func_8011E1C0",
-  "text": "Profile probe: this saved C scores 1755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 6165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797864720.275721,
-  "score_before": 6165,
-  "score_after": 1755,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
- },
- {
   "function": "func_80103B2C",
   "text": "Profile probe: this saved C scores 371 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (9 of its 12 nearest matched neighbours were built with it), 1492 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7508,15 +7481,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2f5dc0dadef28632fa6bb396d8be3151b9bb31fac9b19945a5c16de85aca7e95"
  },
  {
-  "function": "func_8011E1C0",
-  "text": "The current O2 compiler omits the target's frame pointer, argument spills, and repeated global reloads. MULT_HI is unresolved in the saved candidate. Signed 64-bit multiply/shift compiles without that symbol but scores 6315, and optimization folds the multiply; matching requires the correct unoptimized compiler profile and target arithmetic constant.",
-  "by": "codex-gpt-6.1-terra-13",
-  "created_at": 1798072186.5992908,
-  "score_before": 6165,
-  "score_after": 5765,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
- },
- {
   "function": "memmoveBytes",
   "text": "Cannot yet recover the initial branch and forward alignment block: nested shared-count rewrite scored 1610, combined condition 1605 with same diff; split early returns scored 2100. Local sum, loop and cast variants unchanged. No demonstrated source shape emits the target branch and source register copies.",
   "by": "codex-gpt-6.1-terra-13",
@@ -7721,15 +7685,6 @@
   "score_before": 7090,
   "score_after": 4345,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
- },
- {
-  "function": "func_8011E1C0",
-  "text": "Profile probe: this saved C scores 1875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 5465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112162.3657,
-  "score_before": 5465,
-  "score_after": 1875,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
  },
  {
   "function": "func_80206B4C",
@@ -9592,5 +9547,50 @@
   "score_before": 4368,
   "score_after": 245,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:7f3340a555839989d3d368c50c96c94d09b641bfe0bf4948b205ce30c3408028"
+ },
+ {
+  "function": "func_8011E1C0",
+  "text": "Profile probe: this saved C scores 2115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 6580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725143.788466,
+  "score_before": 6580,
+  "score_after": 2115,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
+ },
+ {
+  "function": "func_8011E1C0",
+  "text": "Target is -O0 style: frame pointer, a0-a2 spilled to 0x18/0x1c/0x20($fp), every global reloaded with lui/lw, frame size 0x18. Under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the saved candidate (literal 0xF424000 in the mult) scores 1830 (79.2%): the compiler strength-reduces MULT_HI(x, 0xF424000) into shifts/subs; the target uses one mult with the constant loaded by lui/ori into a register, then mfhi/mflo feeding a call. A version with a local `s32 k` scores 2740: the extra local grows the frame to 0x30, so no locals may be added. Under the function's own profile the saved C is 6165 (MULT_HI is an unknown symbol; the link fails). Next step: express the 64-bit product without a local and without strength-reduction, e.g. use the hi/lo product directly in the call expression so the constant stays a literal in one mult; also remove the fifth halfword store order check. Not matched.",
+  "by": "claude-haiku-115",
+  "created_at": 1797813203.363416,
+  "score_before": 6580,
+  "score_after": 6165,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
+ },
+ {
+  "function": "func_8011E1C0",
+  "text": "Profile probe: this saved C scores 1755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 6165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797864720.275721,
+  "score_before": 6165,
+  "score_after": 1755,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
+ },
+ {
+  "function": "func_8011E1C0",
+  "text": "The current O2 compiler omits the target's frame pointer, argument spills, and repeated global reloads. MULT_HI is unresolved in the saved candidate. Signed 64-bit multiply/shift compiles without that symbol but scores 6315, and optimization folds the multiply; matching requires the correct unoptimized compiler profile and target arithmetic constant.",
+  "by": "codex-gpt-6.1-terra-13",
+  "created_at": 1798072186.5992908,
+  "score_before": 6165,
+  "score_after": 5765,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
+ },
+ {
+  "function": "func_8011E1C0",
+  "text": "Profile probe: this saved C scores 1875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fschedule-insns -fschedule-insns2 (another optimisation level of its compiler), 5465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112162.3657,
+  "score_before": 5465,
+  "score_after": 1875,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d496d7101c8082f2cd10940aed39f8075d5f6d579e255f6d02211fd1ddb387d5"
  }
 ]
