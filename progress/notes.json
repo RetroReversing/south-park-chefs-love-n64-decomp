@@ -5989,14 +5989,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:13bc87d6ab92bcd2d1293e8bcd9fb8bd9d1f764649402324b53efcd4cce321d4"
  },
  {
-  "function": "func_8012ED30",
-  "text": "Not matched; the m2c draft (revision 390eb6de78246ee60c9d) does not compile. Tried adding a declaration for var_s4_2 (already declared, so that edit was wrong; revision 67be08012b8702b277e2 is the failing patch, use get_candidate(base=\"last_compiling\") or saved_best to recover). Blockers: undeclared/mistyped temporaries (var_s4_2 usage in the mid block, temp_v1_5 and var_s2_3 scope), and the first `if` chain uses nested gotos (block_57, block_39) that need restructuring into the 0x80/0x81/0x83 switch shape. Next step: fix the compile errors by declaring every var_* used in the body once and removing the goto labels, then compile_and_diff for the first mismatch. Function is a 1276-byte command-list emitter (writes through arg0 record fields 0x0/0x4/0x8/0x10/0x14/0x18/0x1C/0x20 and calls func_8010F7F8 / func_8012E934 / func_8012F960 / func_801083DC).",
-  "by": "claude-haiku-115",
-  "created_at": 1797817445.548802,
-  "score_before": 22675,
-  "score_after": 22675
- },
- {
   "function": "getFontGlyph",
   "text": "Not matched. Saved best is 1005 (rev b748cd232cef8eb426cd). Local repairs found nothing better. Swapping the operands of the temp_s1 sum (rev 2a83e39ac21a7966bbb3) scored 1010, which is worse. Both compile. Notable: the target loads `lui $a1, %hi(D_0020A844)` / `addiu $a1,$a1,%lo(D_0020A844)` that the candidate never references, so the first real fix is to reference that global (it may be a 0x20A844 data symbol passed as an argument). The register and order diffs follow from it.\ntry_local_repairs families default (6 variants), plus operand swap of the temp_s1 sum\nno improvement; best stays 1005; swap gives 1010",
   "by": "claude-haiku-115",
@@ -9682,5 +9674,13 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:c2d419616c589f58504d0da0c04c83cf7937f7ab8517f02f8ec347fd0cbe13f6"
+ },
+ {
+  "function": "func_8012ED30",
+  "text": "Not matched; the m2c draft (revision 390eb6de78246ee60c9d) does not compile. Tried adding a declaration for var_s4_2 (already declared, so that edit was wrong; revision 67be08012b8702b277e2 is the failing patch, use get_candidate(base=\"last_compiling\") or saved_best to recover). Blockers: undeclared/mistyped temporaries (var_s4_2 usage in the mid block, temp_v1_5 and var_s2_3 scope), and the first `if` chain uses nested gotos (block_57, block_39) that need restructuring into the 0x80/0x81/0x83 switch shape. Next step: fix the compile errors by declaring every var_* used in the body once and removing the goto labels, then compile_and_diff for the first mismatch. Function is a 1276-byte command-list emitter (writes through arg0 record fields 0x0/0x4/0x8/0x10/0x14/0x18/0x1C/0x20 and calls func_8010F7F8 / func_8012E934 / func_8012F960 / func_801083DC).",
+  "by": "claude-haiku-115",
+  "created_at": 1797817445.548802,
+  "score_before": 22675,
+  "score_after": 22675
  }
 ]

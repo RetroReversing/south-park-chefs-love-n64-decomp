@@ -22,51 +22,8 @@ void sendRequestAndWait(s32, s32, s32);
 void unpackByMethod(s32, s32, s32, s32, s32);
 extern u8 D_13B798[];
 
-static inline void readRawData(s32 romAddr, u8 *dst, s32 len) {
-    s32 remaining;
-    s32 lead;
-    u8 *buf;
-
-    remaining = len;
-    buf = 0;
-    lead = 0;
-    if (romAddr & 1) {
-        romAddr--;
-        lead = 1;
-    }
-    while (remaining > 0) {
-        s32 chunk = remaining;
-
-        if (chunk > 0x800) {
-            chunk = 0x800;
-        }
-        if (!((s32) dst & 7) && !lead && !(chunk & 1)) {
-            sendRequestAndWait(romAddr, (s32) dst, chunk);
-            romAddr += chunk;
-        } else {
-            s32 n;
-
-            if (buf == 0) {
-                buf = (u8 *) allocFromPool(0x800, D_13B798, 0);
-            }
-            sendRequestAndWait(romAddr, (s32) buf, (chunk + 1) & ~1);
-            n = chunk - lead;
-            if (remaining < n) {
-                n = remaining;
-            }
-            copyChunk((s32) dst, (s32) (buf + lead), n);
-            romAddr += chunk;
-        }
-        remaining -= chunk - lead;
-        dst += chunk - lead;
-        lead = 0;
-    }
-    if (buf != 0) {
-        freeAllocation((s32) buf);
-    }
-}
-
-s32 func_8012ED30(DataStream *stream, u8 *dst, s32 len) {
+s32 func_8012ED30(DataStream *s, u8 *dst, s32 len) {
+    DataStream *stream = s;
     s32 total = len;
     s32 romAddr;
 
@@ -81,30 +38,70 @@ s32 func_8012ED30(DataStream *stream, u8 *dst, s32 len) {
     }
     romAddr = stream->romAddr + stream->pos;
     switch (stream->method) {
-    case 0:
-        readRawData(romAddr, dst, len);
+    case 0: {
+        s32 total2;
+        s32 remaining;
+        s32 lead;
+        s32 chunk;
+        s32 n;
+        u8 *buf;
+
+        buf = 0;
+        total2 = len;
+        remaining = len;
+        lead = 0;
+        if (romAddr & 1) {
+            romAddr--;
+            total2++;
+            lead = 1;
+        }
+        if (total2 > 0) {
+            total2 = 0;
+        }
+        while (remaining > 0) {
+            chunk = remaining;
+            if (chunk > 0x800) {
+                chunk = 0x800;
+            }
+            if (!((s32) dst & 7) && !lead && !(chunk & 1)) {
+                sendRequestAndWait(romAddr, (s32) dst, chunk);
+            } else {
+                if (buf == 0) {
+                    buf = (u8 *) allocFromPool(0x800, D_13B798, 0);
+                }
+                sendRequestAndWait(romAddr, (s32) buf, (chunk + 1) & ~1);
+                copyChunk((s32) dst, (s32) (buf + lead), remaining < chunk - lead ? remaining : chunk - lead);
+            }
+            romAddr += chunk;
+            remaining -= chunk - lead;
+            dst += chunk - lead;
+            lead = 0;
+        }
+        if (buf != 0) {
+            freeAllocation((s32) buf);
+        }
         break;
+    }
     case 1:
     case 2: {
         s32 compressed;
         s32 isLarge;
         u32 packed;
+        u32 size;
 
         packed = stream->packedSize;
         isLarge = packed >= 0x2000;
         if (isLarge) {
-            u32 size;
-
             compressed = requestLoaderBuffer(packed, 0);
             size = stream->size;
             stream->size = stream->packedSize;
             bindPageRange(stream, compressed);
             stream->size = size;
         } else {
-            s32 n = (packed + 1) & ~1;
+            size = (packed + 1) & ~1;
 
-            compressed = allocFromPool(n, D_13B798, 0);
-            sendRequestAndWait(stream->romAddr, compressed, n);
+            compressed = allocFromPool(size, D_13B798, 0);
+            sendRequestAndWait(stream->romAddr, compressed, size);
         }
         if (stream->size != len || stream->pos != 0) {
             s32 temp = allocFromPool(stream->size, D_13B798, 0);
@@ -126,19 +123,24 @@ s32 func_8012ED30(DataStream *stream, u8 *dst, s32 len) {
     case 0x82: {
         s32 offset;
         s32 rest;
+        s32 block;
+        s32 pos;
 
-        romAddr = stream->pos / stream->chunkSize;
-        offset = stream->pos % stream->chunkSize;
+        do {
+            pos = stream->pos;
+        } while (0);
+        block = pos / stream->chunkSize;
+        offset = pos % stream->chunkSize;
         rest = stream->chunkSize - offset;
 
-        if (romAddr == stream->curChunk) {
+        if (block == stream->curChunk) {
             s32 n = len;
 
             if (rest < len) {
                 n = rest;
             }
-            romAddr++;
             copyChunk((s32) dst, (s32) (stream->buffer + offset), n);
+            block++;
             len -= n;
             dst += n;
             offset = 0;
@@ -150,35 +152,48 @@ s32 func_8012ED30(DataStream *stream, u8 *dst, s32 len) {
             s32 rom = stream->romAddr;
             u16 *sizes = stream->chunkSizes;
 
-            for (i = 0; i < romAddr; i++) {
+            for (i = 0; i < block; i++) {
                 rom += (*sizes++ + 1) & ~1;
             }
             while (len != 0) {
+                s32 n;
+                s32 left;
                 s32 packedLen = (*sizes + 1) & 0xFFFE;
 
                 sendRequestAndWait(rom, temp, packedLen);
                 rom += packedLen;
                 if (len >= stream->chunkSize && offset == 0) {
                     unpackByMethod(temp, (s32) dst, *sizes, stream->chunkSize, stream->method & 0x7F);
-                    dst += stream->chunkSize;
-                    len -= stream->chunkSize;
-                    stream->pos += stream->chunkSize;
+                    {
+                        s32 size = stream->chunkSize;
+                        s32 pos = stream->pos;
+                        s32 used;
+
+                        dst += size;
+                        do {
+                            if (size > 0) {
+                                used = size;
+                            } else {
+                                used = size;
+                            }
+                        } while (0);
+                        len -= used;
+                        stream->pos = pos + size;
+                    }
                 } else {
-                    s32 left = stream->chunkSize - offset;
-                    s32 n = len;
-                    u32 cur;
+                    left = stream->chunkSize - offset;
+                    n = len;
 
                     if (left < len) {
                         n = left;
                     }
                     unpackByMethod(temp, (s32) stream->buffer, *sizes, stream->chunkSize, stream->method & 0x7F);
                     copyChunk((s32) dst, (s32) (stream->buffer + offset), n);
-                    cur = (u32) stream->pos / stream->chunkSize;
+                    stream->curChunk = (u32) stream->pos / stream->chunkSize;
                     dst += n;
                     len -= n;
                     offset = 0;
                     stream->pos += n;
-                    stream->curChunk = cur;
                 }
                 sizes++;
             }
@@ -195,3 +210,4 @@ s32 func_8012ED30(DataStream *stream, u8 *dst, s32 len) {
     stream->pos += len;
     return total;
 }
+
