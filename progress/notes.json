@@ -3728,15 +3728,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
-  "function": "func_8011C690",
-  "text": "Profile probe: this saved C scores 11967 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 42445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725182.961685,
-  "score_before": 42445,
-  "score_after": 11967,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
- },
- {
   "function": "func_801301B0",
   "text": "Profile probe: this saved C scores 57519 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 71084 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6038,14 +6029,6 @@
   "score_after": 31907
  },
  {
-  "function": "func_8011C690",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Draft will not compile because of the M2C_FIELD casts on pointer-typed locals (sp24, sp28, and the sp1A*4 loads). The handoff says this C scores 11967 at -O0 (sn-n64-281 -O0), so try that profile first with try_compiler before respelling the source. Not attempted further; no matched C.",
-  "by": "claude-haiku-114",
-  "created_at": 1797817679.40848,
-  "score_before": 42445,
-  "score_after": 42445
- },
- {
   "function": "func_80119768",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by the switch. get_assembly shows `sltiu $v0,$v1,0x11` then a jump through a table at 0x13AFA8 (17 entries); read_data reports 0x13AFA8 is not in a loaded part of the ROM, so the case targets and bodies cannot be drafted. Current best 26218 is the machine draft with the cases cut. Not tried: any C rewrite of the switch bodies, since the case bodies are unknown. Next step: import the bytes at 0x13AFA8 (and the 0x13AF98/0x13AF9C strings) into the project, then regenerate the draft and rebuild the cases.",
   "by": "claude-haiku-115",
@@ -6683,15 +6666,6 @@
   "created_at": 1797819797.432964,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "func_8011C690",
-  "text": "Not matched. The machine draft did not compile under the sn toolchain (invalid unary * at generated lines 373/405/418); my cast-cleaned version compiles and scores 42445 (0.0%). The target frame differs from the draft: it is 0x40 with fp-based locals (move $fp,$sp; sw $ra,0x3c; sw $a0/$a1 to 0x40/0x44($fp)), so the arguments and locals need a fresh redraft. Also the draft's loads from the 0x14-byte struct at arg0 use the wrong layout; the target reads lh/lhu at 0x20/0x1c($fp). Next step: redraft with a fp-framed local layout, or try the saved O0 profile (handoff reported 11967 at -O0) with try_compiler.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819803.566667,
-  "score_before": 42445,
-  "score_after": 42445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
  },
  {
   "function": "activateResourceId",
@@ -8052,15 +8026,6 @@
   "score_before": 10997,
   "score_after": 2285,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
- },
- {
-  "function": "func_8011C690",
-  "text": "Profile probe: this saved C scores 13367 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 40910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798112197.567106,
-  "score_before": 40910,
-  "score_after": 13367,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
  },
  {
   "function": "clearResourceRecord",
@@ -9682,5 +9647,40 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8e5fbbe38e0adb79a61c7404fcacb9c479a32d8d8700ee5c2673445b7515946f:68ae2490febaa5da5976c8ce6945ddea1a96bc37265b48be6432b4f903379ad3"
+ },
+ {
+  "function": "func_8011C690",
+  "text": "Profile probe: this saved C scores 11967 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 42445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725182.961685,
+  "score_before": 42445,
+  "score_after": 11967,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
+ },
+ {
+  "function": "func_8011C690",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Draft will not compile because of the M2C_FIELD casts on pointer-typed locals (sp24, sp28, and the sp1A*4 loads). The handoff says this C scores 11967 at -O0 (sn-n64-281 -O0), so try that profile first with try_compiler before respelling the source. Not attempted further; no matched C.",
+  "by": "claude-haiku-114",
+  "created_at": 1797817679.40848,
+  "score_before": 42445,
+  "score_after": 42445
+ },
+ {
+  "function": "func_8011C690",
+  "text": "Not matched. The machine draft did not compile under the sn toolchain (invalid unary * at generated lines 373/405/418); my cast-cleaned version compiles and scores 42445 (0.0%). The target frame differs from the draft: it is 0x40 with fp-based locals (move $fp,$sp; sw $ra,0x3c; sw $a0/$a1 to 0x40/0x44($fp)), so the arguments and locals need a fresh redraft. Also the draft's loads from the 0x14-byte struct at arg0 use the wrong layout; the target reads lh/lhu at 0x20/0x1c($fp). Next step: redraft with a fp-framed local layout, or try the saved O0 profile (handoff reported 11967 at -O0) with try_compiler.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819803.566667,
+  "score_before": 42445,
+  "score_after": 42445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
+ },
+ {
+  "function": "func_8011C690",
+  "text": "Profile probe: this saved C scores 13367 under sn-n64-281 -G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 40910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798112197.567106,
+  "score_before": 40910,
+  "score_after": 13367,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:20aa26f74ecd0505dbe429dcd3ce3afa973b8ffc55e6a519375f310ce615fdd4"
  }
 ]
