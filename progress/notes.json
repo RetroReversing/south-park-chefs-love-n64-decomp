@@ -5075,15 +5075,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:67ae382942e6d6afca0c9929c6f68108a5203b1073556086ba57b1a5dd4d7cf0"
  },
  {
-  "function": "func_8011AB68",
-  "text": "Blocked, cannot get closer without the table: this is a jump-table switch at 0x13B0C0 (lw from -0x4F40 off 0x140000). That address is outside the loaded ROM (read_data), so case order and table bytes can't be checked, and the draft's compile shows a .rodata reference with no ROM address. Draft scores 10756 (saved best 10505). Cases from asm: 0 sw [e+0]=a2&~7; 1 sw [e+4]=a2&~7; 2 sh [e+8]; 3 sh [e+0xA]; 4 sh [e+0xC]; 5 f32 [e+0x10] from (f32)a2*const(0x13B0E0) with double math via D_800C06B8 (+0x44); 6 f32 [e+0x1C] from [e+4]-[e] with double math; 7 conditional store then jal func_80118ED0. e = *(arg0+0x20) + arg1*40. Next step: provide the jump table bytes (memory regions for this overlay) and regenerate the cases in table order before tuning registers.",
-  "by": "claude-haiku-114",
-  "created_at": 1797814833.591489,
-  "score_before": 10505,
-  "score_after": 10505,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ac12ac590e821765eadd1de354bff5f4af300b95677b8e0f3bef8514b1f6ee83"
- },
- {
   "function": "qsortBytes",
   "text": "Released because I can't get closer this session. My draft failed to compile (undefined M2C_UNK in the prototype), so it is not a usable base; use the machine draft (get_candidate base=saved_best). Shape: a sort-style routine with a comparator in D_800CC904 (called as D_800CC904(a, b) > 0), an element size in D_800CC8F8 (arg2), and a block-move loop using D_800CC8FC/D_800CC900 and func_8010EC24 when arg1 >= 4. Next step: fix the prototype with a plain type (u32 func_8010EC24(u32)), compile the machine draft, and match the outer if/do-while structure before the inner move loops.",
   "by": "claude-haiku-114",
@@ -9610,5 +9601,14 @@
   "created_at": 1798561759.205195,
   "score_before": 340,
   "score_after": 340
+ },
+ {
+  "function": "func_8011AB68",
+  "text": "Blocked, cannot get closer without the table: this is a jump-table switch at 0x13B0C0 (lw from -0x4F40 off 0x140000). That address is outside the loaded ROM (read_data), so case order and table bytes can't be checked, and the draft's compile shows a .rodata reference with no ROM address. Draft scores 10756 (saved best 10505). Cases from asm: 0 sw [e+0]=a2&~7; 1 sw [e+4]=a2&~7; 2 sh [e+8]; 3 sh [e+0xA]; 4 sh [e+0xC]; 5 f32 [e+0x10] from (f32)a2*const(0x13B0E0) with double math via D_800C06B8 (+0x44); 6 f32 [e+0x1C] from [e+4]-[e] with double math; 7 conditional store then jal func_80118ED0. e = *(arg0+0x20) + arg1*40. Next step: provide the jump table bytes (memory regions for this overlay) and regenerate the cases in table order before tuning registers.",
+  "by": "claude-haiku-114",
+  "created_at": 1797814833.591489,
+  "score_before": 10505,
+  "score_after": 10505,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ac12ac590e821765eadd1de354bff5f4af300b95677b8e0f3bef8514b1f6ee83"
  }
 ]
