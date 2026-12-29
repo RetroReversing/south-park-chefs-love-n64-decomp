@@ -3728,15 +3728,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:310dfdbbd688a48d7f07c1c49d57e127c6b7138650bd8082b5a775f7e663d7e7"
  },
  {
-  "function": "func_801301B0",
-  "text": "Profile probe: this saved C scores 57519 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 71084 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797725185.279655,
-  "score_before": 71084,
-  "score_after": 57519,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
- },
- {
   "function": "debugPrintWithLocation",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (142 functions of this project were built with it), 3216 under its own settings (the saved C: 1986); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6132,14 +6123,6 @@
   "score_after": 60
  },
  {
-  "function": "func_801301B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_801301B0 (4124 bytes, 1031 insns) is far from matching. Best candidate 38d7f3b9064b43f45444 scores 71084 with 975 mismatched rows. try_compiler sn-n64-281 with the brief's flags scores 110934, worse than the kmc profile. try_local_repairs compare=true on the candidate: 3 declaration/type variants, all 71084, no change. Structure: clipping prologue (func_80112F94 call, 4 branch-out checks), three clip blocks each with about 32 unrolled per-byte lerps of args arg4..arg7 with 0x80000000 wrap, then a display-list write of about 32 words (0x02xx opcodes, byte-rotated colors). First mismatch is the stack layout (target frame 0x80, candidate 0x58). Next step: rewrite the clip body with a helper macro, match the frame size first, then register order.",
-  "by": "claude-haiku-115",
-  "created_at": 1797818068.978243,
-  "score_before": 71084,
-  "score_after": 71084
- },
- {
   "function": "func_80139B30",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (the pointer-walking loop with var_v1 = &entrypoint, shape from the handoff). Target keeps the store as sw $v0,%lo(entrypoint)($v1) with addiu $v1,$v1,%lo(D_80300004); ours uses sw $v0,($v1) and addiu $v1,$v1,4. Tried this session: indexing extern s32 entrypoint[] directly, 730 (worse). Also the loop counter and base registers differ (target s0 counter with a1 = 0xB0001000 source, a0 = 0xA4600010 poll).",
   "by": "claude-haiku-114",
@@ -6531,14 +6514,6 @@
   "score_after": 18229
  },
  {
-  "function": "func_801301B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released without compiling. Not attempted. The inherited best (71084) is far off (975 mismatched rows). Next step: try the saved C under sn-n64-272-0001-as0004 (the profile probe scored 57519) before more source edits.",
-  "by": "claude-haiku-114",
-  "created_at": 1797819515.74531,
-  "score_before": 71084,
-  "score_after": 71084
- },
- {
   "function": "bindPageToSlot",
   "text": "Stalled at 8120 (58.5% match, 196 target insns vs 194 mine). Compiled candidate 2b89501ed11a957c860f and the try_local_repairs families: best stays 8120; variants 2 and 3 are worse (8190, 8385). The main difference is structural: the target keeps the D_800D16E8 base in $v0 and does a lbu of arg3[0] before the first 0x14CA/0x14CB store chain; the candidate computes temp_a1/temp_a0 as separate bases and reads u8 at 0x14CA with andi $v1 masks. The target also has sll $v0,$t0,0x10 + sra 0xe x5 and lui $v1,0x8010 x2 that the candidate lacks, so the var_t0 index math is written differently. Warnings: incompatible pointer types on lines 363-423 (the void*/s32** temps). Next step: rewrite the index as `((s32)(var_t0 << 16) >> 14)` once per block and use a single base pointer, then compile.",
   "by": "claude-haiku-115",
@@ -6777,15 +6752,6 @@
   "score_before": 26218,
   "score_after": 26218,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:29349cad14d4d71e91b09b4bf90032f2a97e7d5a01939e359de6c923fd18d953"
- },
- {
-  "function": "func_801301B0",
-  "text": "Not attempted to a match. Far off: the saved best 71084 has 975 mismatched rows; try_local_repairs on it gave no change. The gcc-2.7.2-kmc machine draft is a 1031-instruction float clip with heavy use of cvt.s.w, trunc.w.s and mfc1. The brief's -O2 sn-n64-281 suggestion scores 110934, worse. My stub compile (score 102960) is not a candidate; the saved best is kept. Next step (untested): compile the saved C under sn-n64-272-0001-as0004 (the earlier profile probe scored 57519) before editing source; confirm the float-table constants 0x13B8B4..0x13B938 are loaded before tuning.",
-  "by": "claude-haiku-115",
-  "created_at": 1797820265.910877,
-  "score_before": 71084,
-  "score_after": 71084,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
  },
  {
   "function": "func_80206720",
@@ -9682,5 +9648,39 @@
   "created_at": 1797817949.897625,
   "score_before": 15812,
   "score_after": 15812
+ },
+ {
+  "function": "func_801301B0",
+  "text": "Profile probe: this saved C scores 57519 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 71084 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797725185.279655,
+  "score_before": 71084,
+  "score_after": 57519,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
+ },
+ {
+  "function": "func_801301B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_801301B0 (4124 bytes, 1031 insns) is far from matching. Best candidate 38d7f3b9064b43f45444 scores 71084 with 975 mismatched rows. try_compiler sn-n64-281 with the brief's flags scores 110934, worse than the kmc profile. try_local_repairs compare=true on the candidate: 3 declaration/type variants, all 71084, no change. Structure: clipping prologue (func_80112F94 call, 4 branch-out checks), three clip blocks each with about 32 unrolled per-byte lerps of args arg4..arg7 with 0x80000000 wrap, then a display-list write of about 32 words (0x02xx opcodes, byte-rotated colors). First mismatch is the stack layout (target frame 0x80, candidate 0x58). Next step: rewrite the clip body with a helper macro, match the frame size first, then register order.",
+  "by": "claude-haiku-115",
+  "created_at": 1797818068.978243,
+  "score_before": 71084,
+  "score_after": 71084
+ },
+ {
+  "function": "func_801301B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released without compiling. Not attempted. The inherited best (71084) is far off (975 mismatched rows). Next step: try the saved C under sn-n64-272-0001-as0004 (the profile probe scored 57519) before more source edits.",
+  "by": "claude-haiku-114",
+  "created_at": 1797819515.74531,
+  "score_before": 71084,
+  "score_after": 71084
+ },
+ {
+  "function": "func_801301B0",
+  "text": "Not attempted to a match. Far off: the saved best 71084 has 975 mismatched rows; try_local_repairs on it gave no change. The gcc-2.7.2-kmc machine draft is a 1031-instruction float clip with heavy use of cvt.s.w, trunc.w.s and mfc1. The brief's -O2 sn-n64-281 suggestion scores 110934, worse. My stub compile (score 102960) is not a candidate; the saved best is kept. Next step (untested): compile the saved C under sn-n64-272-0001-as0004 (the earlier profile probe scored 57519) before editing source; confirm the float-table constants 0x13B8B4..0x13B938 are loaded before tuning.",
+  "by": "claude-haiku-115",
+  "created_at": 1797820265.910877,
+  "score_before": 71084,
+  "score_after": 71084,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:0f77dfaa105c1c164ca129488e2e1d5ecf1801e15bca09ba8261b81e1bc4aa85"
  }
 ]
