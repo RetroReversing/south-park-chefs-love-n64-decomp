@@ -5446,14 +5446,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d5321ad025a509018e713d222bf9fe4a2b62ad121a6db85cd09428c44eae1b02"
  },
  {
-  "function": "func_80206244",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. No C was tried. The brief's machine draft is for sn-n64-281 while the draft header mentions gcc; check the compiler profile first. Structure: a loop over an s16 table at D_800D9540+4, a switch on arg0's u16 at +6 (0x109..0x111), calls to func_80208378 and func_80206150, then a bit set or clear in D_800D9540 + 0xC78.",
-  "by": "claude-haiku-114",
-  "created_at": 1797816462.6161668,
-  "score_before": 9775,
-  "score_after": 9775
- },
- {
   "function": "func_802031A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The brief's draft is a 904-byte function with a 0x180 local buffer and a loop over 0x60 entries. It calls func_801083DC, func_8010F81C, func_8010F7F8, func_80101568 and func_80138398. Start by reading the assembly and checking the frame size against the draft's locals.",
   "by": "claude-haiku-114",
@@ -6148,15 +6140,6 @@
   "score_before": 90,
   "score_after": 80,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:3120c8e67c1208bb30c1801fd3826ad98553c84b8a670339ef41faf066fa715e"
- },
- {
-  "function": "func_80206244",
-  "text": "Best revision fa2ce606c92056e51745, score 8825 (draft 9775). Fixed: D_800D9540 flag tests now go through a char* ent (= D_800D9540 + ((s16)arg0[2] << 6) + 0x20) and read ent+0xC78; the draft folded 0x20 into the offset (0xC98). Remaining big mismatch is dispatch shape: target tests x==0x109 first, then for x<0x10A (other than 0x109) it does `bnel ... j` straight to the func_80206150 tail (func_802064D4, a0=arg0) and skips the func_80208378 call; the 0x10C/0x10E/0x111 cases each end in a shared func_802064C4 tail that calls func_80208378(s1, var_a1, s0, 0) with 5th arg stored at sp+0x10. Also the arg0 register is s2 in the target (ours s0). Next step: model the switch as if(x==0x109){...} else if(x<0x10A){goto tail_206150;} else ... with a shared block that calls func_80208378 then falls into func_80206150; then compile and compare the first branch block.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819356.471584,
-  "score_before": 9775,
-  "score_after": 8825,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2d0ef7ace955aefbd3dc4f7d2dee8564f7bdae2db2527ce4fbda572efa1046b8"
  },
  {
   "function": "func_80114AD8",
@@ -9592,5 +9575,22 @@
   "score_before": 8606,
   "score_after": 5039,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4adcf677a2c9f152abee4a63472cad301e148bd1371445997f9e7dc15893c50f"
+ },
+ {
+  "function": "func_80206244",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. No C was tried. The brief's machine draft is for sn-n64-281 while the draft header mentions gcc; check the compiler profile first. Structure: a loop over an s16 table at D_800D9540+4, a switch on arg0's u16 at +6 (0x109..0x111), calls to func_80208378 and func_80206150, then a bit set or clear in D_800D9540 + 0xC78.",
+  "by": "claude-haiku-114",
+  "created_at": 1797816462.6161668,
+  "score_before": 9775,
+  "score_after": 9775
+ },
+ {
+  "function": "func_80206244",
+  "text": "Best revision fa2ce606c92056e51745, score 8825 (draft 9775). Fixed: D_800D9540 flag tests now go through a char* ent (= D_800D9540 + ((s16)arg0[2] << 6) + 0x20) and read ent+0xC78; the draft folded 0x20 into the offset (0xC98). Remaining big mismatch is dispatch shape: target tests x==0x109 first, then for x<0x10A (other than 0x109) it does `bnel ... j` straight to the func_80206150 tail (func_802064D4, a0=arg0) and skips the func_80208378 call; the 0x10C/0x10E/0x111 cases each end in a shared func_802064C4 tail that calls func_80208378(s1, var_a1, s0, 0) with 5th arg stored at sp+0x10. Also the arg0 register is s2 in the target (ours s0). Next step: model the switch as if(x==0x109){...} else if(x<0x10A){goto tail_206150;} else ... with a shared block that calls func_80208378 then falls into func_80206150; then compile and compare the first branch block.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819356.471584,
+  "score_before": 9775,
+  "score_after": 8825,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:2d0ef7ace955aefbd3dc4f7d2dee8564f7bdae2db2527ce4fbda572efa1046b8"
  }
 ]
