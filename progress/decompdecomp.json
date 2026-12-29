@@ -7001,6 +7001,22 @@
    "timeout": 20,
    "function": "func_8012CEE8",
    "vram": 2148716264
+  },
+  "16985548:2148733388": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "setCombineMode",
+   "vram": 2148733388
   }
  },
  "instructions": "",
@@ -11249,8 +11265,8 @@
   },
   "setCombineMode": {
    "vram": 2148733388,
-   "best_score": 6235,
-   "best_by": "autopilot"
+   "matched_by": "manual-8172245d190944ad",
+   "readable": false
   },
   "setRenderMode": {
    "vram": 2148733880,

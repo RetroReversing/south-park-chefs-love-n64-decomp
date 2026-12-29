@@ -5154,14 +5154,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:67ae382942e6d6afca0c9929c6f68108a5203b1073556086ba57b1a5dd4d7cf0"
  },
  {
-  "function": "setCombineMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this was the tenth claim of my batch. The draft is a switch lowered through a jump table (jtbl_13B940). The table data is not in the project, so the switch cases are undrafted and the draft does not compile. Next step: import the table bytes (memory_regions or the overlay region) and regenerate the switch cases, then compile.",
-  "by": "claude-haiku-115",
-  "created_at": 1797814818.540865,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8011AB68",
   "text": "Blocked, cannot get closer without the table: this is a jump-table switch at 0x13B0C0 (lw from -0x4F40 off 0x140000). That address is outside the loaded ROM (read_data), so case order and table bytes can't be checked, and the draft's compile shows a .rodata reference with no ROM address. Draft scores 10756 (saved best 10505). Cases from asm: 0 sw [e+0]=a2&~7; 1 sw [e+4]=a2&~7; 2 sh [e+8]; 3 sh [e+0xA]; 4 sh [e+0xC]; 5 f32 [e+0x10] from (f32)a2*const(0x13B0E0) with double math via D_800C06B8 (+0x44); 6 f32 [e+0x1C] from [e+4]-[e] with double math; 7 conditional store then jal func_80118ED0. e = *(arg0+0x20) + arg1*40. Next step: provide the jump table bytes (memory regions for this overlay) and regenerate the cases in table order before tuning registers.",
   "by": "claude-haiku-114",
@@ -6182,29 +6174,12 @@
   "score_after": 15915
  },
  {
-  "function": "setCombineMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by data, not by C. The switch goes through jtbl_13B940, and read_data reports 0x0013B940 as not in a loaded part of the ROM (overlay or unsplit segment), so the case bodies can't be drafted. The current draft does not compile (conflicting `jtbl_13B940` declarations: once as M2C_UNK, once as s32[]). Next step: load the overlay/segment that contains 0x0013B940 (memory_regions or the split for that range), re-read the table entries, then regenerate the cases and declare the table as a single `extern s32 jtbl_13B940[]`.\n\nBlocked by data: the switch goes through jtbl_13B940, and read_data reports 0x0013B940 as not in a loaded ROM part, so the cases can't be drafted. The draft also fails to compile (conflicting jtbl_13B940 declarations). Next step: load the overlay/segment containing 0x0013B940, then regenerate the cases with a single extern s32 jtbl_13B940[] declaration.",
-  "by": "claude-haiku-114",
-  "created_at": 1797818863.6413739,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "updateSoundRequests",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, but not on the table's bytes. The entry (volatile scratch, call func_8012E740, the D_800C06A4 range check, the jr through jtbl_13AEE8) is drafted. read_data reports 0x0013AEE8 as not in a loaded part of the ROM, so the 5 table words can't be read. Those words are data: the function's code bytes depend on the switch shape (5 cases, sltiu bound, sll/addu/lw/jr), not on the entry values, so the table bytes are not needed to match the code. What is needed: the 5 case bodies (the 156-line assembly after the early return). Next step: draft each case in order of its code block (use get_assembly paging on the case labels), keep the switch as `switch (D_800C06A4) { case 0..4 }` with the bodies inline, then compile and check the jump-table diff rows. If the table load is the only diff, that is the expected residue.",
   "by": "claude-haiku-114",
   "created_at": 1797818874.833405,
   "score_before": 13537,
   "score_after": 13537
- },
- {
-  "function": "setCombineMode",
-  "text": "Best 10405 (15.4%) at revision 55f65afdabada9553531, sn-n64-281 -O2. Structure: a six-case switch on arg0-1 whose case bodies are read from the assembly. Case bodies that end in a helper call use `return f(...)` so the compiler emits `j` tail calls. Still wrong: frame (addiu sp / sw ra) is emitted and the helpers are called with jal, the switch's range check and table dispatch differ (target uses `beq $a2,$v0` then `sltiu`), and the register choice is off. DATA BLOCKER: the linker reports that our compiler-generated table at 0x0013B940 differs from the ROM in every entry. The ROM entries are 0x0013xxxx (no 0x80 high bit, e.g. 00 13 12 60), while the compiler writes 0x8013xxxx. Any C switch will hit this, so the score cannot reach 0 until the table's link form is handled at project level (the same as the overlay KSEG0 cases in learnings). Also read_data reports 0x0013B940 as not loaded, though the linker writes it. Tried: plain-call cases (11045), tail-call returns (10405).",
-  "by": "claude-haiku-114",
-  "created_at": 1797819047.09687,
-  "score_before": 11045,
-  "score_after": 10405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:5ad7fa0d065909b3f456f2b7ffb1c83392bd9659f38496b5e4ecaf17e0d59515"
  },
  {
   "function": "cameraProjectPoint",
@@ -9592,5 +9567,30 @@
   "score_before": 7090,
   "score_after": 4345,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:9cf166a2892f94bd11f72c6e7a64e28c6326a6f9f69dd4f83c71ddf7e2fe7347"
+ },
+ {
+  "function": "setCombineMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this was the tenth claim of my batch. The draft is a switch lowered through a jump table (jtbl_13B940). The table data is not in the project, so the switch cases are undrafted and the draft does not compile. Next step: import the table bytes (memory_regions or the overlay region) and regenerate the switch cases, then compile.",
+  "by": "claude-haiku-115",
+  "created_at": 1797814818.540865,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "setCombineMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by data, not by C. The switch goes through jtbl_13B940, and read_data reports 0x0013B940 as not in a loaded part of the ROM (overlay or unsplit segment), so the case bodies can't be drafted. The current draft does not compile (conflicting `jtbl_13B940` declarations: once as M2C_UNK, once as s32[]). Next step: load the overlay/segment that contains 0x0013B940 (memory_regions or the split for that range), re-read the table entries, then regenerate the cases and declare the table as a single `extern s32 jtbl_13B940[]`.\n\nBlocked by data: the switch goes through jtbl_13B940, and read_data reports 0x0013B940 as not in a loaded ROM part, so the cases can't be drafted. The draft also fails to compile (conflicting jtbl_13B940 declarations). Next step: load the overlay/segment containing 0x0013B940, then regenerate the cases with a single extern s32 jtbl_13B940[] declaration.",
+  "by": "claude-haiku-114",
+  "created_at": 1797818863.6413739,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "setCombineMode",
+  "text": "Best 10405 (15.4%) at revision 55f65afdabada9553531, sn-n64-281 -O2. Structure: a six-case switch on arg0-1 whose case bodies are read from the assembly. Case bodies that end in a helper call use `return f(...)` so the compiler emits `j` tail calls. Still wrong: frame (addiu sp / sw ra) is emitted and the helpers are called with jal, the switch's range check and table dispatch differ (target uses `beq $a2,$v0` then `sltiu`), and the register choice is off. DATA BLOCKER: the linker reports that our compiler-generated table at 0x0013B940 differs from the ROM in every entry. The ROM entries are 0x0013xxxx (no 0x80 high bit, e.g. 00 13 12 60), while the compiler writes 0x8013xxxx. Any C switch will hit this, so the score cannot reach 0 until the table's link form is handled at project level (the same as the overlay KSEG0 cases in learnings). Also read_data reports 0x0013B940 as not loaded, though the linker writes it. Tried: plain-call cases (11045), tail-call returns (10405).",
+  "by": "claude-haiku-114",
+  "created_at": 1797819047.09687,
+  "score_before": 11045,
+  "score_after": 10405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:5ad7fa0d065909b3f456f2b7ffb1c83392bd9659f38496b5e4ecaf17e0d59515"
  }
 ]
