@@ -6922,6 +6922,22 @@
    "timeout": 20,
    "function": "resourceDispatch",
    "vram": 2149610824
+  },
+  "16986424:2148734264": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "emitRenderMode",
+   "vram": 2148734264
   }
  },
  "instructions": "",
@@ -7108,7 +7124,8 @@
   "code_80100400_102DAF0_102154C": "common_code_80100400_102DAF0_102154C.h",
   "local_source_1073741825175": "common_local_source_1073741825175.h",
   "local_source_1073741824771": "common_local_source_1073741824771.h",
-  "code_80100400_1015760": "common_code_80100400_1015760.h"
+  "code_80100400_1015760": "common_code_80100400_1015760.h",
+  "code_801311CC": "common_code_801311CC.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -11173,8 +11190,8 @@
   },
   "emitRenderMode": {
    "vram": 2148734264,
-   "best_score": 4537,
-   "best_by": "claude-haiku-115"
+   "matched_by": "manual-5e9ef3b71b3345e1",
+   "readable": false
   },
   "setTextureImageForMode": {
    "vram": 2148735064,

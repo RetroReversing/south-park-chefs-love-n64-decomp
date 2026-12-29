@@ -5690,14 +5690,6 @@
   "score_after": 8845
  },
  {
-  "function": "emitRenderMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is an 800-byte display-list builder: it writes F3D-style command pairs (0xE7000000, 0xE3000A01, 0xD9..., 0xE200001C) to D_800C5040 and sets flags D_800C4FD8/D_800C4FFC. It calls func_80135224, func_801132C4, func_80113498, func_80105F90 and func_80106124 (float 0.125). Start by reading the assembly and checking the command-word constants against the draft.",
-  "by": "claude-haiku-114",
-  "created_at": 1797816735.859893,
-  "score_before": 5127,
-  "score_after": 5127
- },
- {
   "function": "func_8011CC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. Lead from the handoff: the draft scores 7064 under sn-n64-281 -O0, and six of seven matched neighbours use -O0. Next step: try_compiler(function=func_8011CC48, compiler=sn-n64-281, flags=\"-G0 -mips3 -O0 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\", source=the draft) before rewriting the C.",
   "by": "claude-haiku-114",
@@ -6578,15 +6570,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:4b7cf6a64ffb1019c5b965154e96f082ca773a06e2d9244bb86f60b4d1588bd4"
- },
- {
-  "function": "emitRenderMode",
-  "text": "Best is 4537 at revision 18175c36ebd773581904 (from 5127 draft). The gain came from try_local_repairs variant 3: typed the command-pair writes as `(*(M2CCommandPair **)&D_800C5040)++` (struct w0/w1), which removed the post-increment mismatches. Variant 2 (hoisting &D_800D60D0) was neutral. Still differing: the target keeps the five sp10 flags as separate spills at 0x10..0x20 and computes them in-line (andi/xori/sltiu with $v0 reused), while the candidate keeps the sp10[5] array and reuses $s0 for the flags (sw $s0,0x28($sp) at the start). The final D_800D60D0 stores also come out in a different order. Failed attempt: replacing sp10[] with five scalars broke every sp10[i] use (compile error), so it was not compiled as a score. Next step: keep the array, but compute `sp10[1]` from `(arg0 & 0x30) == 0x30` directly into the store (not via temp_v0) so the andi/xori/sltiu sequence reuses $v0, then recompile.",
-  "by": "claude-haiku-115",
-  "created_at": 1797819626.889236,
-  "score_before": 5127,
-  "score_after": 4537,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:495f511d86c969f57ec572513b8a52b27d30c09dcea41f4e3b1c048527ced843"
  },
  {
   "function": "func_8011CC48",
@@ -9592,5 +9575,22 @@
   "score_before": 5370,
   "score_after": 5135,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:a019ab47a9d73b7343cbd150130ed6363ab625c03d8ebbe189e7a8c3a0ca6de7"
+ },
+ {
+  "function": "emitRenderMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released before any work. The draft is an 800-byte display-list builder: it writes F3D-style command pairs (0xE7000000, 0xE3000A01, 0xD9..., 0xE200001C) to D_800C5040 and sets flags D_800C4FD8/D_800C4FFC. It calls func_80135224, func_801132C4, func_80113498, func_80105F90 and func_80106124 (float 0.125). Start by reading the assembly and checking the command-word constants against the draft.",
+  "by": "claude-haiku-114",
+  "created_at": 1797816735.859893,
+  "score_before": 5127,
+  "score_after": 5127
+ },
+ {
+  "function": "emitRenderMode",
+  "text": "Best is 4537 at revision 18175c36ebd773581904 (from 5127 draft). The gain came from try_local_repairs variant 3: typed the command-pair writes as `(*(M2CCommandPair **)&D_800C5040)++` (struct w0/w1), which removed the post-increment mismatches. Variant 2 (hoisting &D_800D60D0) was neutral. Still differing: the target keeps the five sp10 flags as separate spills at 0x10..0x20 and computes them in-line (andi/xori/sltiu with $v0 reused), while the candidate keeps the sp10[5] array and reuses $s0 for the flags (sw $s0,0x28($sp) at the start). The final D_800D60D0 stores also come out in a different order. Failed attempt: replacing sp10[] with five scalars broke every sp10[i] use (compile error), so it was not compiled as a score. Next step: keep the array, but compute `sp10[1]` from `(arg0 & 0x30) == 0x30` directly into the store (not via temp_v0) so the andi/xori/sltiu sequence reuses $v0, then recompile.",
+  "by": "claude-haiku-115",
+  "created_at": 1797819626.889236,
+  "score_before": 5127,
+  "score_after": 4537,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:495f511d86c969f57ec572513b8a52b27d30c09dcea41f4e3b1c048527ced843"
  }
 ]
