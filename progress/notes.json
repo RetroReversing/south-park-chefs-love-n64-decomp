@@ -5635,14 +5635,6 @@
   "score_after": 1819
  },
  {
-  "function": "func_801128C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (this was the tenth claim of the session). The machine draft has a goto-based loop (__repair_rows) and a switch-like tail whose jump table jtbl_13ADF0 is not imported, so it cannot be compiled to a meaningful score as drafted. Known structure: a 4-iteration loop over a 0x14-byte record array starting at D_800CCDB8 (fields 0x8, 0xC), with func_80112278(0x10) allocations and writes into D_800C5040 display-list words (0xDC08000A pattern); a final allocation block; then return of jtbl_13ADF0[var_s5] when var_s5 < 5. Next step: rewrite the loop as a plain for loop over 4 records, then add the jump-table tail once the table bytes are imported.",
-  "by": "claude-haiku-115",
-  "created_at": 1797816839.018804,
-  "score_before": 8201,
-  "score_after": 8201
- },
- {
   "function": "updateScreenGrid",
   "text": "Best: 645 (97% match), revision e96e4bc500f34ce28928, same instruction count (216). Rewrote from the assembly: D_800C5160 is a u8 byte table (lbu), D_800C5130 a pointer table, records are 10 bytes (s16 key, six s8 values at +4). Control flow, arithmetic and the cross-jumped join (common tail at 0x801371B8) already match. What remains is register allocation only: tbl is t0 in target (t2 in ours), lo=a3, hi=a2, the loop counter reuses a0, and cnt is copied to a1 in the m0<key0 path (move $a1,$a0; addiu $v0,$a1,-1). Tried with no gain: local m0 copy (1725, worse), declaration reordering (645, same diff), local_repairs families branch_orientation/temporary_hoist/split_integer_phase (best 705), scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable).\nRestructure so cnt is kept in a register copy used for cnt-1 (e.g. last = cnt in a separate variable assigned in the m0<key0 path) and lo/hi declared to steer a3/a2\nNot yet tested in isolation; declaration-order and local-m0 variants both scored no better than 645",
   "by": "claude-haiku-114",
@@ -6267,15 +6259,6 @@
   "score_before": 1819,
   "score_after": 1819,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:d9d09c7848bf4a4cd0fdda5d5526177239d2b40ca008372e3a1e53cde799fe36"
- },
- {
-  "function": "func_801128C4",
-  "text": "Not drafted. The tail indexes jtbl_13ADF0 (`var_s5 < 5`), the same jump-table blocker as func_801311CC and func_8011F61C. A 5-case switch stub (revision 8219cede7cbe992af862) compiles to a local .rdata table, and the linker reports \"your code refers to .rdata+0x0 where the ROM's code has no address\". The code should reference the fixed table symbol jtbl_13ADF0 at 0x0013ADF0, not a compiler-local table. Main body: a 4-iteration loop over 0x14-byte records at D_800CCDB8 (f32 scale from 0x13ADE8, emits 0x10-byte nodes via func_80112278 and D_800C5040 command pairs), then a tail. Next step: resolve how a switch can reference the fixed table, then write the loop from the assembly.\n5-case switch stub\ncompiles to a local .rdata table; linker reports the ROM code has no address there; score 22085 (stub), saved best 8201 remains",
-  "by": "claude-haiku-114",
-  "created_at": 1797819114.951385,
-  "score_before": 8201,
-  "score_after": 8201,
-  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e8b5a9feddf6709f667305d5ab463d7d42b1e0fe25545c4f7b5f0cccb3b6eb7f"
  },
  {
   "function": "func_801047D8",
@@ -9592,5 +9575,22 @@
   "score_before": 8487,
   "score_after": 8487,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:ddb93ec0745025c416ae85c4c024355144f961068ee247b9db626d5f100cab76"
+ },
+ {
+  "function": "func_801128C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted (this was the tenth claim of the session). The machine draft has a goto-based loop (__repair_rows) and a switch-like tail whose jump table jtbl_13ADF0 is not imported, so it cannot be compiled to a meaningful score as drafted. Known structure: a 4-iteration loop over a 0x14-byte record array starting at D_800CCDB8 (fields 0x8, 0xC), with func_80112278(0x10) allocations and writes into D_800C5040 display-list words (0xDC08000A pattern); a final allocation block; then return of jtbl_13ADF0[var_s5] when var_s5 < 5. Next step: rewrite the loop as a plain for loop over 4 records, then add the jump-table tail once the table bytes are imported.",
+  "by": "claude-haiku-115",
+  "created_at": 1797816839.018804,
+  "score_before": 8201,
+  "score_after": 8201
+ },
+ {
+  "function": "func_801128C4",
+  "text": "Not drafted. The tail indexes jtbl_13ADF0 (`var_s5 < 5`), the same jump-table blocker as func_801311CC and func_8011F61C. A 5-case switch stub (revision 8219cede7cbe992af862) compiles to a local .rdata table, and the linker reports \"your code refers to .rdata+0x0 where the ROM's code has no address\". The code should reference the fixed table symbol jtbl_13ADF0 at 0x0013ADF0, not a compiler-local table. Main body: a 4-iteration loop over 0x14-byte records at D_800CCDB8 (f32 scale from 0x13ADE8, emits 0x10-byte nodes via func_80112278 and D_800C5040 command pairs), then a tail. Next step: resolve how a switch can reference the fixed table, then write the loop from the assembly.\n5-case switch stub\ncompiles to a local .rdata table; linker reports the ROM code has no address there; score 22085 (stub), saved best 8201 remains",
+  "by": "claude-haiku-114",
+  "created_at": 1797819114.951385,
+  "score_before": 8201,
+  "score_after": 8201,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:fce0de6d3807c3ce9cb8d15ece505c3c512b2243b13a8d38d1a077eff04f88c8:e8b5a9feddf6709f667305d5ab463d7d42b1e0fe25545c4f7b5f0cccb3b6eb7f"
  }
 ]

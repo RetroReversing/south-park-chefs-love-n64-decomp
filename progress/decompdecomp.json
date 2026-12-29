@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798575119.172715,
- "revision": 1444,
+ "saved_at": 1798575546.31922,
+ "revision": 1445,
  "title": "South Park: Chef's L",
  "platform": "n64",
  "game": {
@@ -4923,7 +4923,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ]
+   ],
+   "timeout": 20
   },
   "16939744:2148687584": {
    "function": "updateSlotStats",
@@ -7175,7 +7176,8 @@
   "local_source_1073741824113": "common_local_source_1073741824113.h",
   "local_source_1073741824158": "common_local_source_1073741824158.h",
   "code_80100400_102DAF0_102768C": "common_code_80100400_102DAF0_102768C.h",
-  "local_source_1073741824746": "common_local_source_1073741824746.h"
+  "local_source_1073741824746": "common_local_source_1073741824746.h",
+  "code_80100400_10144C4": "common_code_80100400_10144C4.h"
  },
  "functions": {
   "initMemoryPools": {
@@ -8825,8 +8827,8 @@
   },
   "func_801128C4": {
    "vram": 2148608196,
-   "best_score": 7041,
-   "best_by": "autopilot"
+   "matched_by": "manual-8cfa6f88695f4f77",
+   "readable": false
   },
   "setScreenViewport": {
    "vram": 2148609088,
