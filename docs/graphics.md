@@ -41,7 +41,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80137000` | `func_80137000` |  | Calls osViBlack | Not matched yet |
 | `0x80137360` | `func_80137360` |  | Calls osViSetMode, osViSetSpecialFeatures | Not matched yet |
 | `0x80137FFC` | `func_80137FFC` |  | Calls osViBlack, osViSetMode | Matched C |
-| `0x80139B30` | [func\_80139B30](../progress/src/func_80139B30.c "[[func_80139B30]]") |  | Calls osViBlack | Not matched yet |
+| `0x80139B30` | [func\_80139B30](../src/code_801311CC/func_80139B30.c "[[func_80139B30]]") |  | Calls osViBlack | Not matched yet |
 | `0x80139BEC` | `func_80139BEC` |  | Calls osViBlack, osViSetMode | Matched C |
 
 ## Library functions
