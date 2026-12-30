@@ -1,22 +1,37 @@
-# South Park: Chef's L (decompilation)
+# South Park: Chef's Luv Shack (decompilation)
+
+<!-- decompdecomp:about:start -->
+A matching decompilation of **South Park: Chef's Luv Shack** (Nintendo 64, North America): C code that the game's original
+compiler turns back into exactly the original bytes. Made with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
+
+> [!IMPORTANT]
+> **Bring your own copy of the game.** This repository holds no ROM, graphics, sound or other game data. The build
+> reads what it needs from your copy, and checks its result against it byte for byte.
+<!-- decompdecomp:about:end -->
 
 <!-- decompdecomp:details:start -->
-- **Game:** South Park: Chef's L
+- **Game:** South Park: Chef's Luv Shack
 - **Platform:** n64
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
+
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1030 matching function(s), 91 best attempt(s)
-- **Completion:** 1,030 / 1,031 functions (99.9%). 192 set aside, excluded from completion.
+- **Completion:** 1,030 / 1,031 functions (99.9%) match byte for byte.
+- **Left:** none.
+- **Set aside:** 192 that aren't counted, such as hand-written assembly and SDK code.
 - **Inline asm:** 1 more function(s) rebuild byte for byte only with a few instructions of inline assembly, not counted as matched.
 <!-- decompdecomp:progress:end -->
+
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
+![Map of the game's ROM by type of data](progress/decompdecomp-rom-map.svg)
+
 Green: matched. Purple: exact, with inline assembly. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
+
 <!-- decompdecomp:port:start -->
 ## Porting progress
 
@@ -24,23 +39,29 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,030 of 1,223 functions in C |
-| Compiles for a PC | ⬜ in progress | not checked yet |
-| Links for a PC | ⬜ in progress | not checked yet |
+| The game's code in C | ⬜ in progress | 1,030 in C, 193 not in C (open or set aside) |
+| Compiles for a PC | ⬜ not checked |  |
+| Links for a PC | ⬜ not checked |  |
 | Assets extracted | ⬜ in progress | 4 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->
 
-A matching decompilation of South Park: Chef's L for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-0 of 1354 functions are C that compiles to exactly the original code; the rest are still assembly.
-`build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
-
-Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).
-
+<!-- decompdecomp:guide:start -->
 ## Build
 
-1. Keep both generated private inputs: `baserom.z64` (expanded analysis image) and `baserom.cartridge.z64` (original normalized cartridge). Reimport and export your ROM to regenerate them; the original cartridge alone is not the expanded analysis input.
+You need this exact version of the game:
+
+| File name | `baserom.cartridge.z64` |
+| :-- | :-- |
+| Region | North America |
+| Game code | `NCYE` |
+| Revision | 1.0 |
+| Size | 16,777,216 bytes |
+| SHA-1 | `0344b569e8410a860cd54165bc33130e80760896` |
+
+1. Put two files here, both ignored by Git: `baserom.cartridge.z64`, your original copy, and `baserom.z64`, its
+   expanded image. decompdecomp makes both when it imports your ROM and exports it; your copy alone is not enough.
 2. `python3 -m pip install -r requirements.txt` (Python 3.9 or later), unless decompdecomp is installed.
 3. `python3 build.py`. With decompdecomp installed it uses decompdecomp's period compiler and assembler; without it,
    the first build downloads the same pinned compiler and binutils (checked against their SHA-256) into
@@ -49,27 +70,61 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
    programs run under Rosetta. Before it downloads proprietary software the build asks; `DECOMP_ACCEPT_LICENSES=1`
    answers yes. Only `python3 build.py check NAME`, which uses its matcher, needs decompdecomp.
 
-## Layout
+A good build ends with a line that starts `identical: build/game.z64 matches`. Anything else is not a match.
+
+The build compares the expanded image first, then puts its compressed blocks back together and checks the whole cartridge. Changes that don't fit the original compression need a general compressor.
+
+| Command | What it does |
+| :-- | :-- |
+| `python3 build.py` | Rebuilds the game and compares it with your copy. |
+| `python3 build.py status` | Counts the functions built from C. |
+| `python3 build.py check NAME` | Checks one function (needs decompdecomp). |
+| `python3 build.py targets` | Makes the targets for [objdiff](https://github.com/encounter/objdiff), to compare instructions. |
+
+## What's in here
 
 | Path | What it is |
 | :-- | :-- |
-| `src/<segment>/<function>.c` | Decompiled functions, one per file, each matching the original. |
-| `asm/nonmatchings/` | Assembly of every function (the target for the decompiled ones). |
-| `asm/data/`, `asm/*.s`, `assets/` | Data, start-up code and binary parts, still as assembly or binary. |
-| `include/common.h` | Types, structs and prototypes worked out so far. |
-| `game.ld` | Places every function and data block at its original address. |
-| `build.json`, `build.py` | How each file is built, and the build. |
-| `objdiff.json` | Per-function units for [objdiff](https://github.com/encounter/objdiff) (`python3 build.py targets` makes their targets). |
+| `src/` | The C, one file per function. |
+| `include/` | Types, structs and prototypes worked out so far. `common.h` is shared by every file. |
+| `docs/` | How the game works, written from the decompiled code. |
+| `asm/` | Assembly of what isn't C yet. Made from your copy, never committed. |
+| `progress/` | The project as decompdecomp saves it: closest attempts, names, notes and compiler settings. |
+| `build.json` | How each file is built, with its compiler. `build.py` reads it. |
+| `objdiff.json` | The list of functions for objdiff. |
 
-Keep going with any tool: write a function in C under `src/`, add it to `build.json` (see the existing entries),
-run `build.py`. When it says *identical*, the function matches. This is the base for ports and mods: once
-everything is C, the game can be rebuilt, changed and moved to other platforms.
+## Documentation
 
-The game's code and data belong to their rights holder: keep this tree to yourself unless you have the right to
-share it.
+- [How the game works](docs/README.md): its parts, data and formats.
+- [Matching notes](MATCHING.md): how this game's compilers behave, and what worked here.
+- [Working on it](AGENTS.md): the steps and rules for people and AI agents.
+- [Notices](NOTICE.md): who owns what, and the tools' licences.
 
-The build first compares the expanded linked image, then reconstructs RNC method-1 blocks from that linked output using the original compression template. It checks the final cartridge against its fixed original checksum. Incompatible edits require a general compressor.
+## How to help
 
-## Open in decompdecomp
+- **Match a function**, if any are left (the counts are at the top).
+  `progress/best/` holds the closest C so far, so start there.
+  Write C that compiles to the same bytes; a near match doesn't count.
+- **Make the C easier to read.** Replace `func_...` and `D_...` with real names, and offsets with structs. The build
+  must stay identical.
+- **Explain it.** Write down what a function, a structure or a file format is for.
 
-Open this repository with **New project → Open a saved project** and supply your own game copy. The `progress/` folder retains matches, drafts, names, notes, headers and compiler settings. Build files and sources live at the repository root; ROMs and extracted files are excluded by `.gitignore`.
+The easiest way is [decompdecomp](https://github.com/RetroReversing/decompdecomp): choose **New project → Open a saved
+project**, give it this repository's address or folder, and pick your own copy of the game. Any other editor works too.
+
+## How it was made
+
+AI agents running in decompdecomp helped write this code. Every function counted as matched was compiled and compared
+with the original, byte for byte. Names, types and comments are not checked that way: they are a best reading, and some
+will be wrong.
+
+Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).
+
+## Legal
+
+This is an unofficial project, not affiliated with or endorsed by the game's publisher or developers. The game's code,
+data and trademarks belong to their rights holders, and nothing here grants rights to them. Never commit a ROM, `asm/`
+or extracted assets.
+
+<!-- decompdecomp rewrites what is between its start and end comments. Write your own text outside them. -->
+<!-- decompdecomp:guide:end -->

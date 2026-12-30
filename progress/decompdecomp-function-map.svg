@@ -7,7 +7,7 @@
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
 <text x="20" y="59" font-size="16">1,030 / 1,031 functions matched (99.9%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="799.224" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="799.200" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
 <text x="36" y="118" font-size="13">Matched: 1,030</text>
 <rect x="180" y="108" width="10" height="10" fill="#bf8700"/>
@@ -46,7 +46,7 @@
 <g><title>pixelWritePacked: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80101254: {&#x27;matched&#x27;: 1}</title>
+<g><title>writePixelWordBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearImageDesc: {&#x27;matched&#x27;: 1}</title>
@@ -199,19 +199,19 @@
 <g><title>atan2Approx: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801032C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>vectorAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>projectPointsToScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80103604: {&#x27;matched&#x27;: 1}</title>
+<g><title>clipPolygonToPlane: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>buildRotationMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80103B2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildEulerMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>matrixToEulerAngles: {&#x27;matched&#x27;: 1}</title>
@@ -223,7 +223,7 @@
 <g><title>mtxMultiply: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80104270: {&#x27;matched&#x27;: 1}</title>
+<g><title>orthonormalizeAxes: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>matrixInverseAffine: {&#x27;matched&#x27;: 1}</title>
@@ -871,7 +871,7 @@
 <g><title>splitPathParts: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8010EC24: {&#x27;matched&#x27;: 1}</title>
+<g><title>quickSortBytesRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>qsortBytes: {&#x27;matched&#x27;: 1}</title>
@@ -1054,7 +1054,7 @@
 <g><title>s64ToDouble: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80110540: {&#x27;matched&#x27;: 1}</title>
+<g><title>formatFloatText: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>debugFormatText: {&#x27;matched&#x27;: 1}</title>
@@ -1072,7 +1072,7 @@
 <g><title>getAudioElapsedSeconds: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80111F08: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetAudioBufferCursors: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioAccountRead: {&#x27;matched&#x27;: 1}</title>
@@ -1237,7 +1237,7 @@
 <g><title>swapAndClearGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80113B60: {&#x27;matched&#x27;: 1}</title>
+<g><title>redrawConsoleGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>consolePrintString: {&#x27;matched&#x27;: 1}</title>
@@ -1285,7 +1285,7 @@
 <g><title>updateCameraFrustumPlanes: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80114ECC: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCameraFrustumCorners: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isPointVisible: {&#x27;matched&#x27;: 1}</title>
@@ -1300,7 +1300,7 @@
 <g><title>boxIsVisible: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80115BA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>orientObjTowardTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>projectWorldSize: {&#x27;matched&#x27;: 1}</title>
@@ -1369,7 +1369,7 @@
 <g><title>updateViewScale: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80116CB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>computeCameraFrustum: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>boxContainsOrClip: {&#x27;matched&#x27;: 1}</title>
@@ -1390,13 +1390,13 @@
 <g><title>guPerspectiveF: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80117500: {&#x27;matched&#x27;: 1}</title>
+<g><title>cosFloat: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sinFloat: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801177F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSwayTrackGroup: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSoundRequests: {&#x27;matched&#x27;: 1}</title>
@@ -1564,7 +1564,7 @@
 <g><title>filterSetParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80119D84: {&#x27;matched&#x27;: 1}</title>
+<g><title>envMixerBuildCmds: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>normalizeRatio: {&#x27;matched&#x27;: 1}</title>
@@ -1600,7 +1600,7 @@
 <g><title>storeWordIfMode1: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011AB68: {&#x27;matched&#x27;: 1}</title>
+<g><title>setDelayFxParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>reverbApplyDelay: {&#x27;matched&#x27;: 1}</title>
@@ -1639,7 +1639,7 @@
 <g><title>buildLoadFilterCmds: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011BD48: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildFilterOutputCmds: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadFilterSetParam: {&#x27;matched&#x27;: 1}</title>
@@ -1657,13 +1657,13 @@
 <g><title>huffmanDecodeBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011CC48: {&#x27;matched&#x27;: 1}</title>
+<g><title>readHuffmanTables: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tryLoadAudioBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011CFC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initFftTables: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>bitReversePermute: {&#x27;matched&#x27;: 1}</title>
@@ -1672,7 +1672,7 @@
 <g><title>initFftContext: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011D4BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>frameToFloatSamples: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyFloatPairTable: {&#x27;matched&#x27;: 1}</title>
@@ -1690,10 +1690,10 @@
 <g><title>roundClampToS16: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011DEF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>transformAudioFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011E1C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>readSoundStreamHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>acquireAudioBuffer: {&#x27;matched&#x27;: 1}</title>
@@ -1717,7 +1717,7 @@
 <g><title>updateSaveSlotState: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011E968: {&#x27;matched&#x27;: 1}</title>
+<g><title>postPadChanges: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateControllerSlot: {&#x27;matched&#x27;: 1}</title>
@@ -1747,7 +1747,7 @@
 <g><title>handleSaveSlotRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011F94C: {&#x27;matched&#x27;: 1}</title>
+<g><title>controllerThreadEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getSaveSlotWord4: {&#x27;matched&#x27;: 1}</title>
@@ -2464,19 +2464,19 @@
 <g><title>spawnTrackEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012C97C: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSwaySound: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applyWobble: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012CEE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSwayActorSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012D3AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSwayTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateVoiceEnvelope: {&#x27;matched&#x27;: 1}</title>
@@ -2506,7 +2506,7 @@
 <g><title>sampleCurve: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012DE20: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioThreadMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioFrameUpdate: {&#x27;matched&#x27;: 1}</title>
@@ -2629,10 +2629,10 @@
 <g><title>buildVertexBatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012FB24: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawBillboardQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801301B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawClippedScreenQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setCombineMode: {&#x27;matched&#x27;: 1}</title>
@@ -2659,10 +2659,10 @@
 <g><title>resetRenderState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80132678: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawPolyVertexBatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80132CE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawPolyBatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSpriteQuad: {&#x27;matched&#x27;: 1}</title>
@@ -2671,7 +2671,7 @@
 <g><title>drawClippedQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80134448: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawGlyphStrips: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyDisplayMatrix: {&#x27;matched&#x27;: 1}</title>
@@ -2728,7 +2728,7 @@
 <g><title>spriteStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80136758: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetSpriteStats: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearBuffer92Bytes: {&#x27;matched&#x27;: 1}</title>
@@ -2836,7 +2836,7 @@
 <g><title>updateScreenGrid: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>applyScreenGridVi: {&#x27;matched&#x27;: 1}</title>
+<g><title>setScreenGridViMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginGfxTask: {&#x27;matched&#x27;: 1}</title>
@@ -2851,7 +2851,7 @@
 <g><title>gfxFillRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80137C9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>fillZBufferRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initScreenGridState: {&#x27;matched&#x27;: 1}</title>
@@ -2893,10 +2893,10 @@
 <g><title>swapOddImageRows: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80138510: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitTextureLoadCommands: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80139110: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTextureTile: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetImageDesc: {&#x27;matched&#x27;: 1}</title>
@@ -2977,7 +2977,7 @@
 <g><title>func_80139AEC: {&#x27;aside&#x27;: 1}</title>
 <rect x="270.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80139B30: {&#x27;inline_asm&#x27;: 1}</title>
+<g><title>bootCopyImageAndJump: {&#x27;inline_asm&#x27;: 1}</title>
 <rect x="280.000" y="280" width="8.000" height="8" fill="#8250df"/>
 </g>
 <g><title>getPoolTable: {&#x27;matched&#x27;: 1}</title>
@@ -3016,7 +3016,7 @@
 <g><title>drawTintedGlyph: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802007F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueTextNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSceneNode: {&#x27;matched&#x27;: 1}</title>
@@ -3049,7 +3049,7 @@
 <g><title>setEntryPos16: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80201EE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>findEntryAtPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>orNodeFlags: {&#x27;matched&#x27;: 1}</title>
@@ -3136,22 +3136,22 @@
 <g><title>loadOverlayImages: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80203530: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseOverlayImages: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80203688: {&#x27;matched&#x27;: 1}</title>
+<g><title>relocateOverlayNodes: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80203998: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadOverlayTextChunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80203B7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadOverlayFile: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>unloadOverlayState: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8020452C: {&#x27;matched&#x27;: 1}</title>
+<g><title>sweepOverlayCache: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadOverlayTexture: {&#x27;matched&#x27;: 1}</title>
@@ -3277,13 +3277,13 @@
 <g><title>handleToggleResourceMsg: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80206588: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleNoteMsg: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applyObjEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80206B4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleFadeMsg: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>handleMsgStateThree: {&#x27;matched&#x27;: 1}</title>
@@ -3442,7 +3442,7 @@
 <g><title>updateListWindow: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80209DF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>sampleGridCellSums: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dispatchMsgHandler: {&#x27;matched&#x27;: 1}</title>

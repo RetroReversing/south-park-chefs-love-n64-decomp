@@ -9,13 +9,14 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** South Park: Chef's L
+- **Game:** South Park: Chef's Luv Shack
 - **Platform:** n64
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1030 matching function(s), 91 best attempt(s)
-- **Completion:** 1,030 / 1,031 functions (99.9%). 192 set aside, excluded from completion.
+- **Completion:** 1,030 / 1,031 functions (99.9%) match byte for byte.
+- **Left:** none.
+- **Set aside:** 192 that aren't counted, such as hand-written assembly and SDK code.
 - **Inline asm:** 1 more function(s) rebuild byte for byte only with a few instructions of inline assembly, not counted as matched.
 <!-- decompdecomp:progress:end -->
 
@@ -56,6 +57,8 @@ files; unresolved conflicts pause synchronization.
 ![Decompilation completion treemap](decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](decompdecomp-function-map.svg)
+
+![Map of the game's ROM by type of data](decompdecomp-rom-map.svg)
 
 Green: matched. Purple: exact, with inline assembly. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
 The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
