@@ -1,0 +1,11 @@
+name: 'South Park: Chef''s L'
+platform: n64
+versions:
+- name: original
+  fullname: 'South Park: Chef''s L'
+  sha1: 0344b569e8410a860cd54165bc33130e80760896
+  paths:
+    target: baserom.cartridge.z64
+    build_dir: build
+    asm: asm
+    nonmatchings: asm/nonmatchings

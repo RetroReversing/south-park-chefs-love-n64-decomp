@@ -1,0 +1,22 @@
+#include "common.h"
+
+f32 sqrtf(f32);
+
+/* Distance between two 3D points, each stored as three consecutive floats (x, y, z). */
+f32 vec3Distance(f32 *a, f32 *b) {
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len2;
+    f32 len;
+
+    dx = a[0] - b[0];
+    dy = a[1] - b[1];
+    dz = a[2] - b[2];
+    len2 = (dx * dx) + (dy * dy) + (dz * dz);
+    len = 0.0f;
+    if (!(len2 <= 0.0f)) {
+        len = sqrtf(len2);
+    }
+    return len;
+}
