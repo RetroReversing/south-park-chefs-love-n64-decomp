@@ -17,7 +17,7 @@ Every byte of the game file by what it holds, unknown parts included.
 
 | Contents | Regions | Size | Used by |
 | --- | --- | --- | --- |
-| unknown | 1,289 | 14,379,627 bytes | 2: [func\_80139B30](../src/code_801311CC/func_80139B30.c "[[func_80139B30]]"), `func_80300B90` |
+| unknown | 1,289 | 14,379,627 bytes | 2: `func_80139B30`, `func_80300B90` |
 | strings | 57 | 1,980,206 bytes | 0 |
 | repeated bytes | 125 | 655,381 bytes | 0 |
 | code | 1,232 | 291,920 bytes | 747: `func_80100400`, `func_801006B0`, `func_801008D4`, `func_801009CC`, `func_80100E28`, … |
