@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s16 floatHighBits16(f32);
 f32 unpackFloat16(s16);
 f32 sampleCurve(f32);
@@ -48,3 +48,4 @@ void updateTrack(u8 *src, u8 *dst, s32 flags) {
     *(f32 *) (out + 0x14) = finalValue;
     *(s16 *) track = floatHighBits16(finalValue);
 }
+

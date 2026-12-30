@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801298C0 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801280E8 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
@@ -25,3 +25,4 @@ extern f32 m2c_fbits;
 
     return ((M2C_FIELD(block, s32 *, 0) & ~0xFF) != 0x524E4300) ? 0 : unpackByMethod(block + 0x12, unsetArg1, M2C_FIELD(block, s32 *, 8), M2C_FIELD(block, s32 *, 4), (s32) M2C_FIELD(block, u8 *, 3));
 }
+

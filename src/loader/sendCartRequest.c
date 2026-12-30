@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to sendCartRequest in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 extern s32 fileIoMode;
 extern u8 ddMsgQueue[];
@@ -51,3 +51,4 @@ s32 sendCartRequest(s32 requestId) {
     }
     return result;
 }
+

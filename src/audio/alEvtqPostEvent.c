@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void alLink(void *, void *);
 void alUnlink(void *);
 void copyBytes(s32, void *, s32);
@@ -33,3 +33,4 @@ void alEvtqPostEvent(s32 *queue, s32 event, s32 delay) {
   } while(cursor!=0);
   osSetIntMask(oldMask);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void angleSinCos(f32, f32 *, f32 *);
 f32 atan2Approx(f32, f32);
 f32 fastCos(f32);
@@ -49,3 +49,4 @@ typedef struct { f32 f0; f32 f4; f32 f8; } Rec;
     eulerAngles->f4 = thirdAngle;
     eulerAngles->f8 = midAngle;
 }
+

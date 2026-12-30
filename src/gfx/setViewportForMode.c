@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s32 D_800C0550;
 extern s32 D_800C0554;
 extern s32 clipXMin;
@@ -33,3 +33,4 @@ void setViewportForMode(s32 mode, f32 scale) {
             break;
     }
 }
+

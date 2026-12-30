@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern void mtxIdentity(void *);
 extern void setDisplayMatrix(void *);
 extern void *audioAccountBytes(s32);
@@ -56,3 +56,4 @@ CommandPair *__repair_phase_cmd;
         __repair_phase_cmd->w1 = 0;
     }
 }
+

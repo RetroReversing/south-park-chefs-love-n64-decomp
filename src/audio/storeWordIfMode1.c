@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80078F80 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DC24 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800976C0 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@
     }
     return 0;
 }
+

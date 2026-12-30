@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ extern u8 sinTable[];
     tableOffset = ((s32) ((angle + *(f32 *)0x13A5D8) * *(f32 *)0x13A5DC) & 0xFFF) * 2;
     return (f32)*(s16 *)(tableOffset + sinTable) * *(f32 *)0x13A5E0;
 }
+

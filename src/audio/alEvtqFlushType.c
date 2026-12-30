@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 osSetIntMask(s32);
 void alLink(void *, void *);
 void alUnlink(void *);

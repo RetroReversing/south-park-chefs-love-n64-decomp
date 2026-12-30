@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800EC77C in WWF War Zone (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010760C in WWF: Attitude (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801402E0 in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,3 +20,4 @@ typedef s32 M2C_UNK32;
 /* Returns base plus the word at +4 of the table entry at index; used when starting sway groups. */ s32 swayEntryOffset(const s32 *table, s32 base, s32 index) {
     return base + M2C_FIELD(((index * 4) + *table), s32 *, 4);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void initMesgQueue(void *a, s32 *b, s32 c);
 s32 osSendMesg(void *a, s32 *b, s32 c);
 s32 osRecvMesg(void *a, s32 *b, s32 c);

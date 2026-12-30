@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Partial candidate from function #747324309585 in project #174; rechecked locally. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,3 +78,4 @@ loop_3:
     }
     *(s32 *)((slot * 0x49C) + gFontTable) = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824321.h"
-
+#include "decompdecomp_sync_6dae1afb6e768c6dd2b6.h"
+#line 1 "func.c"
 f64 fmodDouble(f64, f64);
 
 /* Offsets the value by a constant, wraps it into the table's period range, and returns the result shifted by the final constant. */ f32 wrapPhase(f32 value) {
@@ -22,3 +22,4 @@ f64 fmodDouble(f64, f64);
     }
     return value = wrapped - *(f32 *)0x13A698;
 }
+

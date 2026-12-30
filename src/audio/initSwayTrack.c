@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s16 D_800D4E20[];
 s16 floatHighBits16(f32);
 f32 unpackFloat16(s32);

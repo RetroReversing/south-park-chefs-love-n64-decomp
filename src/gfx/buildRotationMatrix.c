@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 
 M2C_UNK angleSinCos(f32, f32 *, f32 *);
@@ -130,3 +130,4 @@ typedef struct {
         goto loop_goto_1;
     }
 }
+

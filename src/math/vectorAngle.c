@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern f32 sqrtf(f32);
 f32 sdkSqrtf(f32);
 static inline f32 safeSqrt(f32 x) {
@@ -54,3 +54,4 @@ f32 vectorAngle(f32 *a, f32 *b) {
     }
     return 1.5707964f - asinApprox(cosine);
 }
+

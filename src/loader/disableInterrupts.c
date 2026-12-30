@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_803DBFB0 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801645D0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002FDC0 in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ M2C_UNK __osSetSR(s32);                         /* extern */
     __osSetSR(sr & ~1);
     return sr & 1;
 }
+

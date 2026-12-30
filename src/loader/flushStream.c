@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80073EFC in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802A0EE8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80149A60 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ extern M2C_UNK (*streamFlushHook)();
 /* Runs the installed stream-flush hook (streamFlushHook). */ void flushStream(void) {
     streamFlushHook();
 }
+

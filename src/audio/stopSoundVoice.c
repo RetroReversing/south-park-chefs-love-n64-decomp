@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80002428 in Re-Volt (matched), with its names changed by decompdecomp */
 /* identical to func_8011E67C in NFL QBC '99 (matched), with its names changed by decompdecomp */
 /* identical to func_80126804 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ extern char sndVoices[];
         alSndpStop(player);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824309.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 f64 roundAwayFromZero(f64, s32);
 
 /* Splits x into its floor (stored in *intPart) and the fractional part x - floor(x), which is returned. NaN and values of 2^52 or more pass through unchanged. */

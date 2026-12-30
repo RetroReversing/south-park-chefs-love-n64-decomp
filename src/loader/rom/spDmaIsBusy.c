@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80060360 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800EEC60 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007CD90 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@
 /* Returns nonzero while the RSP DMA engine is busy (bits 0-1 of the SP DMA busy register at 0xA4800018). */ /* Returns nonzero while the RSP DMA engine is busy (SP_DMA_BUSY and SP_DMA_FULL bits of SP_STATUS-side register at 0xA4800018). */ s32 spDmaIsBusy(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }
+

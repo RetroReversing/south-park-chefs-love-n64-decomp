@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f64 ldexpDouble(f64, s32); /* extern */
 
 /* exp(x) for doubles: splits x = k*ln2 + r, approximates exp(r) with a rational function, then scales by 2^k. Tiny x returns 1.0. */

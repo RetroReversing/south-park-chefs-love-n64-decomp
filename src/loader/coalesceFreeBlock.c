@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct Node {
     struct Node *next;          /* free list */
     struct Node *prev;
@@ -48,3 +48,4 @@ void *coalesceFreeBlock(void *block) {
     }
     return cur;
 }
+

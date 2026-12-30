@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct {
     u8 pad0[0x118];
@@ -71,3 +71,4 @@ static inline void getRect(Cam *c, F32Out *l, F32Out *r, F32Out *t, F32Out *b) {
     viewY1 = camera->y1;
     return (-b * worldSize) / viewPos.z / (f32) (viewY1 - camera->y0 + 1) * *(f32 *)0x13AE74;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 flag; s32 state; u8 pfs[0x80]; s32 pakError; u8 rest[8]; } SaveSlotRec;
 typedef struct { u16 type; u8 status; u8 err; } PadRec;
 extern SaveSlotRec saveSlots[];

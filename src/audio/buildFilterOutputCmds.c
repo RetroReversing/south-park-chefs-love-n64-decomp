@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824771.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Awords;
 typedef union { Awords words; long long int force_union_align; } Acmd;
 typedef struct { char pad0[0x28]; s32 *table; char pad2C[0xC]; s32 left; } Filter;
@@ -68,3 +68,4 @@ Acmd *buildFilterOutputCmds(void *filter, s16 *outp, s32 outCount, s32 sampleOff
     }
     return ptr;
 }
+

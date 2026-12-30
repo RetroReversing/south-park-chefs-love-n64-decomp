@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802AFE90 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803CBB80 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E1BE0 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ typedef struct {
     evt.type = 0xA;
     alEvtqPostEvent(seqPlayer + 0x48, &evt, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to loadCartBlockToRam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 void piWaitIdleStoreWord(s32 *arg0, s32 arg1);
 s32 readRomWord(s32);
@@ -22,3 +22,4 @@ void spinDelay(s32);
     spinDelay(0x7D0);
     piWaitIdleStoreWord((s32 *)0xB1FFFFF4, 0);
 }
+

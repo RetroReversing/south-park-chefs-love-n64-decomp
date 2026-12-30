@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802998F0 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,3 +18,4 @@ typedef s32 M2C_UNK32;
 /* Sets the 16-bit priority (low byte of priority) of the voice at voiceIndex in the pool's voice array (+0x40, 0x30 bytes per voice). */ void setVoicePriority(void *pool, s16 voiceIndex, s32 priority) {
     M2C_FIELD(((voiceIndex * 0x30) + M2C_FIELD(pool, s32 *, 0x40)), s16 *, 0x20) = (s16) (priority & 0xFF);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8006B1A0 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007F950 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8012D9F0_code_8011945C in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -79,3 +79,4 @@ void debugAssertNoOp(void *, void *, s32);
     *outWord = *(volatile s32 *)((dev->addr | offset) | 0xA0000000);
     return 0;
 }
+

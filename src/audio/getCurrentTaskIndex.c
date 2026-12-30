@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8000075C in MGAH VOL1 (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #747324310478 in project #174; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -29,3 +29,4 @@ extern M2C_UNK audioFrameMsgQueue;
     osRecvMesg(&audioFrameMsgQueue, &msg, 1);
     return msg;
 }
+

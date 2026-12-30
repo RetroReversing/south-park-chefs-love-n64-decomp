@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801135C0 in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,3 +23,4 @@ typedef struct { s32 w[3]; } __repair_words3;
 /* Copies three words from src+0x04 to dst+0x00 (a 3-component vector). */ void copyVec3FromOffset4(void *src, void *dst) {
     M2C_FIELD(dst, __repair_words3 *, 0x0) = *(__repair_words3 *) ((s8 *) src + 0x4);
 }
+

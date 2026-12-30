@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824690.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 stride; u32 count; } TrackList;
 typedef struct { u8 pad[6]; u16 flags; } Track;
 typedef struct { s32 header[2]; TrackList *list[4]; } Sp;
@@ -50,3 +50,4 @@ extern u8 swayState[];
     }
     return id;
 }
+

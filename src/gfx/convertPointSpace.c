@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3f;
 
 extern void getLocalToWorldMatrix(s32, f32 *);

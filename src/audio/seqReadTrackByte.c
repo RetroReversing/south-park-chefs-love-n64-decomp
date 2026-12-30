@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80141EA0 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80116B18 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8028F460_code_802892D8 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
@@ -55,3 +55,4 @@
   }
   return seqp;
 }
+

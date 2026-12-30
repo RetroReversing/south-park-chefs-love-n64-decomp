@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824900.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef char *va_list;
 #define va_start(ap,last) (ap = (char *)__builtin_next_arg(last))
 #define va_arg(ap,T) (((T *)(ap += 4))[-1])

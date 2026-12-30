@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Returns a pointer to the first occurrence of needle in haystack, or NULL if there is none. An empty haystack gives NULL. */
 u8 *findSubstring(u8 *haystack, u8 *needle) {
     u8 *cursor;
@@ -47,3 +47,4 @@ mismatch:
 ret_null:
     return NULL;
 }
+

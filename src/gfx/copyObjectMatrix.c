@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Copies the 64-byte matrix at obj+0x20 to dst, 16 bytes per step. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802A17D8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BAD90 in WWF: Attitude (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800518B0 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 clipYMax;
     *xMax = clipXMax;
     *yMax = clipYMax;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824294.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void angleSinCos(f32 radians, f32 *sinOut, f32 *cosOut);
 
 /* Builds a row-major 4x4 rotation matrix from Euler angles in rot[0..2] (X, Y, Z), with zero translation and a unit corner. */

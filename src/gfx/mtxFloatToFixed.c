@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825144.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK guMtxF2L(M2C_UNK, s32);                     /* extern */
 /* Converts a float transform matrix into the game's fixed-point Mtx via guMtxF2L. */ void mtxFloatToFixed(s32 mtx, M2C_UNK mtxF) {
     guMtxF2L(mtxF, mtx);
 }
+

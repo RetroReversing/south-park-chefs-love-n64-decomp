@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80107918 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 f64 roundAwayFromZero(f64, int);
 /* Double-precision fmod: returns num - n * den for the quotient n rounded to an integer, using an add-and-subtract trick for the rounding instead of a library call. */ f64 fmodDouble(f64 x, f64 y) {

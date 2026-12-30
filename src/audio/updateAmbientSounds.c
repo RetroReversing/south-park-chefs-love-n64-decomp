@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s16 ambientSlot;
 extern char ambientTable[];
 extern s32 ambientFrameCount;
@@ -27,3 +27,4 @@ void updateAmbientSounds(void) {
         }
     }
 }
+

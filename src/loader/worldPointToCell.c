@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824647.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* Partial candidate from function #1490353653814 in project #347; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -46,3 +46,4 @@ extern s32 gridHalfResValid;
     *cellX = (s32) ((s32) sp10[0] - gridOriginX) / cellW;
     *cellY = (s32) ((s32) sp10[1] - gridOriginY) / cellH;
 }
+

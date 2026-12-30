@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8006313C in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018D594 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047B8C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(outPos, f32 *, 4) = (f32) M2C_FIELD(obj, f32 *, 0x34);
     M2C_FIELD(outPos, f32 *, 8) = (f32) M2C_FIELD(obj, f32 *, 0x38);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011C5AC in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA928 in WWF: Attitude (matched), with its names changed by decompdecomp */
 /* identical to func_80106B0C in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern char pixelFormatTable[];
     table = pixelFormatTable;
     return M2C_FIELD(((*formatIndex * 0x34) + table), s32 *, 8);
 }
+

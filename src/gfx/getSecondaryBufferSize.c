@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8016B0C4 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,3 +22,4 @@ extern f32 m2c_fbits;
 /* Returns the size word at offset 0x10 of a texture slot's secondary buffer. */ s32 getSecondaryBufferSize(void *slot) {
     return M2C_FIELD(slot, s32 *, 0x10);
 }
+

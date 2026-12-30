@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8013548C in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_8010AF48 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 f32 sqrtf(f32);

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824658.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } Vec3;
 typedef struct { s32 unk0; Vec3 pos; s32 unk10; f32 basis[9]; char pad38[0x1C6 - 0x38]; u16 flags; } Obj;
 
@@ -73,3 +73,4 @@ static inline void aim(Obj *obj, Vec3 *point) {
     move(obj, target);
     aim(obj, target);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801027E4 in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80266C80_code_8024E5F0 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
 /* identical to func_80138D84 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
@@ -50,3 +50,4 @@ block_17:
     if (ptrA < end) goto block_12;
     return 0;
 }
+

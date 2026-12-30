@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void initMesgQueue(void *, s32 *, s32);
 s32 osSendMesg(s32 *, s32 *, s32);
 s32 osRecvMesg(void *, s32 *, s32);
@@ -19,3 +19,4 @@ s32 soundThreadRequest(s32 value, s32 *extraOut) {
     *extraOut = reply[1][5];
     return reply[1][1];
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8010E46C in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 /* Binary-searches a sorted table of fixed-size records with a compare callback. Returns 1 and writes the first matching index to outIndex if found, else 0. */ s32 searchSortedTable(s32 *outIndex, u32 base, s32 count, s32 key, s32 stride, s32 (*arg5)(s32, u32)) {
     s32 lowIdx;
@@ -51,3 +51,4 @@
     }
     return 0;
 }
+

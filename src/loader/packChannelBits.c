@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801064F0 in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 extern s32 packedRecordIndex;
 extern s32 packedRecordValue;
@@ -46,3 +46,4 @@ extern void (*D_800C60B8)(void);
     }
     return (ch3 << 0x18) | (ch2 << 0x10) | (ch1 << 8) | ch0;
 }
+

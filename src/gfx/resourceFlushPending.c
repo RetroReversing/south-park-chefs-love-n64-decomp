@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 (*handler)(s32, s32, s32, s32); s32 count; s32 pad8; u8 *entries; u8 pad10[0x510]; s32 flag; u8 pad524[0xC]; s32 pending; } Table;
 typedef struct { u8 pad[0xC]; s16 id; } Res;
 typedef struct { s32 a; s32 b; Res *res; u8 pad[0x10]; } Entry;
@@ -41,3 +41,4 @@ static __inline__ s32 post(s32 cmd, s32 data, s32 flags, s32 extra) {
     }
     return 1;
 }
+

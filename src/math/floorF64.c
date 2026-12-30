@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f64 roundAwayFromZero(f64, s32);
 
 /* Returns x rounded down to an integer. NaN and values of 2^52 or more come back unchanged; negative x is handled through roundAwayFromZero on -x. */
@@ -20,3 +20,4 @@ f64 floorF64(f64 x, s32 depth) {
     }
     return rounded - *(f64 *)0x13A718;
 }
+

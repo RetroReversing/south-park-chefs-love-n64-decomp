@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80111060 in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80112E2C in Shadowman (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in _loadBuffer in PENNY RACERS (matched), with its names changed by decompdecomp */
@@ -8214,3 +8214,4 @@ f32 _doModFunc(ALDelay *d, s32 count);
     return cmd;
 
 }
+

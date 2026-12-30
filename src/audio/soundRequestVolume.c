@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824809.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 void initMesgQueue(void *, s32, s32);
 M2C_UNK osSendMesg(M2C_UNK *, s32 *, M2C_UNK);

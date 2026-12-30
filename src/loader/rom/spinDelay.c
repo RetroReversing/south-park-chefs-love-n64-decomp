@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike spinDelay in Armorines Project S. (100% similar) by autopilot */
 /* identical to spinDelay in CARMAGEDDON64 (matched), with its names changed by decompdecomp */
 /* identical to func_8006E3FC in Command&Conquer (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ extern volatile s32 gSpinDelayCounter;
     for (gSpinDelayCounter = 0; gSpinDelayCounter < count; gSpinDelayCounter++) {
     }
 }
+

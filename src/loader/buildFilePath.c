@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -77,3 +77,4 @@ void buildFilePath(u8 *out, u8 *volume, u8 *dir, u8 *name, u8 *ext) {
     }
     *outPos = 0;
 }
+

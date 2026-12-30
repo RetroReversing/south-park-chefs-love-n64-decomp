@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80141590 in FIFA: RTWC 98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093E20 in OLYMPIC HOCKEY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E4030 in BEAST WARS US (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ extern f32 m2c_fbits;
     M2C_FIELD(obj, s16 *, 0xE) = 0;
     M2C_FIELD(obj, s32 *, 0x10) = param10;
 }
+

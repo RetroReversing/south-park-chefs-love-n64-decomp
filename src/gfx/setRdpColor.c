@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 extern u32 lastRdpColor;
@@ -13,3 +13,4 @@ void setRdpColor(u32 argb) {
         gRawWords(gfxDlCursor++, 0xFA000000, (((argb >> 16) << 24) | ((argb & 0xFF00) << 8) | ((argb & 0xFF) << 8)) | (argb >> 24));
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8012C530 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8013D884 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 /* identical to func_80119308 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -42,3 +42,4 @@ extern Rec_func_80119308_D_80065688 swayState;
     swayState.m1C24 = rateA;
     swayState.m1C28 = rateB;
 }
+

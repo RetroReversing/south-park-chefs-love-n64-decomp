@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 s32 sndVoiceBindTableEntry(s32);
 void listInsertAfterHead(void **, void *);
@@ -88,3 +88,4 @@ typedef struct { char pad00[0x60]; s16 ids[0x14]; } Sub7;
         semaphorePost(&soundSysState);
     return stoppedCount;
 }
+

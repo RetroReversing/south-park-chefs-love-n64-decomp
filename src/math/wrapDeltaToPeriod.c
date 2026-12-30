@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824322.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 f64 fmodDouble(f64, f64);
 /* Wraps value - base (plus a fixed offset) into one repeating period, then returns it shifted by a constant. */ f32 wrapDeltaToPeriod(f32 value, f32 base) {
     float limit;
@@ -21,3 +21,4 @@ f64 fmodDouble(f64, f64);
     }
     return value = wrapped - *(f32 *)0x13A6B8;
 }
+

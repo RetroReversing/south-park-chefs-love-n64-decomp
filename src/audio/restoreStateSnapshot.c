@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80141DB8 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80116A30 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_803CA4E8 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ typedef s32 M2C_UNK32;
     }
 if (rowIndex < 0x10) goto __repair_rows;
 }
+

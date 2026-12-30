@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8012849C in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80115F94 in NFL QBC '99 (matched), with its names changed by decompdecomp */
 /* identical to func_8011FE44 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ extern s32 musicSysReady;
     }
     return (querySoundStatus() << 0x18) == 0;
 }
+

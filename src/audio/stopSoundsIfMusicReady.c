@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80403BF8 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019654 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8040ED08 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ extern s32 musicSysReady;
         stopSoundsById();
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824747.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* Splits value into a signed mantissa in [0.5, 1) and a power-of-two exponent written to exponentOut (like frexp). */ f64 normalizeRatio(f64 value, s32 *exponentOut) {
     f64 mantissa;
     f64 one;

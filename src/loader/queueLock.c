@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80138E64 in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,3 +20,4 @@ s32 osRecvMesg();
 /* Blocks until a message arrives on queue, using the message slot at +0x18 of the queue structure; used to take a lock. */ void queueLock(s32 queue) {
     osRecvMesg(queue, queue + 0x18, 1);
 }
+

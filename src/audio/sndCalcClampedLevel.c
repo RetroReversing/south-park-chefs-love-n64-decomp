@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80144BC0 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010B234 in NFL QBC '99 (matched), with its names changed by decompdecomp */
 /* identical to func_801194D8 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ extern f32 m2c_fbits;
     }
     return level & 0xFF;
 }
+

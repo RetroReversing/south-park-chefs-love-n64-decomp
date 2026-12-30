@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void parseMidiEvent(MidiTrack *track, s16 *event);
 
 /* Scans a MIDI track forward from its current position until endTick or the end-of-track event,
@@ -59,3 +59,4 @@ void midiTrackSeek(MidiTrack *track, MidiTrackState *state, u32 endTick) {
     track->lastStatus = savedStatus;
     track->tick = savedTick;
 }
+

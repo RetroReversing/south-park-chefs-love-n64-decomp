@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to piCreateAccessQueue in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -26,3 +26,4 @@ extern M2C_UNK piAcquireQueue;
     initMesgQueue(&piAcquireQueue, &piAcquireMsgBuf, 1);
     osSendMesg(&piAcquireQueue, 0, 0);
 }
+

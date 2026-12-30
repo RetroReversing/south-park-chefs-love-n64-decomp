@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 alEvtqPostEvent(void *arg0, void *arg1, s32 arg2);
 
 typedef union {

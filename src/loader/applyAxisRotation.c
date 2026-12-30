@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011E144 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80113674 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -58,3 +58,4 @@ M2C_UNK renormalizeObjAxes(void *);                      /* extern */
     renormalizeObjAxes(obj);
     M2C_FIELD(obj, u16 *, 0x1C6) = (u16) (M2C_FIELD(obj, u16 *, 0x1C6) | 0x7C);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;
 u32 tlbDumpEntries(void);
 extern u32 pageMaskTable[];
@@ -70,3 +70,4 @@ void initTlbMemRegions(void) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 fastCos(f32);
 s32 rand(void);
 extern s32 wobbleAmplitude;
@@ -50,3 +50,4 @@ void applyWobble(s32 key, void *pos, s32 flags) {
     }
     wobbleKey = key;
 }
+

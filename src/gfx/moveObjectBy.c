@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 vec3fAdd(void *, void *, s32 *);
 s32 transformVec3Array(void *, s32 *, void *, s32);
 s32 renormalizeObjAxes(void *);

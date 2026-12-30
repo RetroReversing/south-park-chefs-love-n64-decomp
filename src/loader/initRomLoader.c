@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct LruNode { u8 pad0[0xA]; u8 slot; u8 padB[5]; } LruNode;
 typedef struct { u16 key; u8 a; u8 b; } Slot;
 typedef struct Region {

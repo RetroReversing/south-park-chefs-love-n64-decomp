@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns the s16 at +0x1A of entry index in the 0x3C-byte table pointed to by owner+0x30. */ s16 getEntryField1A(void *owner, s32 index) {
     return M2C_FIELD(((index * 0x3C) + M2C_FIELD(owner, s32 *, 0x30)), s16 *, 0x1A);
 }
+

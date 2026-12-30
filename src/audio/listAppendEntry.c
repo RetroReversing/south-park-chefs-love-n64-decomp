@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { char pad[0x14]; int count; int capacity; int **items; } PtrList;
 
 /* Handles a list command: op 2 appends item to the list's pointer array; other ops do nothing. Always returns 0. */

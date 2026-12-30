@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 sqrtIfPositive(f32);
 f32 angleTan(f32);
 void Vec3f_Sub(void *, void *, void *);

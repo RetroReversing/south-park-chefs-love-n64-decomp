@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824351.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -43,3 +43,4 @@ loop_2:
     M2C_FIELD(matrix, f32 *, 0x14) = unity;
     M2C_FIELD(matrix, f32 *, 0x28) = unity;
 }
+

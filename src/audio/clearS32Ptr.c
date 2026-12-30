@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80138CF0 in FIFA: RTWC 98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090400 in OLYMPIC HOCKEY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E92D0 in BEAST WARS US (local match library) (matched), with its names changed by decompdecomp */
@@ -8,3 +8,4 @@
 /* Clears the s32 that dest points to. Called by shutdownSynthDriver. */ void clearS32Ptr(s32 *dest) {
     *dest = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8006E0B4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800714E8 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EB48 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -39,3 +39,4 @@ extern void *synthDrvr;
     *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
     M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }
+

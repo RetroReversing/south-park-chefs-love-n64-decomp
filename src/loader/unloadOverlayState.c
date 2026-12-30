@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct 
 {
   s32 debugTextId;
@@ -159,3 +159,4 @@ void unloadOverlayState(void)
   }
   memsetBytes(&gOverlayState, 0, 0x2A8);
 }
+

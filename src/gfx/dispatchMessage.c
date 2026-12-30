@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s32 (**msgState)();
 extern s32 sendResourceCommand(s32, s32, s32, s16, s32);
 extern s32 getCurrentLayerIndex(void);
@@ -64,3 +64,4 @@ void dispatchMessage(void *msg) {
         }
     }
 }
+

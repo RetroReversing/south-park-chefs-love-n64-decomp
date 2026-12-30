@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Layouts used by queueStartVoiceEvent (audio synth, libaudio). */
 #define AL_EVT_START_VOICE 0xE
 #define AL_EVT_TYPE_ADD    3

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void *__allocParam();
 
 /* Sends a type-7 parameter message carrying value to the handler of ctrl's target. The message is stamped with the owner's field at 0x1C plus the target's field at 0xD8. Does nothing when ctrl has no target or no message is available. */
@@ -19,3 +19,4 @@ void sendParamMessage(void *owner, void *ctrl, f32 value) {
         }
     }
 }
+

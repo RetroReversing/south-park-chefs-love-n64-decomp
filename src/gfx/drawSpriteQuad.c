@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8012BD48 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80132D80 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef s32 M2C_UNK;
@@ -82,3 +82,4 @@ extern Rec_D_8006E788 renderModeFlags;
     }
     drawClippedScreenQuad(x0, y0, x1, y1, attr0, attr1, attr2, attr3);
 }
+

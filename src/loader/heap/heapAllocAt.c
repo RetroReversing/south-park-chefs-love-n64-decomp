@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct HeapBlock {
     struct HeapBlock *next;
     struct HeapBlock *prev;
@@ -53,3 +53,4 @@ static inline s32 heapBinIndex(s32 size) {
 none:
     return 0;
 }
+

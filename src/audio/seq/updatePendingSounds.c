@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[4];
     s32 m4;
@@ -107,3 +107,4 @@ void updatePendingSounds(void) {
         semaphorePost(soundSysState);
     }
 }
+

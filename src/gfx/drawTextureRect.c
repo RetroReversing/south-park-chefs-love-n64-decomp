@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8012C698 in NFL Quarterback Club (100% similar) by autopilot */
 /* fitted from the matched look-alike func_80134DCC in Jeremy McGrath Super (90% similar) by autopilot; 100 with the settings that one is built with: sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -88,3 +88,4 @@ typedef struct {
         }
     }
 }
+

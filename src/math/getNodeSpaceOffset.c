@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 a;
     s32 b;
@@ -23,3 +23,4 @@ extern Triple D_0013AE58;
     Vec3f_Sub(&point, &point, nodeOrigin);
     vecToYawPitch(&point, arg1, arg2);
 }
+

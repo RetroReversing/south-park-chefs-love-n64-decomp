@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to transferCartBlock in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008410C in READY 2 RUMBLE (matched), with its names changed by decompdecomp */
 /* identical to transferCartBlock in Premier Manager 64 (matched), with its names changed by decompdecomp */
@@ -101,3 +101,4 @@ extern u8 gCartRemapBase[];
     remoteAddr += chunk;
   }
 }
+

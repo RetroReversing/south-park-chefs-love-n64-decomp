@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824669.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -34,3 +34,4 @@ f32 angleTan(f32);
 void spanSlopeAngle(SpanObj *obj, f32 *out) {
     *out = 2.0f * approxArctan((angleTan(obj->phase * *(f32 *)0x13AEBC) * (f32) (obj->spanB1 - obj->spanA1)) / (f32) (obj->spanB0 - obj->spanA0));
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824278.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef union { f64 d; struct { u32 sign:1; u32 exp:11; u32 mhi:20; u32 mlo; } s; u32 w[2]; } DU;
 
 /* Returns x * 2^n (double ldexp): adjusts the exponent field directly, handling zero, subnormal results and overflow to infinity, with scaling by 2^53 for subnormal inputs. */
@@ -47,3 +47,4 @@ f64 ldexpDouble(f64 x, s32 n) {
     }
     return ldexpDouble(x * ldexpDouble(*(f64 *) 0x13A0D0, 53), n - 53);
 }
+

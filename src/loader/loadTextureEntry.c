@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Partial candidate from function #747324309571 in project #174; rechecked locally. */
 void clearImageDesc(s32);
 void initImageDesc(void *, s8, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -161,3 +161,5 @@ extern s32 paletteColors;
   }
   return 1;
 }
+
+

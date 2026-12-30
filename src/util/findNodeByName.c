@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80129864 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8013A6D8 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 /* identical to func_80128030 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ block_4:
     }
     return node;
 }
+

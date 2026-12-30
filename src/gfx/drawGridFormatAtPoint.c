@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824640.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 s32 debugFormatArgs(s32, s32 *);
 s32 drawGridString(s32, s32, s32);
 extern s32 gridHalfResValid;
@@ -29,3 +29,4 @@ extern s32 gridCellBaseWidth;
     cellIndex[1] = (s32) (pointYCopy - gridOriginY) / cellH;
     drawGridString(debugFormatArgs(format, vaArgs), cellIndex[0], cellIndex[1]);
 }
+

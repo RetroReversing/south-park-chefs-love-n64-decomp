@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void objAddPosition(void *, void *);
 
 typedef struct { unsigned char pad_0[32]; int field_20; unsigned char pad_24[12]; int field_30; unsigned char pad_34[12]; int field_40; int field_44; int field_48; int field_4C; float field_50; unsigned char pad_54[370]; unsigned short field_1C6; } __repair_record_arg0;

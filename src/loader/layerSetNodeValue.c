@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824185.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ extern void *gResourceTable;
 /* Finds the layer node nodeId in the current resource's layer tree and stores value in its +0x40 field. */ void layerSetNodeValue(s32 nodeId, s32 value) {
     M2C_FIELD(layerTreeFind(*(s32 *)((M2C_FIELD(gResourceTable, s32 *, 4) * 0x1C) + M2C_FIELD(gResourceTable, s32 *, 0xC)), nodeId & 0xFFFF), s32 *, 0x40) = value;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 color; f32 x; f32 y; s32 unkC; f32 scale; u16 key; } Letter;
 typedef struct { char pad0[0x10]; Letter *list; s32 count; } Text;
 typedef struct { s32 x0; s32 y0; s32 x1; s32 y1; } Box;
@@ -77,3 +77,4 @@ void flushTextBatch(void) {
         textBatchCount = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80127958 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80124A88 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 s32 alSndpSetPitch(s32 *, f32);
@@ -56,3 +56,4 @@ block_9:
         }
     }
 }
+

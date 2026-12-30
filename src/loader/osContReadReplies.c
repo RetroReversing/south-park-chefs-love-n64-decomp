@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to __osContGetPlugMask in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* identical to __osContGetInitData (matched), with its names changed by decompdecomp */
 /* identical to func_8001FD60 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -106,3 +106,4 @@ extern u8 maxControllers;
     }
     *connectedMask = connectedBits;
 }
+

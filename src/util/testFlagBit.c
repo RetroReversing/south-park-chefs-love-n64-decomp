@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80127E54 in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B30E4 in WWF: Attitude (matched), with its names changed by decompdecomp */
 /* identical to func_8012A988 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ extern char D_800CEB80[];
     flagTable = D_800CEB80;
     return (*(s32 *)(((s32) (wordIndex << 0x10) >> 0xE) + flagTable) & bitMask) != 0;
 }
+

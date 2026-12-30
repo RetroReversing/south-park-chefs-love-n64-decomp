@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80296D60 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80109E40 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -30,3 +30,4 @@ typedef s32 M2C_UNK32;
     }
     return result;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800B86BC in WWF: Attitude (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802062A0 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 s32 sendResourceCommand();
@@ -41,3 +41,4 @@ extern void *gResourceTable;
     }
     *reentryGuard = savedGuard;
 }
+

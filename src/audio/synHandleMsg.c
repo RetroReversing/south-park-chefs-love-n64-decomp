@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80147D98 in Re-Volt (matched), with its names changed by decompdecomp */
 /* identical to func_802B5470 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* identical to func_8010BF40 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -20,3 +20,4 @@ typedef struct { char p[0x14]; int n; int max; int **s; } M;
     }
     return 0;
 }
+

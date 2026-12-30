@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern char sndPlayer[];
 void sndVoiceBindTableEntry(s16 voiceIndex, s32 voiceIndex2);
 void alSndpSetPan(void *player, u8 pan);
@@ -16,3 +16,4 @@ void refreshVoicePan(s32 voiceIndex) {
         alSndpSetPan(player, *(u8 *)(voice + 0x19));
     }
 }
+

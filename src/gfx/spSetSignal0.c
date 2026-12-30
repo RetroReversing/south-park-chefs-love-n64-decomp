@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800E4D60 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800720B0 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F2D0 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ void spWriteStatus(s32); /* matched callee */
 /* Sets signal 0 on the RSP by writing the SP status register (SP_SET_SIG0 bit, 0x400). */ void spSetSignal0(void) {
     spWriteStatus(0x400);
 }
+

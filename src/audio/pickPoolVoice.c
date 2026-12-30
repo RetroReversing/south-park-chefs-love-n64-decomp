@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80299B50 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010FF90 in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in _allocatePVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ s32 alUnlink();
     }
     return found;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 s16 getFontTracking(s32);
 s32 getFontEntry(s32);

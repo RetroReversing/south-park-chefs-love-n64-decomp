@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80134C04 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 extern s32 curCombineState;
 extern s32 pipeSyncEmitted;
@@ -62,3 +62,4 @@ extern Gfx *gfxDlCursor;
         gSPSetOtherMode(gfxDlCursor++, 0xE2, 3, 29, modeHi | modeLo);
     }
 }
+

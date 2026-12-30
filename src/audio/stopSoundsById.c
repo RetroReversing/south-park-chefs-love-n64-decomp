@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Partial candidate from function #1486058686898 in project #346; rechecked locally. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -123,3 +123,5 @@ typedef struct {
         func_8012E7AC(&D_800D4CB0);
     return stoppedCount;
 }
+
+

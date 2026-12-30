@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern char gGameFlags[];
 
 /* Returns 1 if flag (ids start at 0x150) is set in its word of gGameFlags, else 0. */

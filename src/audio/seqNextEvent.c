@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801194FC in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #85899348204 in project #20; rechecked locally. */
 s32 __readVarLen(void *, u32);
@@ -37,3 +37,4 @@ void seqReadEvent(void *, u32, void *);
   }
   *((s32 *) (arg0 + 0x14)) = 1;
 }
+

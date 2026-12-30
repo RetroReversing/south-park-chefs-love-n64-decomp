@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80035778 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alAuxBusPull in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to auxBusProcess in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -4216,3 +4216,4 @@ s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
     return cursor;
 }
+

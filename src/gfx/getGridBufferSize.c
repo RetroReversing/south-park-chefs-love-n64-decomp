@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825186.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 extern s32 screenGrid[];
 
 /* Returns the grid buffer width and height stored in screenGrid. */

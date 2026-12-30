@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Partial candidate from function #85899348217 in project #20; rechecked locally. */
 void __CSPRepostEvent();
 void alLink();
@@ -45,3 +45,4 @@ void seqSetTempo(void *, f32);
     }
   }
 }
+

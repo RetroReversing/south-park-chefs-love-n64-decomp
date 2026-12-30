@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8014565C in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010BCD4 in NFL QBC '99 (matched), with its names changed by decompdecomp */
 /* identical to func_80119F74 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ typedef struct Stream {
     }
     return result;
 }
+

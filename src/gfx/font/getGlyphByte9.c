@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8020308C in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -30,3 +30,4 @@ __repair_literal = 8;
     fontTable = gFontTable[0];
     return M2C_FIELD(((((fontIndex * 295) << 2)) + fontTable + ((charCode & 0xFF) * __repair_literal)), s8 *, 9);
 }
+

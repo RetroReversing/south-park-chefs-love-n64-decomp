@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* adapted from similar verified C in func_80100C34 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8010C6BC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -134,3 +134,4 @@ static __inline__ void func_8010867C_inline(Node_8010D5EC *arg0) {
     arg0 = func_80108800_inline(arg0);
     func_8010867C_inline(arg0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef struct { char pad0[0x2]; s16 m2; } Rec_arg0;
 typedef struct { f32 m0; f32 m4; f32 m8; } Rec_arg2;
@@ -54,3 +54,4 @@ extern u8 swayVoiceTemplates[];
     semaphorePost(swayVoiceTemplates + 0x1B3C);
     return handle;
 }
+

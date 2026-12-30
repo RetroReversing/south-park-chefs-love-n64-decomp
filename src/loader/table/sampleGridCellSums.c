@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824213.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 w[11]; } Copy44;
 typedef struct {
     char pad0[0x14];
@@ -113,3 +113,4 @@ void sampleGridCellSums(u8 *srcData, void *dstData, u32 cellX, u32 cellY) {
     dst->m14 += rowSum;
     dst->m16 += colSum;
 }
+

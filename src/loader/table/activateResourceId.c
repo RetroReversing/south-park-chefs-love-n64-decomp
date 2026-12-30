@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824176.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct Node {
     u8 pad0[0xC];
     s16 id;
@@ -230,3 +230,4 @@ static inline void clearEntries(void) {
     }
     post(0xE08, 0, 0, 0);
 }
+

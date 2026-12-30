@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 copyChunk(s32, s32, s32);
 void * findPageEntry(u32);
 s32 func_8010B470(s32, s32);
@@ -70,3 +70,4 @@ s32 __repair_phase_var_a0_2;
         func_8010B470(*(u16 *) (entry + 4) << 0xC, byteLen);
     }
 }
+

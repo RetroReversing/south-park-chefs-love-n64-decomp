@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80017330 in MORTAL KOMBAT 4 (matched), with its names changed by decompdecomp */
 /* identical to func_80086820 in O.D.T (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001C430 in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -84,3 +84,4 @@ extern M2C_UNK D_A0000000;
     *data = *(s32 *)(devAddr | 0xA0000000);
     return 0;
 }
+

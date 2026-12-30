@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800169E4 in LEGORacers (matched), with its names changed by decompdecomp */
 /* identical to func_8005E464 in PAPERBOY (matched), with its names changed by decompdecomp */
 /* identical to __osPiGetAccess in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void piGetAccess(void) {
     }
     piQueueReceive(&piAccessQueue, &reply, 1);
 }
+

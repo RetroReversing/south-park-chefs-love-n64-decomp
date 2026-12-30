@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801492D0 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802B33B0 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* identical to func_8011A580 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ typedef struct Synth { char pad[0x1C]; s32 paramSamples; } Synth;
         }
     }
 }
+

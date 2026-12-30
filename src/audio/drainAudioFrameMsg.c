@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800D8750 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80072FB4 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80073514 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ M2C_UNK audioPeekFrameMsg();                            /* extern */
 /* Takes one pending frame message from the audio thread queue and drops it. */ void drainAudioFrameMsg(void) {
     audioPeekFrameMsg();
 }
+

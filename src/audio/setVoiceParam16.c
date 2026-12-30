@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Stores a 16-bit value at offset 0x16 of a voice. The driver argument is not used here. */ void setVoiceParam16(s32 driver, void *voice, s16 value) {
     M2C_FIELD(voice, s16 *, 0x16) = value;
 }
+

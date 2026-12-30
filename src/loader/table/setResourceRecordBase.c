@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8007543C in NBA LIVE 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,3 +24,4 @@ extern void *gResourceTable;
 /* Stores base at +0x14 of the global resource table. That is the field recordAddress reads as the record array base. Guess from the field use. */ void setResourceRecordBase(s32 base) {
     M2C_FIELD(gResourceTable, s32 *, 0x14) = base;
 }
+

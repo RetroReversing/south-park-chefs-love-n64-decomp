@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /**
  * memory move with overlap handling
  */
@@ -58,3 +58,4 @@ u32 memmoveBytes(u8 *dst, u8 *src, s32 n) {
     }
     return (u32) dst;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 static inline f64 helper(f64 arg0, s32 *arg1) {
     union {
         f64 d;
@@ -44,3 +44,4 @@ static inline f64 helper(f64 arg0, s32 *arg1) {
     y = y + y * ((z * num) / den);
     return (((f64) e * *(f64 *)0x13A128) + y) + ((f64) e * *(f64 *)0x13A130);
 }
+

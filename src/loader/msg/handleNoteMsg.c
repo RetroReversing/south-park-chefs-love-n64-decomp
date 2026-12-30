@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824158.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 (*hook)();
     char pad4[0xD74];
@@ -55,3 +55,4 @@ static inline void playNote(s32 layer, s32 key, NoteMsg *msg, s16 note, s8 on) {
 
     playNote(layer, key, msg, note, msg->state == 1);
 }
+

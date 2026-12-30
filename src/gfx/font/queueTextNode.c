@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824071.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 x0; s32 x1; s32 y0; s32 y1; } Rect;
 typedef struct { s32 color; f32 x; f32 y; f32 w; f32 h; u16 key; } Letter;
 typedef struct { Rect box; Letter *list; s32 count; } Text;

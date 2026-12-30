@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80202C50 in Jeremy McGrath Super (100% similar) by autopilot */
 typedef struct {
     s32 field0;
@@ -56,3 +56,4 @@ void relocateOverlayNodes(s32, s32, s32);
     }
     overlayRefCounts[index]++;
 }
+

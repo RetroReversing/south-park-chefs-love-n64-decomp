@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825235.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike initSoundPlayer (94% similar) by autopilot; 350 with the settings that one is built with: sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 */
 /* adapted from similar verified C in func_8011A280 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
@@ -115,3 +115,4 @@ typedef struct {
     (((Rec_func_8011A280_arg0 *) player)->m4) = player;
     alSynAddPlayer(synthDrvr, player);
 }
+

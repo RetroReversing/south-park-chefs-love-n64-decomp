@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80008184 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -32,3 +32,4 @@ extern M2C_UNK D_0012E15C;
     *outState = &dmaBufState;
     return &D_0012E15C;
 }
+

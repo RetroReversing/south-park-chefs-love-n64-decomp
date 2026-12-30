@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern u8 blockTemplate[];
 extern u8 romDmaQueues[];
 extern s32 D_800C4C68;

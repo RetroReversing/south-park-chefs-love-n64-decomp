@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824799.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 pad0;          /* 0x00 */
     s32 type;          /* 0x04: 2 = controller pak */
@@ -62,3 +62,4 @@ void updateSaveSlots(void) {
         }
     }
 }
+

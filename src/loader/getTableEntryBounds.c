@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801402B4 in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #73014445140 in project #17; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -23,3 +23,4 @@ typedef s32 M2C_UNK32;
     *length = M2C_FIELD(entry, s32 *, 4) - M2C_FIELD(entry, s32 *, 0);
     return M2C_FIELD(entry, s32 *, 0);
 }
+

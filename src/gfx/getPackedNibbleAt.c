@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801322C4 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80106D08 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 extern s32 gPackedNibbleIndex;

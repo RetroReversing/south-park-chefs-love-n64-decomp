@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824780.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Fills table[0..n-1] with the bit-reversed permutation of the indices used by
    the FFT: each index i is swapped with its bit-reversed partner, walking the
    odd values up to 2n. */

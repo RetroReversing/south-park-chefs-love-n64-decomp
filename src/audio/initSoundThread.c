@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 void initMesgQueue();
 void entryQueueInit();
@@ -47,3 +47,4 @@ extern char soundThreadStack[];
     osCreateThread(soundThread, 5, D_11F94C, 0, soundThreadStack + 0xC10, 0xB);
     osStartThread(soundThread);
 }
+

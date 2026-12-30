@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8029AFFC in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8011131C in Shadowman (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alEnvmixerNew in PENNY RACERS (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ extern s32 D_00119CB4;
     (*(s32 *)((char *)(synth) + 0x40)) = 0;
     (*(s32 *)((char *)(synth) + 0x44)) = 0;
 }
+

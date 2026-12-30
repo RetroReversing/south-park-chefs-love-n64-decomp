@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824801.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 unk00; s32 slot; char pad08[0x1C]; s32 result; } SaveRequest;
 typedef struct { char pad0[8]; char data[0x80]; s32 status; char pad8C[4]; char *buf; } SaveSlot;
 extern s32 D_800C4234;

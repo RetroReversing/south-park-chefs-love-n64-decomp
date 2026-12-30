@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 fastSin(f32 arg0);
 extern s16 sinTable;
 
@@ -22,3 +22,4 @@ void initSinTable(void) {
         out += 2;
     } while (i < 0x1000);
 }
+

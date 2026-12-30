@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824782.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern u16 frameBandEnds[];
 extern u16 D_800C09E6;
 extern f32 frameBandScales[];

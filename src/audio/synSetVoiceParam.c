@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80149388 in Re-Volt (matched), with its names changed by decompdecomp */
 /* identical to func_802B31D0 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* identical to func_8011A640 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void *__allocParam(void);
         }
     }
 }
+

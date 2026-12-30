@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824783.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* Copies 128 float pairs into dst: the first float of each pair straight across, the second taken from src's table read backwards. */ void copyFloatPairTable(s32 dst, s32 src) {
     s16 i;
 
@@ -10,3 +10,4 @@
         i = (u16) i + 1;
     }
 }
+

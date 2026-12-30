@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct Node { char pad0[0xA]; u8 id; } Node;
 typedef struct { s16 done; char pad2[6]; s32 m8; char padC[4]; Node *node; void **m14; } Task;
 typedef struct { char pad0[0x18]; u32 time; char pad1C[0x10]; char queue[0x1294]; char list[4]; } Mgr;
@@ -36,3 +36,4 @@ extern char D_800D2830[];
         func_8010CD80(blockTemplate.queue, request, 1);
     }
 }
+

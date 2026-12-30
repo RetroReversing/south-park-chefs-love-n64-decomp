@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80144C00 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802B1A44 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* identical to func_80118D98 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -58,3 +58,5 @@ s32 setVoiceParam16(s32, void *, s32);
   __repair_frame.f14 = voice;
   alEvtqPostEvent(synth + 0x48, &__repair_frame, delay);
 }
+
+

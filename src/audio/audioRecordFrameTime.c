@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011ACB0 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80110D88 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 f64 getTimeSeconds(void);
@@ -19,3 +19,4 @@ extern s32 frameTimeIndex;
     frameTimeIndex = (index + 1) & 7;
     frameTimeSamples[index] = now - last;
 }
+

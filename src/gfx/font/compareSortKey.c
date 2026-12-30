@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Three-way style comparator: returns left->key minus right->key, where key is the u16 at +0x14 of each entry. Guess: used for sorting; no callers checked. */ s32 compareSortKey(void *left, void *right) {
     return M2C_FIELD(left, u16 *, 0x14) - M2C_FIELD(right, u16 *, 0x14);
 }
+

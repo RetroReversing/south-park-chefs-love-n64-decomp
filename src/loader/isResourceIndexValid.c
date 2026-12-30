@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800B7BC8 in WWF: Attitude (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8020331C in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 extern s16 gResourceCount;
@@ -14,3 +14,4 @@ extern s16 gResourceCount;
 ret0:
     return 0;
 }
+

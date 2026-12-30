@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8012C760 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct { s32 w[5]; } Words5;
 extern char entryRing[];
@@ -48,3 +48,4 @@ void enqueueEventSorted(Words5 *entry) {
         queueUnlock(entryLock);
     }
 }
+

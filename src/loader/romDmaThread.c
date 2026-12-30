@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 void initMesgQueue();
 s32 queueDmaRequest();
@@ -49,3 +49,4 @@ loop_1:
     osSendMesg(replyQueue, reply, 1);
     goto loop_1;
 }
+

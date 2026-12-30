@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801255DC in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80117DFC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad0[4]; void *next; } List;

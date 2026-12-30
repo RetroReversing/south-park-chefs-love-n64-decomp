@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void initMesgQueue(void *arg0, s32 arg1, s32 arg2);
 s32 osSendMesg(s32 *arg0, s32 *arg1, s32 arg2);
 s32 osRecvMesg(void *arg0, void *arg1, s32 arg2);
@@ -24,3 +24,4 @@ s32 soundRequestAndWait(s32 requestId, s32 payload, s32 extra) {
     osRecvMesg(reply[0], &recvDest, 1);
     return reply[1][1];
 }
+

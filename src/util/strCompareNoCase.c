@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802A0334 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80426FFC_code_80401B30 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80268754 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ loop_1:
     }
     return c1 - c2;
 }
+

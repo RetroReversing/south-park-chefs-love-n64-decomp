@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x118];
     s32 x0;
@@ -52,3 +52,4 @@ static inline void getScale(Cam *c, f32 *sx, f32 *sy) {
     *outRight = c->right;
     *outBottom = c->bottom;
 }
+

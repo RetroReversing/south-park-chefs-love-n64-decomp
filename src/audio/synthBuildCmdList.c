@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct Filt {
     struct Filt *src;
     void *(*handler)(struct Filt *, s16 *, s32, s32, void *);
@@ -74,3 +74,4 @@ Cmd *synthBuildCmdList(Cmd *cmdList, s32 *cmdLenOut, s16 *outBuf, s32 sampleCoun
     }
     return cmdEnd;
 }
+

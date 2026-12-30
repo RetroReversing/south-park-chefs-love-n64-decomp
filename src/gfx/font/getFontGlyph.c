@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 offset;
     s8 unk4;
@@ -170,3 +170,4 @@ void *getFontGlyph(u8 glyphIndex, s32 fontIndex, s32 paletteIndex) {
     slot->flags |= 1;
     return slot->pixels;
 }
+

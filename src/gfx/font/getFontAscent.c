@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824140.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ extern s32 gFontTable;
 /* Returns the 16-bit value at offset 0xC of the font's glyph table, which is pointed to from the font record in gFontTable. */ s16 getFontAscent(s32 fontIndex) {
     return M2C_FIELD(M2C_FIELD(((fontIndex * 0x49C) + gFontTable), M2C_UNK **, 0x48C), s16 *, 0xC);
 }
+

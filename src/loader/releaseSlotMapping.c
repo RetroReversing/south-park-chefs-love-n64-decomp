@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern void osUnmapTLB(s32);
 s32 func_80125EBC(s32, s32, s32, s32, s32);
 s32 func_801394B8(s32, s32, s32, s32, s32, s32);
@@ -46,3 +46,4 @@ extern char romPageBase[];
     }
     slot[0xB] = 0xFF;
 }
+

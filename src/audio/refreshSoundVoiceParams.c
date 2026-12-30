@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void sndVoiceSetEntryIndex(void *, s16);
 s32 alSndpSetPitch(void *, s32);
 s32 alSndpSetFXMix(void *, s32);
@@ -34,3 +34,4 @@ s32 refreshSoundVoiceParams(s32 soundId) {
     }
     return 0;
 }
+

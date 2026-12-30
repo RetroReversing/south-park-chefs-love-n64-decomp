@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -68,3 +68,4 @@ void spriteStep(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(&spriteZ, f32 *, 8) < M2C_FIELD(&spriteZ, f32 *, 0)) { M2C_FIELD(&spriteZ, f32 *, 8) = M2C_FIELD(&spriteZ, f32 *, 0); }
     gSPDisplayList(gfxDlCursor++, dlWord);
 }
+

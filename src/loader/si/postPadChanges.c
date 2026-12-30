@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } Pad;
 typedef struct { s16 type; s16 port; s16 kind; s16 id; s32 time; s16 value; s16 x; s16 y; s16 z; } Event;
 void enqueueEventSorted();
@@ -40,3 +40,4 @@ void postPadChanges(s32 port, Pad *prev, Pad *cur) {
         *prev = *cur;
     }
 }
+

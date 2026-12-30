@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825149.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns bit number bit of the u16 flag word at +0x10 of entry index, a 0x3C-byte entry in owner's table at +0x30. */ s32 getEntryFlagBit(void *owner, s32 bit, s32 index) {
     return ((s32) M2C_FIELD(((index * 0x3C) + M2C_FIELD(owner, s32 *, 0x30)), u16 *, 0x10) >> bit) & 1;
 }
+

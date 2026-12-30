@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824522.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 extern s32 randSeed;
 
 /* Advances the shared LCG seed and returns a float in [min, max) built from the seed's upper 15 bits. */ f32 randRangeFloat(f32 min, f32 max) {

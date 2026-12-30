@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to emitSampleLoadCmds in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 /* fitted from the matched look-alike alRaw16Pull in V-RALLY-PAL (89% similar) by autopilot */
 /* identical to buildLoadFilterCmds in V-RALLY (matched), with its names changed by decompdecomp */
@@ -8026,3 +8026,4 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
     }
     return cmd;
 }
+

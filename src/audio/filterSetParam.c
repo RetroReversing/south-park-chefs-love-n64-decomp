@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Sets one parameter on an audio filter: stores the value, or starts the state change for paramID 4 and 9, and forwards other IDs to the first attached source. */
 s32 filterSetParam(char *filter, s32 paramID, s32 *param) {
  char *temp_v1=filter; s32 *temp_a0; s32 *temp_v0; s32 (*var_v0)(s32*,s32);

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824746.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef union { struct { u32 w0; u32 w1; } words; long long int force_structure_alignment; } Cmd;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define aSetBuffer(pkt, f, i, o, c) { Cmd *_a = (Cmd *)pkt; _a->words.w0 = (_SHIFTL(8, 24, 8) | _SHIFTL((f), 16, 8) | _SHIFTL((i), 0, 16)); _a->words.w1 = _SHIFTL((o), 16, 16) | _SHIFTL((c), 0, 16); }

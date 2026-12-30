@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801242F8 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80106F38 in Shadowman (matched), with its names changed by decompdecomp */
 s32 osSendMesg(s32, s32, s32);
@@ -52,3 +52,4 @@ extern s32 pageEntryList[];
     memsetBytes(*(void **)(table + 0x10), 0xFF, tableBytes);
     osSendMesg(*(s32 *)((s8 *)request + 0xC), freeSpan << 12, 1);
 }
+

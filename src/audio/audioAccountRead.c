@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* A running level with its lowest and highest values seen so far. */
 typedef struct {
     f32 value;
@@ -52,3 +52,4 @@ f32 __repair_v_1;
     }
     return old;
 }
+

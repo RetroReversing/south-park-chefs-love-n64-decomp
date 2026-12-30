@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824787.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* Rounds a float half away from zero and clamps it to the s16 range. The ROM constants are
    0.5 (rounding offset), 32767 and -32768 (the clamp limits). */
 s16 roundClampToS16(f32 value) {
@@ -21,3 +21,4 @@ s16 roundClampToS16(f32 value) {
     }
     return result;
 }
+

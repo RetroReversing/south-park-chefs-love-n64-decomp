@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 osSetIntMask(s32);
 
 /* Unlinks entry from the list at listHead with interrupts masked, and clears entry's first word once it is removed */ void sndpRemoveFromList(s32 **listHead, s32 *entry) {

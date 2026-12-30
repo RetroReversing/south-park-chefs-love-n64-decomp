@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1024" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_bd25e2d5a9153c1ca544.h"
+#line 1 "func.c"
 /* identical to func_800995BC in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800848BC in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800017EC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */

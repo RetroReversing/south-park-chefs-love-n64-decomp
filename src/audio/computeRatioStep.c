@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 w[4]; } words4;
 f64 scaleByPow2(f64 base, s32 exponent);
 f64 normalizeRatio(f64 value, s32 *exponentOut);
@@ -74,3 +74,4 @@ s16 computeRatioStep(f64 base, f64 target, s32 steps, u16 *fracOut) {
     *fracOut = (u16) (s32) (fracPart * *(f64 *) 0x13B060);
     return (s16) intPart;
 }
+

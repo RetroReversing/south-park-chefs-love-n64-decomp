@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void mtxIdentity(void *);
 s32 audioAccountBytes(s32);
 void guMtxF2L(void *, s32);
@@ -21,3 +21,4 @@ void setDisplayMatrix(void *matrix) {
     guMtxF2L(src, bufOffset);
     gRawWords(gfxDlCursor++, 0xDA380003, bufOffset);
 }
+

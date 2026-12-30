@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns 1 when the word at +4 equals the word at +8 (head == tail, so the queue is empty). Guess: no callers found. */ s32 queueIsEmpty(void *queue) {
     return M2C_FIELD(queue, s32 *, 8) == M2C_FIELD(queue, s32 *, 4);
 }
+

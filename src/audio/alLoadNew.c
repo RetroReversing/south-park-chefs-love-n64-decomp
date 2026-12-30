@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to alLoadNew in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801110E4 in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alLoadNew in PENNY RACERS (matched), with its names changed by decompdecomp */

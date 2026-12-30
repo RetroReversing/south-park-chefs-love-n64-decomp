@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 D_80212000(void *arg0, u16 arg1, s32 arg2, void *arg3, void *arg4);
 
 /* A save slot check request: f04 is the slot, f2C the block within the slot, f24 receives the status. */
@@ -48,3 +48,4 @@ void checkSaveSlot(SaveSlotRequest *request) {
         ((SaveSlot *)((char *)saveSlots + req->f04 * 0x94))->f88 = -1;
     }
 }
+

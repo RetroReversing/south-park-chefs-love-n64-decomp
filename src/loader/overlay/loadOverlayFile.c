@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 offset; s32 flags; s16 bits; s16 width; s16 height; s16 colors; s16 m10; s16 m12; s32 dataOffset; s32 paletteOffset; } Rec28;
 typedef struct { s32 m0; s16 refs; s16 m6; } Ref8;
 typedef struct { s32 image[8]; } Image32;

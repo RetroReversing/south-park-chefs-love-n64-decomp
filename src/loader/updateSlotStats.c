@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -50,3 +50,4 @@ void updateSlotStats(void) {
         M2C_FIELD(base, s32 *, 0x24) = (s32) M2C_FIELD(p, s32 *, 0xC);
     }
 }
+

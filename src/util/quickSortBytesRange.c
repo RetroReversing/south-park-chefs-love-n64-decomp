@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef int (*Compare)(char *, char *);
 extern int gSortElemSize;
 extern int gSortStride4;
@@ -78,3 +78,4 @@ void quickSortBytesRange(char *base, char *max) {
         }
     } while (lo >= gSortStride4);
 }
+

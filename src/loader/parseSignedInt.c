@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801025A8 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010EA50 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* Parses a decimal integer from str: skips leading spaces, takes an optional '-' or '+' sign, then reads digits until a non-digit. */

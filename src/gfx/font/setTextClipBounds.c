@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80209AF0 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -41,3 +41,4 @@ extern Rec_func_80209AF0_D_8006EF78 textDefaultClip;
     textDefaultClip.m4 = (width - 1);
     textDefaultClip.mC = (height - 1);
 }
+

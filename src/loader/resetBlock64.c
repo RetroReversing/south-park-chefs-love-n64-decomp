@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8002D000 in Ready to Rumble (matched), with its names changed by decompdecomp */
 /* identical to func_8011F678 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_8013A4DC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ typedef struct { s32 data[0x10]; } __repair_block40w;
 
     *(__repair_block40w *)(dest) = *(__repair_block40w *)(&blankBlock64);
 }
+

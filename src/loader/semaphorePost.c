@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825072.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,3 +36,4 @@ M2C_UNK osSendMesg(void *, M2C_UNK, M2C_UNK);    /* extern */
     __osRestoreInt(savedInt);
     osSendMesg((s8 *) sema + 4, 0, 1);
 }
+

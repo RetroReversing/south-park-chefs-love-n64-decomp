@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80297FF0 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #73014444973 in project #17; rechecked locally. */
 /* adapted from similar verified C in __voiceNeedsNoteKill in PENNY RACERS (matched), with its names changed by decompdecomp */
@@ -49,3 +49,5 @@ void alLink(Voice *node, Voice **list);
 
   return ok;
 }
+
+

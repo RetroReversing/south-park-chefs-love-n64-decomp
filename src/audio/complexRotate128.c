@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 re; f32 im; } Complex;
 
 /* Multiplies 128 complex values in place by the unit phasors (cosTab[i] + i * sinTab[i]). */

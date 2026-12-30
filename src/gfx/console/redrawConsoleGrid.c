@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern u8 *gridBufs[];
 extern u8 *gridHalfBufs[];
 extern u8 *consoleScreenBuf;
@@ -72,3 +72,4 @@ void redrawConsoleGrid(void) {
     drawGridCells(curBuf, curCols, curRows, curCellW, curCellH, 0);
     drawGridCells(gridHalfBufs[gridParity], gridCols / 2, gridRows / 2, gridCellBaseWidth, gridCellBaseHeight, 1);
 }
+

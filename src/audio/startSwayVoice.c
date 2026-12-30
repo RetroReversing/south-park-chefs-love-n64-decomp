@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern void *unlinkListNode(void *);
 extern void listInsertAfterHead(void *, void *);
 extern void copyChunk(void *, void *, s32);
@@ -80,3 +80,4 @@ void startSwayVoice(s32 templateIndex, s32 arg1, f32 *arg2) {
     swayState.unk98C = -1;
     swayState.unk988 = -1;
 }
+

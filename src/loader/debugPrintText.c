@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern u8 debugPrintBuf[];
 extern u8 debugNewline[];
 s32 debugFormatText(u8 *, u8 *, void *);
@@ -38,3 +38,4 @@ void debugWriteBytes(u8 *, s32, s32, s32);
     }
     return written;
 }
+

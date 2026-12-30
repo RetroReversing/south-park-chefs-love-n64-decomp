@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern f32 atan2Approx(f32, f32);
 extern f32 sdkSqrtf(f32);
 extern f32 sqrtf(f32);
@@ -74,3 +74,4 @@ f32 __repair_temp_fv0_1;
     *(f32 *)((char *)angles + 0x4) = secondAngle;
     *(f32 *)((char *)angles + 0x8) = thirdAngle;
 }
+

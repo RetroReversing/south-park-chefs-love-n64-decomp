@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80101A38 in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80137C84 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 /* identical to func_8010D580 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ typedef s32 M2C_UNK32;
     *M2C_FIELD(node, void ***, 4) = node;
     M2C_FIELD(M2C_FIELD(node, void **, 0), void **, 4) = node;
 }
+

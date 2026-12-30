@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 
 typedef struct {
@@ -109,3 +109,4 @@ s32 playSwaySound(Actor *actor, s32 unused, f32 pitch, s32 wobbleKey, s32 trackK
     semaphorePost((s32 *)(swayVoiceTemplates + 0x1B3C));
     return soundId;
 }
+

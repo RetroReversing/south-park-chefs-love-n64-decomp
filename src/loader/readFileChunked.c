@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to readFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 extern s32 fileIoMode;
 extern u8 ddMsgQueue[];

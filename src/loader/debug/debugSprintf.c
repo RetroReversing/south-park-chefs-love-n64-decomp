@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80102AE4 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8013A3FC in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 /* identical to func_8010F014 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -12,3 +12,4 @@ extern u32 debugLastLength;
     __repair_ap = (char *) __builtin_next_arg(fmt);
     (*(s32 *)&debugLastLength) = debugFormatText(buf, fmt, __repair_ap);
 }
+

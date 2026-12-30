@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80030ED0 in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */
 /* identical to func_80007528 in NUCLEARSTRIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800847B4 in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
@@ -59,3 +59,4 @@
     }
     return cursor - str;
 }
+

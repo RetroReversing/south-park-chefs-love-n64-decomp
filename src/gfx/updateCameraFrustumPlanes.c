@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824652.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3k;
 
 typedef struct {
@@ -91,3 +91,4 @@ extern const f32 D_13AE18, D_13AE1C, D_13AE20;
     *d2 = cam->dist[2];
     *d3 = cam->dist[3];
 }
+

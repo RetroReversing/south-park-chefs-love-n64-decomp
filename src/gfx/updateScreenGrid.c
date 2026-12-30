@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s32 osTvType;
 extern u8 D_800C5160[];
 typedef struct { s16 key; s16 pad2; s8 v[6]; } Rec;
@@ -89,3 +89,4 @@ extern Vtx16 D_800D61D0;
     D_800D61D0.mC = 0;
     D_800D61D0.mE = 0;
 }
+

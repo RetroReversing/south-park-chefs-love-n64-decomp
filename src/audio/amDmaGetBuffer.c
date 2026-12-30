@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct AMDMABuffer {
     struct AMDMABuffer *next;
     struct AMDMABuffer *prev;
@@ -82,3 +82,4 @@ extern AMIOMsg D_800D55D8[];
 
     return (s32)osVirtualToPhysical(buf) + byteOffset;
 }
+

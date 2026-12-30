@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8010AFAC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct {
     f32 x;
@@ -27,3 +27,4 @@ f32 sqrtf(f32);
     v->y *= invLength;
     v->z *= invLength;
 }
+

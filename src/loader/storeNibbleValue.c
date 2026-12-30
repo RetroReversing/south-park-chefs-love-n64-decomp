@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011C9E8 in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BABC4 in WWF: Attitude (matched), with its names changed by decompdecomp */
 /* identical to func_801071DC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ void storeNibbleValue(void) {
         *byteEven = keptEven | newNibbleEven;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824683.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 void Vec3f_Sub(void *, void *, void *);
 void vecToYawPitch(void *, f32 *, f32 *);
 void mtxIdentity(void *);

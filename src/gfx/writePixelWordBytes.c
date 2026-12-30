@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824239.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s32 pixelWriteIndex;
 extern s32 pixelWriteValue;
 extern s32 pixelMask0;
@@ -49,3 +49,4 @@ extern void (*pixelFlushFn)(void);
     pixelWriteValue = bits16 | bits8 | bits0 | bits24 | unusedBits;
     pixelFlushFn();
 }
+

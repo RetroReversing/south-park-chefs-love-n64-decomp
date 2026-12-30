@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824694.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* identical to func_80126020 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #747324310390 in project #174; rechecked locally. */
 typedef s32 M2C_UNK;
@@ -55,3 +55,4 @@ typedef struct {
     }
     return swayId;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f64 getTimeSeconds(void);
 extern f64 audioLastFrameTime;
 extern f64 audioStartTime;
@@ -16,3 +16,4 @@ extern s32 frameTimeIndex;
     frameTimeIndex = 0;
     audioStartTime = getTimeSeconds();
 }
+

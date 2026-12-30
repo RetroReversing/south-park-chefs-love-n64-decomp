@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824641.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 void * getDebugViewport(void);
 void screenPointToCell(s32, s32, s32 *, s32 *);
 s32 debugFormatArgs(s32, s32 *);
@@ -37,3 +37,4 @@ extern s32 gridHalfResValid;
     sp20[1] = ((s32) sp10[1] - gridOriginY) / cellHeight;
     drawGridString(debugFormatArgs(arg1, (s32 *)varArgs), sp20[0], sp20[1]);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824775.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 typedef struct { u16 x, y; } ElemPair;
 typedef struct { u8 pad0[0xA0]; ElemPair elems[64]; s32 n; } ElemList;
 

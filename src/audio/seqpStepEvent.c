@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80143F20 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80030D4C in PENNY RACERS (matched), with its names changed by decompdecomp */
 extern char seqpAssertInfo[];
@@ -37,3 +37,4 @@ void debugAssertNoOp(char *a0, char *a1, s32 a2);
         }
     }
 }
+

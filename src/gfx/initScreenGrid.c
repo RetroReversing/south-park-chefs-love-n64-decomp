@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -97,3 +97,4 @@ extern u8 D_124580[];
     setClipBox(0, 0, D_800C0550 - 1, D_800C0554 - 1);
     return 0;
 }
+

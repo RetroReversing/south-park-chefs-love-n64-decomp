@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801027D8 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80426E78_code_80401B30 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
 /* identical to func_8010ECD4 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@
     }
     return ~crc;
 }
+

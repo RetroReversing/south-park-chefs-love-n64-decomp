@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802097EC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct { s32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9; } ArgsT;
 
@@ -25,3 +25,4 @@ s32 calcNodeRect(void *, void *, void *, ArgsT *);
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define MIN(a,b) (((a) < (b)) ? (a) : (b))
@@ -79,3 +79,4 @@ extern s32 wrapModeFlags[];
         gDPLoadTextureBlock((*dl)++, im->texels, 0, 2, 0, 0, 2, 2, im->width, im->height, 0, CMS, CMT, masks, maskt, 0, 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s16 start; s16 end; } __attribute__((aligned(4))) Span;
 typedef union { s32 w; struct { s16 start; s16 end; } h; } Vert;
 typedef struct { u32 offset : 16; u32 scale : 16; } Scale;
@@ -114,3 +114,4 @@ void setScreenGridViMode(s32 x, s32 y, s32 w, s32 h) {
         screenGrid.mode.hSync = 0xC0C;
     }
 }
+

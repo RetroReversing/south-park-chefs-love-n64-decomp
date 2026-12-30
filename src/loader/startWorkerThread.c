@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825078.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 extern char D_800D5C48[];
 extern char D_12EA34[];
 void initMesgQueue(void *, s32, s32);
@@ -20,3 +20,4 @@ s32 memsetBytes();
     osCreateThread(thread, 0, D_12EA34, 0, base + 0x100, 0x5A);
     osStartThread(thread);
 }
+

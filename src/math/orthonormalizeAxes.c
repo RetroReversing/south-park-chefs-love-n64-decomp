@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824298.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { V3 v; f32 w; } Row;
 f32 sqrtf(f32);
@@ -67,3 +67,4 @@ void orthonormalizeAxes(Row *rows) {
     rows[2].v.y = zAxis.y;
     rows[2].v.z = zAxis.z;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8029880C in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -27,3 +27,4 @@ M2C_UNK seqpUpdateTempo(s32, f32, s32);               /* extern */
         seqpUpdateTempo(seqp, (f32) ((M2C_FIELD(event, u8 *, 0xB) << 0x10) | (M2C_FIELD(event, u8 *, 0xC) << 8) | M2C_FIELD(event, u8 *, 0xD)), seqp);
     }
 }
+

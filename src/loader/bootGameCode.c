@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to bootGameCode in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 void osAiSetFrequency(s32 arg0, void *arg1);
 void romCopyWords(u32 arg0, s32 *arg1, u32 arg2);
@@ -46,3 +46,4 @@ extern char D_F5BD20;
         ((void (*)(void))0x80000400)();
     }
 }
+

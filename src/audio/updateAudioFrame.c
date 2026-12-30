@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void musicUpdate(void);
 void updateSoundRequests(void);
 void setSwayParams(f32, f32, f32, f32, f32, f32, f32, f32);

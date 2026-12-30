@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824112.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct OvNode {
     s32 f00;
     struct OvNode *next;

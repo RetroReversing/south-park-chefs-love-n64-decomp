@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s16 id;
     s16 pad;
@@ -43,3 +43,4 @@ void handleResourceMsg(Msg *msg, s32 target) {
         }
     }
 }
+

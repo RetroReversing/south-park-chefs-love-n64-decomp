@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s32 pixelFormatTable[];
 
 /* Returns the index of the first pixelFormatTable row (13 words, 42 rows) whose words 1, 2, 5, 6, 7 and 8 match the query; returns 0 when no row matches. */
@@ -28,3 +28,4 @@ next:
     }
     return 0;
 }
+

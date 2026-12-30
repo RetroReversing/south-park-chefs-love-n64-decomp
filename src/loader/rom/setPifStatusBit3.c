@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824005.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ M2C_UNK spDmaWaitIdleStore(M2C_UNK, s32);                /* extern */
 /* Waits for the RSP DMA engine to go idle, then sets bit 0x08 in the PIF status byte at 0xBFC007FC. */ void setPifStatusBit3(void) {
     spDmaWaitIdleStore(0xBFC007FC, spDmaWaitAndRead(0xBFC007FC) | 8);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8013740C in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010B49C in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -35,3 +35,4 @@ typedef struct { s32 w[4]; } __repair_words4;
         dstPos += 0x10;
     } while ((s32)srcPos != (s32)srcEnd);
 }
+

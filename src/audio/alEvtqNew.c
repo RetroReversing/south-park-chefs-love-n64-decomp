@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802AFEF0 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNew in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNew in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ M2C_UNK alLink(s32, void *);                        /* extern */
         } while (i < eventCount);
     }
 }
+

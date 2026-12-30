@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern f32 curveTable[];
 
 /* Returns the curve value for arg0. Maps arg0 to a table position, (arg0 + 6000) / 60, then linearly interpolates between the two nearest entries of curveTable. */
@@ -21,3 +21,4 @@ f32 sampleCurve(f32 value) {
     }
     return *(f32 *)(((s16) index * 4) + (u32) curveTable);
 }
+

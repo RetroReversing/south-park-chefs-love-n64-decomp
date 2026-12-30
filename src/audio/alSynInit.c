@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824738.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -47,3 +47,4 @@ void alSynInit(void *synth, void *heap) {
     (((AlSynthInit *) synth)->unk2C) = 0;
     (((AlSynthInit *) synth)->scale) = *(f32 *)(f32 *)0x13AF94;
 }
+

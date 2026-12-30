@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 #define PI_STATUS_REG      (*(volatile u32 *)0xA4600010)
 #define PI_DOM1_LAT        (*(volatile u32 *)0xA4600014)
 #define PI_DOM1_PWD        (*(volatile u32 *)0xA460001C)

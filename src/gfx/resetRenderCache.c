@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825123.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 void setTemporaryView(s32);
 extern s32 renderCacheDirty;
 extern s32 curCombineMode;
@@ -33,3 +33,4 @@ void resetRenderCache(void) {
         D_800C4FF8 = 0;
     }
 }
+

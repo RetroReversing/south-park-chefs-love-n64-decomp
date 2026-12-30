@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { u8 pad_0[0x88]; s32 f88; u8 pad_8C[8]; } Entry94;
 extern Entry94 saveSlots[];
 extern u8 fileNameChars[];
@@ -69,3 +69,4 @@ loop2:
         saveSlots[slot->f04].f88 = -1;
     }
 }
+

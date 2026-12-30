@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern f64 ldexpDouble(f64, s32);
 
 /* exp(y) by argument reduction (k * ln2) and a rational approximation. */
@@ -60,3 +60,4 @@ f64 tanhApprox(f64 x) {
     }
     return result;
 }
+

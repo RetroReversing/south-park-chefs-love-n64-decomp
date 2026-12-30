@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80134DF8 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010A6FC in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* Splits a double into a mantissa in [0.5, 1) and a base-2 exponent stored in *exp; zero gives 0 with exponent 0. */ f64 frexp(f64 value, s32 *exp) {

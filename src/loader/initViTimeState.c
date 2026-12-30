@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80023528 in FIFA: RTWC 98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E114 in BEAST WARS US (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000B838 in NBA HANGTIME (local match library) (matched), with its names changed by decompdecomp */
@@ -11,3 +11,4 @@ extern s32 D_800CCB14;
     viTimeAccum = timeAccum;
     D_800CCB14 = timeExtra;
 }
+

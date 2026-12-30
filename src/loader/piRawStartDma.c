@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to osPiRawStartDma in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -48,3 +48,4 @@ extern s32 D_A4600000;
     *lengthReg = size - 1;
     return 0;
 }
+

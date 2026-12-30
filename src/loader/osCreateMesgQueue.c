@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80061740 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in Starshot (local match library) (matched), with its names changed by decompdecomp */
@@ -73,3 +73,4 @@ extern M2C_UNK D_80303E90;
     M2C_FIELD(mq, s32 *, 0x10) = msgCount;
     M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

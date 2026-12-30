@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80005120 in Re-Volt (matched), with its names changed by decompdecomp */
 /* identical to func_80122F30 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_8012D7B8 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ typedef struct {
     gfxTaskQueues.m278 = NULL;
     updateFrameStats(frame, &gfxTaskQueues);
 }
+

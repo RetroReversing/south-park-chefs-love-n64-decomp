@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern u8 pixelFormatTable[];
 
 /* One 0x34-byte pixel format: a bit mask and a signed shift for each channel
@@ -49,3 +49,4 @@ s32 packPixelFields(u32 pixel, s32 formatIndex)
   unusedBits = ~((((fmt->redMask) | (fmt->greenMask)) | (fmt->blueMask)) | (fmt->alphaMask));
   return (((red | green) | blue) | alpha) | unusedBits;
 }
+

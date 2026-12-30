@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8001CFE8 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800440A0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A6E34 in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ extern f32 m2c_fbits;
 /* Returns the dot product of two 3-float vectors stored as x, y, z at offsets 0, 4 and 8. */ f32 vec3Dot(void *vecA, void *vecB) {
     return (M2C_FIELD(vecA, f32 *, 0) * M2C_FIELD(vecB, f32 *, 0)) + (M2C_FIELD(vecA, f32 *, 4) * M2C_FIELD(vecB, f32 *, 4)) + (M2C_FIELD(vecA, f32 *, 8) * M2C_FIELD(vecB, f32 *, 8));
 }
+

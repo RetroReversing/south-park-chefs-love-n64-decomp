@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_803DC974_code_80386014 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80164F94 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80030784 in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */

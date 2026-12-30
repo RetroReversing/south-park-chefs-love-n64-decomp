@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 getDrawBuffer(void);
 void getDisplaySize(s32 *, s32 *);
 extern u8 fontBitmaps[];
@@ -78,3 +78,4 @@ void drawFontString(s32 x, s32 y, u8 *text, s32 doubleSize) {
         src++;
     }
 }
+

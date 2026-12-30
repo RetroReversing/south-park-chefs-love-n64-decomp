@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void initViTimeState(long long);
 u32 func_8010B170(void);
 u32 osCreateThread(u32 *, u32, u32 *, u32, u32 *, s32);
@@ -99,3 +99,5 @@ extern u32 D_801047A8;
     osCreateThread(&D_800D7468, 0, &D_00139BEC, 0, &D_800D6460, 0xA);
     osStartThread(&D_800D7468);
 }
+
+

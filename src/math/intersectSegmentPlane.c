@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Intersects the segment startPoint->endPoint with the plane; writes the hit point to outPoint. Near-parallel segments use a fixed t instead of dividing. */ void intersectSegmentPlane(void *outPoint, void *startPoint, void *endPoint, f32 planeNx, f32 planeNy, f32 planeNz, f32 planeD) {
     f32 dir[3];
     f32 dirX;

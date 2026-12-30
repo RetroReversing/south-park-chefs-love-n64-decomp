@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80141E2C in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80116AA4 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8028F89C_code_802892D8 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
@@ -52,3 +52,4 @@ extern f32 m2c_fbits;
     }
     if (rowIndex < 0x10) goto __repair_rows;
 }
+

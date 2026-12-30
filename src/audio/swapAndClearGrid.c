@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011B94C in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8011683C in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 s32 memsetBytes(s32, s32, s32);
@@ -17,3 +17,4 @@ extern s32 gridHalfResValid;
     memsetBytes(gridHalfBufs[gridBufIndex], 0, (((s32) gridCols / 2) + 1) * ((s32) gridRows / 2));
     gridHalfResValid = 0;
 }
+

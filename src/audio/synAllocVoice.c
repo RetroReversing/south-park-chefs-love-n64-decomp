@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801116A8 in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8010FE60 in Shadowman (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alSynAllocVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -8175,3 +8175,4 @@ s32 pickPoolVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
     return (pvoice != 0);
 }
+

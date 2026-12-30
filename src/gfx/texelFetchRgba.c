@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80131EA8 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80106640 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 extern s32 packedRecordValue;
@@ -63,3 +63,4 @@ extern Unk800614AC *D_800C614C;
     }
     return (alpha << 0x18) | (red << 0x10) | (green << 8) | blue;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct Slot
 {
   char pad[0x1C];
@@ -48,3 +48,4 @@ typedef struct Slot
   no_slot:
   return -1;
 }
+

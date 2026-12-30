@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void setHeapTables(s32, s32, s32, s32, s32, s32, s32);
 extern int initFileSystem(void);
 extern int D_12EB00;
@@ -27,3 +27,4 @@ void initHeapsOnce(void) {
         setHeapTables((s32) &D_12EB00, (s32) &D_12F274, (s32) &D_12ED30, (s32) &D_12F2FC, (s32) &D_12F304, (s32) &D_12F368, (s32) &D_12F374);
     }
 }
+

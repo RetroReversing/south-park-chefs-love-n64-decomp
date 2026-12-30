@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802B0240 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80291270_code_8024E5F0 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800EF840 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
@@ -39,3 +39,4 @@ typedef s32 M2C_UNK32;
         } while (i < count);
     }
 }
+

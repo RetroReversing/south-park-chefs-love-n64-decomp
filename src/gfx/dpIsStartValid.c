@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8005E340 in PAPERBOY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B070 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076000 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ typedef s32 M2C_UNK32;
     startValid = status & 0x100;
     return startValid != 0;
 }
+

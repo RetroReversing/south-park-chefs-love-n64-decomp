@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802B17B8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800062F8 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802982A8 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ typedef s32 M2C_UNK32;
     }
     return 0x3E8;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80121368 in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80119480 in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { struct { u32 w0, w1; } words; } Acmd;
@@ -108,3 +108,4 @@ Acmd *adpcmLoadFilterPull(void *filter, s16 *outPos, s32 outCount, s32 sampleOff
     }
     return cmd;
 }
+

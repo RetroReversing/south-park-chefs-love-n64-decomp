@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824789.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s16 packedBitsLeft;
 extern s16 sHuffBits;
 extern s16 sHuffBitCount;
@@ -31,3 +31,4 @@ u32 readSoundStreamHeader(s32 *data, u32 rate, s32 *outSize) {
     *outSize = D_800CDAF0;
     return (u64)((s64)availableBuffers * 0xF424000) / rate;
 }
+

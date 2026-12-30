@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824648.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 extern s32 gridCellBaseWidth;
 extern s32 gridCellBaseHeight;
 extern s32 gridOriginX;

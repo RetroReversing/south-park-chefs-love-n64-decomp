@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825232.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8011A280 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -110,3 +110,4 @@ typedef struct {
     (((Rec_func_8011A280_arg0 *) player)->m4) = player;
     alSynAddPlayer(synthDrvr, player);
 }
+

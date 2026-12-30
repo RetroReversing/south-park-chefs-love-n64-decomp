@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 offset;
     s32 flags;
@@ -145,3 +145,4 @@ other:
         return textureEntries[index].offset;
     } while (0);
 }
+

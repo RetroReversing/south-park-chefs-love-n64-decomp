@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Fills size bytes at dst with value, writing whole words in the aligned middle. Returns dst. Same code as memFill. */
 u32 memsetBytes(u32 dst, u8 value, s32 size) {
     u32 base;

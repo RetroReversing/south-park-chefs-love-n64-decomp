@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to readRomByte in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_802A6E3C in Armorines Project S. (matched), with its names changed by decompdecomp */
 /* identical to func_800B60E0 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ u32 readRomWord(s32);                             /* extern */
     shift = (~romAddr & 3) * 8;
     return (readRomWord(romAddr & ~3) >> shift) & 0xFF;
 }
+

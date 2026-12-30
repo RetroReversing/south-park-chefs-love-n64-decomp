@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80148D08 in Re-Volt (matched), with its names changed by decompdecomp */
 /* identical to func_802B63B0 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* identical to osSetEventMesg in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ block_5:
         return 0;
     }
 }
+

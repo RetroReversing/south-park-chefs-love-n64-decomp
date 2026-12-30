@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8012C314 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80134A40 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 extern s32 vertexBatchMode;
@@ -23,3 +23,5 @@ s32 getActiveSlotValue(void);
         vertexBatchMode = mode;
     }
 }
+
+

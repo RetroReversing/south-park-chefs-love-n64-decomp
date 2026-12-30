@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80000DB0 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801243D8 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_801159D8 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern s32 osSendMesg();
     }
     osSendMesg(msg[2], entry, 1);
 }
+

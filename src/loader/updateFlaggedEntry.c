@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80208C38 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct { s32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9; } Args10;
 typedef struct { s32 a, b, c, d; } Copy4;
@@ -37,3 +37,4 @@ s32 drawSceneNode(void *, Args10);
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824798.h"
-
+#include "decompdecomp_sync_168d3a849caddfa939ce.h"
+#line 1 "func.c"
 void enqueueEventSorted(EventEntry *ev);
 void updateSaveSlotState(s32 slot);
 extern s32 D_800C4238;

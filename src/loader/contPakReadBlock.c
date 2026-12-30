@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8012BEF0_code_8011945C in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80092200_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047E00 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ void *memcpy(void *, const void *, u32);
   releasePiLock();
   return result;
 }
+

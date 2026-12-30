@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Partial candidate from function #85899348230 in project #20; rechecked locally. */
 /* adapted from similar verified C in alEvtqNextEvent in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 osSetIntMask(s32);
@@ -26,3 +26,4 @@ s32 copyBytes(void *, s16 *, s32);
     osSetIntMask(savedMask);
     return result;
 }
+

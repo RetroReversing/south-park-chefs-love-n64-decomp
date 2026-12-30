@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9;
 } Args10_80205FEC;
@@ -36,3 +36,4 @@ s32 dispatchToResourceHandler(void *msg, Args10_80205FEC args) {
     }
     return 0;
 }
+

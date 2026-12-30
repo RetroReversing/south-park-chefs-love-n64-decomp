@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824070.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 x0; s32 x1; s32 y0; s32 y1; } Rect;
 typedef struct { Rect box; void *list; s32 count; } Text;
 typedef struct { u8 r, g, b, a; } Rgba;
@@ -78,3 +78,4 @@ void drawTintedGlyph(Node *glyphNode, Vec3 pos, s32 arg4, s32 arg5, Rgba tint) {
         setClipBox(savedClip.x0, savedClip.y0, savedClip.x1, savedClip.y1);
     }
 }
+

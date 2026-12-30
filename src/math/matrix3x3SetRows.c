@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8029F00C in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020460 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -27,3 +27,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(matrix, f32 *, 0x24) = (f32) M2C_FIELD(row2, f32 *, 4);
     M2C_FIELD(matrix, f32 *, 0x28) = (f32) M2C_FIELD(row2, f32 *, 8);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 readRomByteAt(s32);
 void storeByteRmw(s32, s32);
 
@@ -13,3 +13,4 @@ void copyRomBytes(s32 dst, s32 romAddr, s32 count) {
         } while (remaining != -1);
     }
 }
+

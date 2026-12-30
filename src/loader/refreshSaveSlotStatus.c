@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80120DA8 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8012975C in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 s32 D_8021C000(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);

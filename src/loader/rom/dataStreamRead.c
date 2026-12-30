@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     s32 romAddr;
     u32 size;
@@ -212,3 +212,5 @@ extern u8 D_13B798[];
     stream->pos += len;
     return total;
 }
+
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825070.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 typedef unsigned int u32;
 typedef int s32;
 /* Returns 1 when the audio interface status register (AI_STATUS, 0xA450000C) has bit 31 set, which is the AI full flag: the DMA FIFO cannot take another transfer. */ s32 audioDmaFifoFull(void) {
@@ -9,3 +9,4 @@ typedef int s32;
     }
     return 0;
 }
+

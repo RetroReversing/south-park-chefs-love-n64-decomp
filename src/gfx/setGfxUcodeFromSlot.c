@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_801255A8 in NFL QBC 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8013A0F4 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -31,3 +31,4 @@ extern u8 slotTable[];
     entry = (slot * 0xC) + base;
     setGfxUcode(M2C_FIELD(entry, s32 *, 0), M2C_FIELD(entry, s32 *, 4));
 }
+

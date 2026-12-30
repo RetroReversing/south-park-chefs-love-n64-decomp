@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011E84C in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80113D90 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 typedef struct { s32 f[3]; } S3i;
@@ -48,3 +48,4 @@ block_7:
     }
     return result;
 }
+

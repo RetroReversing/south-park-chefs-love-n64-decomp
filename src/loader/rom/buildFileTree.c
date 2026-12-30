@@ -1,5 +1,5 @@
-#include "common_local_source_1073741825094.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct FileNode {
     struct FileNode *next;
     char name[0x18];
@@ -128,3 +128,4 @@ void buildFileTree(s32 start, s32 end) {
     freeAllocation(tocBuffer);
     reallocHeapBlock(nodes, nodeCount * sizeof(FileNode), &fileTreeHeapTag, 0);
 }
+

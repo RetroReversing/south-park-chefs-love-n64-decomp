@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to copyFromRomDma in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 u8 readRomByte(u32);
 u32 readRomWord(u32);
@@ -41,3 +41,4 @@ extern u8 romDmaMsg[], romDmaQueue[];
         length--;
     }
 }
+

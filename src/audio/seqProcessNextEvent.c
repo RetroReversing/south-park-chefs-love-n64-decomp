@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80031444 in All Star Baseball 99 (97% similar) by autopilot */
 /* identical to func_8010B41C in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 /* identical to func_8011A984 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ err:
         }
     }
 }
+

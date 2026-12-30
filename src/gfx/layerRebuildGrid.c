@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824216.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 typedef struct { s32 a, b, c, d; } Quad_func_8020A224;
 typedef struct { s32 a, b, c; } Trip_func_8020A224;
 
@@ -51,3 +51,4 @@ s32 layerTreeReplaceNode(s32, s32, u8 *, u8 *);
     layerTreeReplaceNode(treeRoot, 0, oldNode, newNode);
     return 1;
 }
+

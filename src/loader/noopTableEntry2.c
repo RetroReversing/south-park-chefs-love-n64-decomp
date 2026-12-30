@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80085140 in extremeg (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004E21C (matched), with its names changed by decompdecomp */
 /* identical to func_8040CE68 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@
 /* Does nothing. It has no direct callers, so it is probably a placeholder in a function table. */ void noopTableEntry2(void)
 {
 }
+

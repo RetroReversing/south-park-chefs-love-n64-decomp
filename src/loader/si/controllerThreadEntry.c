@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 enabled; s32 state; u8 pfs[0x68]; s32 f70; s32 f74; s32 f78; s32 f7C; s32 f80; s32 f84; s32 f88; u8 rest[8]; } SaveSlotRec;
 typedef struct { u16 type; u8 status; u8 err; } PadRec;
 typedef struct { s16 fields[4]; s32 value; s16 tail[4]; } SaveEvent;
@@ -95,3 +95,4 @@ void controllerThreadEntry(void) {
     while (1) {
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 void sndVoiceSetEntryIndex(void *, s16);
 void semaphorePost(s32 *);
@@ -39,3 +39,4 @@ extern s32 soundSysState;
     semaphorePost(&soundSysState);
     return handle;
 }
+

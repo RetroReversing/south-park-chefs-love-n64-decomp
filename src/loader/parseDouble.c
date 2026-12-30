@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f64 mathPow(f64, f64);
 
 /* Parses a decimal string (optional sign, digits, fraction, exponent) into a double, like atof. */ f64 parseDouble(u8 *str) {
@@ -98,3 +98,4 @@ f64 mathPow(f64, f64);
     }
     return sign * (intPart + (fracPart / fracScale));
 }
+

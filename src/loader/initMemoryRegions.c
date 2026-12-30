@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to initMemoryRegions in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084424 in READY 2 RUMBLE (matched), with its names changed by decompdecomp */
 /* identical to initMemoryRegions in Premier Manager 64 (matched), with its names changed by decompdecomp */

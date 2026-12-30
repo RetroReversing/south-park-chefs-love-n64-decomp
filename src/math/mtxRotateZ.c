@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824355.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 s32 angleSinCos(f32, f32 *, f32 *);
 s32 mtxMultiply(s32, f32 *, s32);
 u32 memsetBytes(u32, u8, s32);

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8023CB40 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8028E9E0_code_802892D8 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802944A0 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ typedef s32 M2C_UNK32;
         M2C_FIELD(list, M2C_UNK **, 0) = node;
     }
 }
+

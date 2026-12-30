@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_800A6A84 in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F198 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800706D8 in Knockout Kings 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(dst, f32 *, 4) = (f32) (M2C_FIELD(lhs, f32 *, 4) - M2C_FIELD(rhs, f32 *, 4));
     M2C_FIELD(dst, f32 *, 8) = (f32) (M2C_FIELD(lhs, f32 *, 8) - M2C_FIELD(rhs, f32 *, 8));
 }
+

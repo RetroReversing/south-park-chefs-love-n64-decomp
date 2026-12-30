@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80146108 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802B36A0 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* identical to func_8010A2A0 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
@@ -4331,3 +4331,4 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
     drvr->heap = heap;
 }
+

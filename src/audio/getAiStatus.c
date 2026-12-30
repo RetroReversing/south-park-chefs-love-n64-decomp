@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8006A320 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EDA0 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027000 in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */
@@ -13,3 +13,4 @@
 /* Reads the audio interface status register (AI_STATUS at 0xA450000C); the audio frame loop polls its top bit. */ s32 getAiStatus(void) {
     return *(volatile s32 *)0xA450000C;
 }
+

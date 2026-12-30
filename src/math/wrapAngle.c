@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824320.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 f64 fmodDouble(f64, f64);                        /* extern */
 
@@ -26,3 +26,4 @@ f64 fmodDouble(f64, f64);                        /* extern */
     }
     return value;
 }
+

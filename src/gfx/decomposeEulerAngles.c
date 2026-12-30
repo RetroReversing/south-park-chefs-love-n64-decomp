@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80107DB8 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 void angleSinCos(f32, f32 *, f32 *);
 f32 atan2Approx(f32, f32);
@@ -47,3 +47,4 @@ typedef struct { f32 f0; f32 f4; f32 f8; } Rec;
     angles->f4 = midAngle;
     angles->f8 = thirdAngle;
 }
+

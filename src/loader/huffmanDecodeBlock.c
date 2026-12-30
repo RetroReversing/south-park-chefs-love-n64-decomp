@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1_2() __asm__ volatile("break 1026" : : : "memory")
-#endif
-#include "common_local_source_1073741824776.h"
-
+#include "decompdecomp_sync_1db385de293f3d6ceb53.h"
+#line 1 "func.c"
 typedef struct { u16 l; u16 r; } Node;
 typedef struct { u8 pad0[0x1AE]; u16 m1AE; u8 pad1B0[8]; } ElemList2;
 typedef struct { u8 pad0[0xE]; u16 mE; u8 pad10[0xC]; ElemList2 *m1C; Node *m20; } Book;
@@ -96,3 +92,4 @@ extern u16 sHuffBitCount;
     }
     return i;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /* Approximates asin(x) for x clamped to [-1, 1]: pi/2 minus sqrt(1 - |x|) times a polynomial, negated for negative x. */ f32 approxAsinf(f32 x) {
@@ -41,3 +41,4 @@ f32 sqrtf(f32);
     }
     return result;
 }
+

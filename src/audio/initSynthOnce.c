@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802B23D0 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803CE0C0_code_80386014 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80298EC0 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 synthDrvr;
         alSynNew();
     }
 }
+

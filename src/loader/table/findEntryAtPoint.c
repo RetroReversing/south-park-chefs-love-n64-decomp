@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 findResourceHandler(s32 typeId);
 
 typedef struct Entry {
@@ -32,3 +32,4 @@ typedef struct { s32 x, y; s32 rest[8]; } Ctx;
         }
     }
 }
+

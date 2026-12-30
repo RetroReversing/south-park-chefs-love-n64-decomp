@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802AFDB0 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80290DE0_code_802892D8 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E1C10 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,5 @@ s32 alEvtqPostEvent(s32, s16 *, s32);
     char __repair_stack_padding[8];
   }
 }
+
+

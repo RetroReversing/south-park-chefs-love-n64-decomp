@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_802A1844_code_802892D8 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80164B24 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80030314 in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void writeRamByte(u32, u8);
         size--;
     }
 }
+

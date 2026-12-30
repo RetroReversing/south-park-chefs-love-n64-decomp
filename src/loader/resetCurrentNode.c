@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8020474C in Jeremy McGrath Super (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,3 +31,4 @@ void resetCurrentNode(void) {
     resourceDispatch(1, 0xE02, M2C_FIELD(gResourceTable, s32 *, 0xC) + nodeOffset + 0xC, 0, 0);
     freeAllocSlot(M2C_FIELD(gResourceTable, s32 *, 0xC) + nodeOffset + 0xC);
 }
+

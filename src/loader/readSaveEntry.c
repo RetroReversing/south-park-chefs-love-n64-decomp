@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Partial candidate from function #1490353653902 in project #347; rechecked locally. */
 typedef struct {
     char pad0[4];
@@ -48,3 +48,4 @@ static inline void conv(u8 *d, u8 *s, s32 n) {
     }
     req->f24 = saveSlots[req->f04].f88;
 }
+

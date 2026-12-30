@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct HeapBlock {
     struct HeapBlock *next;
     struct HeapBlock *prev;
@@ -72,3 +72,4 @@ s32 heapAlloc(s32 size, s32 alignShift, s32 arg2, s32 arg3, s32 arg4) {
     }
     return 0;
 }
+

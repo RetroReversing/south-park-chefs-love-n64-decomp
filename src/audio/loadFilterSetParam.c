@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8010D9C4 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_8029FB64_code_8024E5F0 in Turok 2: Seeds of Ev (matched), with its names changed by decompdecomp */
 /* identical to func_80119E54 in Shadowman (matched), with its names changed by decompdecomp */
@@ -93,3 +93,4 @@ extern void D_0011BD48();
         break;
     }
 }
+

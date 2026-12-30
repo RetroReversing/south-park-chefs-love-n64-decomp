@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct Node {
     struct Node *next;
     struct Node *prev;
@@ -83,3 +83,4 @@ static __inline__ void addToBin(Node *block) {
         addToBin(block);
     }
 }
+

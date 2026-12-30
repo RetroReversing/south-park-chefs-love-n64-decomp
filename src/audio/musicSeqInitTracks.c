@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 s32 __readVarLen(void *, u32);
 
 /* Music sequencer state. Offsets are fixed by the code that reads them. */
@@ -53,3 +53,4 @@ void musicSeqInitTracks(MusicSeq *seq, u8 *seqData) {
     }
     seq->timeScale = (f32) (*(f64 *) 0x13B4F0 / (f64) (f32) divisor);
 }
+

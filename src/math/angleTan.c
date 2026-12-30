@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 extern s16 sinTable[];
 
 /* Returns tan(angle) (radians) as sin/cos read from the 4096-entry sine table; cosine is the sine shifted by pi/2. */ f32 angleTan(f32 angle) {
@@ -21,3 +21,4 @@ extern s16 sinTable[];
     sinValue = (f32)sinTable[sinIndex] * tableScale;
     return sinValue / cosValue;
 }
+

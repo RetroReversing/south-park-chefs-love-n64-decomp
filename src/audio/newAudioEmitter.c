@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void *audioAccountBytes(s32);
 
 /* Allocates a 16-byte audio emitter for the 24-bit id (stored big-endian in bytes 0-2) and sets its full volume; a non-NULL position is stored, negated and scaled, in bytes 8-10. */ void *newAudioEmitter(u32 id, void *position) {
@@ -30,3 +30,4 @@ void *audioAccountBytes(s32);
     }
     return emitter;
 }
+

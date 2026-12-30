@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80135764 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010B220 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
@@ -45,3 +45,4 @@ f32 sqrtf(f32);
     *yawOut = atan2Approx(M2C_FIELD(vec, f32 *, 0), M2C_FIELD(vec, f32 *, 8));
     *pitchOut = -atan2Approx(M2C_FIELD(vec, f32 *, 4), horizLen);
 }
+

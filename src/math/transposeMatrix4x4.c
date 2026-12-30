@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8011FF0C in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80137AD8 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */
 /* identical to func_8010B5D0 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@
         }
     }
 }
+

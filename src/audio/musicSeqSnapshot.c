@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_80141CDC in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801161D4 in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_8010A480 in All-Star Baseball 20 (matched), with its names changed by decompdecomp */

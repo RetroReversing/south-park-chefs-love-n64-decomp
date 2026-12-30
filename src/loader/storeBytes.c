@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to storeBytes in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 void piWaitIdleStoreWord(s32 *, s32);
 void storeByteRmw(s32, u8);
@@ -20,3 +20,4 @@ void storeByteRmw(s32, u8);
         remaining--;
     }
 }
+

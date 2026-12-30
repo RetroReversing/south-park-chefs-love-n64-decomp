@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x10];
     u16 flags;
@@ -29,3 +29,4 @@ void setEntryFlagBits(FlagTable *table, s32 flagBit, u64 bits) {
         } while (i < table->count);
     }
 }
+

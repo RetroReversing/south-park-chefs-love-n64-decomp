@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } Vec3;
 
 extern void angleSinCos(f32 angle, f32 *sinOut, f32 *cosOut);
@@ -67,3 +67,4 @@ void matrixFromAxisAngle(f32 *mtx, Vec3 *axis, f32 angle) {
     mtx[9] = tyz - sAx;
     mtx[10] = tzz + cosA;
 }
+

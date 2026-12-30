@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8003CC58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #103079215116 in project #24; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -24,3 +24,4 @@ typedef s32 M2C_UNK32;
     wordAddr = addr & ~3;
     *(s32 *)wordAddr = (s32) ((*(s32 *)wordAddr & ~(0xFF << shift)) | ((value & 0xFF) << shift));
 }
+

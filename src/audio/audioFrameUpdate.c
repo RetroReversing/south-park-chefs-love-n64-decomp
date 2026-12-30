@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void * synthBuildCmdList();
 void gfxSubmitTask();
 void updateSoundVoices();
@@ -58,3 +58,4 @@ extern u16 D_800D5B52;
     updateSoundVoices();
     return frame;
 }
+

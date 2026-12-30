@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /* Approximates acos(x) for x clamped to [-1, 1]: sqrt(1 - |x|) times a polynomial, reflected around pi/2 for negative x. */ /* Approximates acos(x) for x clamped to [-1, 1]: sqrt(1 - |x|) times a polynomial, reflected around pi/2 for negative x. */ f32 approxAcosf(f32 x) {
@@ -43,3 +43,4 @@ f32 sqrtf(f32);
     }
     return halfPi - result;
 }
+

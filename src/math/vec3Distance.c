@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /* Distance between two 3D points, each stored as three consecutive floats (x, y, z). */
@@ -20,3 +20,4 @@ f32 vec3Distance(f32 *a, f32 *b) {
     }
     return len;
 }
+

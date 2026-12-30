@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gwords;
 typedef union { Gwords words; long long int force_structure_alignment; } Gfx;
 typedef struct { short vscale[4]; short vtrans[4]; } Vp_t;

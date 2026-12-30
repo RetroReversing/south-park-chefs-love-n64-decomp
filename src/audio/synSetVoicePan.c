@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void *__allocParam();
 
 /* Queues a pan change on the voice's channel filter, at the synth's current time plus the voice offset. */
@@ -43,3 +43,4 @@ void synSetVoicePan(void *synth, void *voice, s32 pan)
     }
   }
 }
+

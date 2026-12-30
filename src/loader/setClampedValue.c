@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -35,3 +35,4 @@ extern f32 m2c_fbits;
     }
     M2C_FIELD(obj, u16 *, 0x1C6) = (u16) (M2C_FIELD(obj, u16 *, 0x1C6) | 0x73);
 }
+

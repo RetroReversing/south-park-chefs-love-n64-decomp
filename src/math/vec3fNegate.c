@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8000F1E8 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8029E2D8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065910 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ extern f32 m2c_fbits;
     M2C_FIELD(dst, f32 *, 4) = (f32) -M2C_FIELD(src, f32 *, 4);
     M2C_FIELD(dst, f32 *, 8) = (f32) -M2C_FIELD(src, f32 *, 8);
 }
+

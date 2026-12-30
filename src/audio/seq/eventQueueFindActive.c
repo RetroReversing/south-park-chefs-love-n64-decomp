@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824999.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 /* Returns the first entry on the queue's list whose type and subtype match and whose state is neither 3 nor 4, or NULL. */ void *eventQueueFindActive(void *queue, s32 eventType, unsigned char eventSubtype)
 {
   u8 state;
@@ -27,3 +27,4 @@
   }
   return NULL;
 }
+

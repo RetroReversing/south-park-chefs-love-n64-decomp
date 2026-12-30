@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80107A90 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 f32 atan2Approx(f32, f32); f32 fastCos(f32); f32 approxAsinf(f32); void angleSinCos(f32, f32 *, f32 *);

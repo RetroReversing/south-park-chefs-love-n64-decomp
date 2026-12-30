@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824297.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { f32 m[4][4]; } MtxF44;
 /* Multiplies two 4x4 float matrices into dst; copies an operand first when dst aliases it, so dst may equal lhs or rhs. */ void mtxMultiply(f32 *dst, f32 *lhs, f32 *rhs) {
     MtxF44 copy;
@@ -26,3 +26,4 @@ typedef struct { f32 m[4][4]; } MtxF44;
         rhsRow += 4;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824134.h"
-
+#include "decompdecomp_sync_f548e9df0d738c221d9f.h"
+#line 1 "func.c"
 typedef struct { s32 w0; u16 h4; u16 h6; } Rec;
 typedef struct { char pad[0x268]; Rec *m268; } Base;
 extern Base D_800D9298;
@@ -9,3 +9,4 @@ extern void func_80204EEC(s32);
     D_800D9298.m268[i].w0 = 0;
     func_80204EEC(i);
 }
+

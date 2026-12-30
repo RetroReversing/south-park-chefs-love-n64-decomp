@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* Reads a big-endian 32-bit word from the cursor and advances the cursor by four bytes. */
 typedef struct { u8 pad[8]; u8 *p; } PR_Cursor;
 
@@ -12,3 +12,4 @@ s32 readBe32(PR_Cursor *cursor) {
     b3 = *cursor->p++;
     return (b0 << 24) | (b1 << 16) | (b2 << 8) | b3;
 }
+

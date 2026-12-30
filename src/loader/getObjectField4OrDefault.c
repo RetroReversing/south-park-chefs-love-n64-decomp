@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8008FCE0 in ZELDA MAJORA'S MASK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80136E00 in FIFA: RTWC 98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CE30 in OLYMPIC HOCKEY (local match library) (matched), with its names changed by decompdecomp */

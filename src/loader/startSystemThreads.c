@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void osCreateThread(void *, s32, s32 *, s32, void *, s32);
 void osSetEventMesg(s32, void *, void *);
 void osStartThread(void *);
@@ -31,3 +31,4 @@ __repair_addr = (char *)(block + 0x28);
     osCreateThread(thread3, 0x61, &D_1254E8, 0, block + 0x10D8, 0x95);
     osStartThread(thread3);
 }
+

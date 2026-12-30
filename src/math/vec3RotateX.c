@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -20,3 +20,4 @@ void vec3RotateX(Vec3 *out, Vec3 *in, f32 angle) {
     rotated.z = (cosA * in->z) + (sinA * in->y);
     *out = rotated;
 }
+

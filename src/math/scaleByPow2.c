@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8029BDD4 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801120F4 in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -25,3 +25,4 @@ typedef s32 M2C_UNK32;
     }
     return result;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /**
@@ -20,3 +20,4 @@ f32 scaleOverSqrt(f32 value) {
     }
     return *(f32 *)0x13A534 / root;
 }
+

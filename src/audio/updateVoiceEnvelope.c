@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 void stopSoundVoice(s16);
 void sndVoiceBindTableEntry(s16);
 s32 alSndpSetVol(void *, s16);
@@ -61,3 +61,4 @@ typedef struct { char a[0x80]; CH c[1]; } PL;
     sndVoiceBindTableEntry(voiceIndex);
     alSndpSetVol(base, (s16)(s32)(p->vol * v->scale * voiceVolumeScale));
 }
+

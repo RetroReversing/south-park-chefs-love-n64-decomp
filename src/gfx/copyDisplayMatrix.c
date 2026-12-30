@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s32 w[4]; } W4;
 
 extern u8 gDisplayMatrixCopy[];
@@ -24,3 +24,4 @@ void copyDisplayMatrix(u8 *matrix) {
         setDisplayMatrix(matrix);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824230.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 extern s32 D_800BF4C0;
 extern s32 D_80146000;
 
@@ -12,3 +12,4 @@ extern s32 D_80146000;
     table[2] = physMask & (s32)&D_80146000;
     return (s32)table;
 }
+

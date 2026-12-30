@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8003D468 in NFL BLITZ 2001 (matched), with its names changed by decompdecomp */
 /* identical to storeByteRmw in NFL BLITZ SPECIAL ED (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80083C74 in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ s32 readRomWord(s32);                             /* extern */
     addr &= ~3;
     piWaitIdleStoreWord(addr, (readRomWord(addr) & ~(0xFF << shift)) | (value << shift));
 }
+

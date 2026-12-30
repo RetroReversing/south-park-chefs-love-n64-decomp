@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 f32 angleTan(f32);
 void convertPointSpace(s32, s32, f32 *, s32, f32 *);
 
@@ -64,3 +64,4 @@ typedef struct {
     }
     return 0;
 }
+

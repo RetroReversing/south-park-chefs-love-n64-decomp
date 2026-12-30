@@ -1,5 +1,5 @@
-#include "common_local_source_1073741824687.h"
-
+#include "decompdecomp_sync_59175f2c81deed1351d4.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -92,3 +92,4 @@ block_13:
     }
     guMtxF2L(mf, mtxOut);
 }
+

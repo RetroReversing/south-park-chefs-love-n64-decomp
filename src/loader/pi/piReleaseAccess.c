@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to __osPiRelAccess in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,3 +21,4 @@ extern M2C_UNK piAccessQueue;
 /* Releases the PI access queue by sending a null message to it, letting the next queued PI request run. */ /* Releases the PI access queue by sending a null message to it, letting the next queued PI request run. */ void piReleaseAccess(void) {
     piQueueSend(&piAccessQueue, 0, 0);
 }
+

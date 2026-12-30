@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 /* identical to func_8041BED4 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005E168 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80072CAC in POLARISSNOCROSS (local match library) (matched), with its names changed by decompdecomp */
@@ -10,3 +10,4 @@
 /* Always reports false (0); a stub for a callback slot that has no real behaviour. */ s32 returnFalseStub(void) {
     return 0;
 }
+

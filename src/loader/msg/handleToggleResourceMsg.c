@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fd754d30a437d8533d6b.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 pad; s32 val; } Entry;
 typedef struct { u16 keyHi; u16 keyLo; s16 c; s16 resourceId; s16 e; s16 f; s16 kind; } Msg;
 s32 getCurrentLayerIndex(void);
